@@ -15,8 +15,8 @@
     "test:e2e": "vp run -r test:e2e"
   },
   "devDependencies": {
-    "@types/node": "^24",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plus": "1.8.0"
