@@ -1,0 +1,208 @@
+"use client";
+
+import * as React from "react";
+
+import { modified, useValue } from "./lib/shared";
+
+type SliderProps<Value extends number | readonly number[]> = Omit<
+  React.ComponentProps<"div">,
+  "defaultValue"
+> & {
+  value?: Value;
+  defaultValue?: Value;
+  onValueChange?: (value: Value extends number ? number : Value) => void;
+  onValueCommitted?: (value: Value extends number ? number : Value) => void;
+  min?: number;
+  max?: number;
+  step?: number;
+  largeStep?: number;
+  minStepsBetweenValues?: number;
+  orientation?: "horizontal" | "vertical";
+  disabled?: boolean;
+  name?: string;
+  form?: string;
+  format?: Intl.NumberFormatOptions;
+  locale?: Intl.LocalesArgument;
+};
+
+function SliderRoot<Value extends number | readonly number[]>({
+  value,
+  defaultValue,
+  onValueChange,
+  onValueCommitted,
+  min = 0,
+  max = 100,
+  step = 1,
+  largeStep = 10,
+  minStepsBetweenValues = 0,
+  orientation = "horizontal",
+  disabled,
+  name,
+  form,
+  format,
+  locale,
+  id,
+  "aria-label": label,
+  "aria-labelledby": labelledby,
+  ...props
+}: SliderProps<Value>) {
+  const own = React.useId();
+  const control = React.useRef<HTMLDivElement>(null);
+  const dragged = React.useRef(-1);
+  const inputs = React.useRef<(HTMLInputElement | null)[]>([]);
+  const [current, setCurrent] = useValue<number | readonly number[]>(
+    value,
+    defaultValue ?? min,
+    onValueChange as never,
+  );
+  const values = typeof current === "number" ? [current] : current;
+  const latest = React.useRef(values);
+  const committed = React.useRef(values);
+  React.useEffect(() => {
+    latest.current = values;
+  });
+  const down = orientation === "vertical";
+  const at = (one: number) => (one - min) / (max - min);
+  const give = (next: readonly number[]) => (typeof current === "number" ? next[0]! : next);
+
+  /** Moves a thumb, which moves the ones in its way. */
+  function move(index: number, to: number) {
+    const gap = minStepsBetweenValues * step;
+    const decimals = Math.max(...[step, min].map((one) => `${one}`.split(".")[1]?.length ?? 0));
+    const stepped = Number((min + Math.round((to - min) / step) * step).toFixed(decimals));
+    const next = [...latest.current];
+    const room = next.length - 1 - index;
+    next[index] = Math.max(min + index * gap, Math.min(max - room * gap, stepped));
+    for (let one = index + 1; one < next.length; one++)
+      next[one] = Math.max(next[one]!, next[one - 1]! + gap);
+    for (let one = index - 1; one >= 0; one--)
+      next[one] = Math.min(next[one]!, next[one + 1]! - gap);
+    if (next.every((one, place) => one === latest.current[place])) return;
+    latest.current = next;
+    setCurrent(give(next));
+  }
+  function commit() {
+    if (latest.current.join() === committed.current.join()) return;
+    committed.current = latest.current;
+    onValueCommitted?.(give(latest.current) as never);
+  }
+
+  function pointed({ clientX, clientY }: React.PointerEvent) {
+    const list = control.current!;
+    const box = list.getBoundingClientRect();
+    const thumb = 16;
+    const rtl = getComputedStyle(list).direction === "rtl";
+    const along = down
+      ? (box.bottom - clientY - thumb / 2) / (box.height - thumb)
+      : ((rtl ? box.right - clientX : clientX - box.left) - thumb / 2) / (box.width - thumb);
+    return min + Math.max(0, Math.min(1, along)) * (max - min);
+  }
+  function press(event: React.PointerEvent) {
+    if (disabled || event.button) return;
+    const to = pointed(event);
+    const far = values.map((one) => Math.abs(one - to));
+    let nearest = far.indexOf(Math.min(...far));
+    // Of thumbs in one place, the one that can go there.
+    while (values[nearest + 1] === values[nearest] && to > values[nearest]!) nearest++;
+    dragged.current = nearest;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    event.preventDefault();
+    inputs.current[nearest]?.focus();
+    move(nearest, to);
+  }
+  function drag(event: React.PointerEvent) {
+    if (dragged.current >= 0) move(dragged.current, pointed(event));
+  }
+  function drop() {
+    if (dragged.current < 0) return;
+    dragged.current = -1;
+    commit();
+  }
+  function key(event: React.KeyboardEvent, index: number) {
+    if (modified(event)) return;
+    const right = getComputedStyle(control.current!).direction === "rtl" ? -1 : 1;
+    const arrows = { ArrowUp: 1, ArrowDown: -1, ArrowRight: right, ArrowLeft: -right };
+    const keys = { PageUp: 1, PageDown: -1, ...(event.shiftKey && arrows) };
+    const by = keys[event.key as keyof typeof keys];
+    if (!by) return;
+    event.preventDefault();
+    move(index, values[index]! + by * largeStep);
+  }
+  return (
+    <div
+      {...(values.length > 1 && {
+        role: "group",
+        id,
+        "aria-label": label,
+        "aria-labelledby": labelledby,
+      })}
+      data-orientation={orientation}
+      data-disabled={disabled ? "" : undefined}
+      {...props}
+    >
+      <div
+        ref={control}
+        onPointerDown={press}
+        onPointerMove={drag}
+        onPointerUp={drop}
+        onPointerCancel={drop}
+        className="relative flex touch-none items-center select-none group-data-[orientation=horizontal]/slider:h-4 group-data-[orientation=vertical]/slider:h-full group-data-[orientation=vertical]/slider:min-h-40 group-data-[orientation=vertical]/slider:w-4 group-data-[orientation=vertical]/slider:flex-col"
+      >
+        <div
+          data-slot="slider-track"
+          className="relative grow rounded-lg bg-muted group-data-[orientation=horizontal]/slider:h-1 group-data-[orientation=vertical]/slider:w-1"
+        >
+          <div
+            data-slot="slider-range"
+            className="absolute rounded-lg bg-primary group-data-[orientation=horizontal]/slider:inset-y-0 group-data-[orientation=vertical]/slider:inset-x-0"
+            style={{
+              [down ? "bottom" : "insetInlineStart"]:
+                values.length > 1 ? `${at(values[0]!) * 100}%` : 0,
+              [down ? "top" : "insetInlineEnd"]: `${(1 - at(values.at(-1)!)) * 100}%`,
+            }}
+          />
+        </div>
+        {values.map((one, index) => (
+          <div
+            key={index}
+            data-slot="slider-thumb"
+            className="absolute size-4 rounded-lg border border-primary bg-background has-focus-visible:outline-2 has-focus-visible:outline-ring"
+            style={{ [down ? "bottom" : "insetInlineStart"]: `calc(${at(one)} * (100% - 1rem))` }}
+          >
+            <input
+              ref={(input) => {
+                inputs.current[index] = input;
+              }}
+              id={values.length > 1 ? own + index : id}
+              type="range"
+              min={min}
+              max={max}
+              step={step}
+              value={one}
+              name={name}
+              form={form}
+              disabled={disabled}
+              {...(values.length > 1
+                ? {
+                    "aria-label": `${label ?? ""} ${index + 1}`.trim(),
+                    "aria-labelledby": labelledby && `${labelledby} ${own}${index}`,
+                  }
+                : { "aria-label": label, "aria-labelledby": labelledby })}
+              aria-orientation={orientation}
+              aria-valuetext={format && new Intl.NumberFormat(locale as string, format).format(one)}
+              onFocus={() => {
+                committed.current = values;
+              }}
+              onChange={(event) => move(index, event.target.valueAsNumber)}
+              onKeyDown={(event) => key(event, index)}
+              onKeyUp={commit}
+              className="pointer-events-none absolute inset-0 m-0 size-full opacity-0 group-data-[orientation=vertical]/slider:[direction:rtl] group-data-[orientation=vertical]/slider:[writing-mode:vertical-lr]"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export { SliderRoot, type SliderProps };

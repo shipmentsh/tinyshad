@@ -1,0 +1,27 @@
+/** Everything it says: what it did, then --help, then what goes wrong. */
+export const copy = {
+  added: (path: string) => `added    ${path}`,
+  replaced: (path: string) => `replaced ${path}`,
+  kept: (path: string) => `kept     ${path} (--overwrite replaces it)`,
+  changed: (path: string) => `changed  ${path}`,
+  nothing: "Nothing to change.",
+
+  help: `tinyshad add [part...]   Adds parts, or all of them
+tinyshad icons <set>     Changes the icons
+
+--overwrite    Replaces files you changed too
+--css <file>   The stylesheet with Tailwind's import`,
+
+  errors: {
+    option: (error: string) => `${error.split(". ")[0]}.\n\n${copy.help}`,
+    notSite: "Run this in your site's folder.",
+    noTailwind:
+      'Set up Tailwind 4 first: no stylesheet here has @import "tailwindcss". If it\'s elsewhere, say where with --css.',
+    notTailwind: (path: string) => `${path} doesn't import Tailwind.`,
+    manyStylesheets: (paths: string[]) =>
+      `More than one stylesheet imports Tailwind. Say which with --css:\n${paths.join("\n")}`,
+    noPart: (name: string) => `There's no ${name}.`,
+    noSet: (sets: string[]) => `The sets are ${sets.join(", ")}.`,
+    install: (command: string) => `\nThe files are added, but this didn't work:\n${command}`,
+  },
+};

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+test-results/
+.DS_Store
+/packages/tinyshad/ui/
+/packages/tinyshad/README.md
+/packages/tinyshad/LICENSE
