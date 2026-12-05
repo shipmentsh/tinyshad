@@ -10,7 +10,12 @@ const COMMANDS: Record<string, string> = {
   "bun.lock": "bun add",
   "bun.lockb": "bun add",
   "pnpm-lock.yaml": fs.existsSync("pnpm-workspace.yaml") ? "pnpm add -w" : "pnpm add",
-  "yarn.lock": "yarn add",
+  // Yarn 1 adds to a workspace's root only with -W.
+  "yarn.lock":
+    "workspaces" in JSON.parse(read("package.json") || "{}") &&
+    read("yarn.lock").includes("yarn lockfile v1")
+      ? "yarn add -W"
+      : "yarn add",
   "package-lock.json": "npm install",
 };
 

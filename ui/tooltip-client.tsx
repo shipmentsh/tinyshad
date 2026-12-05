@@ -3,16 +3,25 @@
 import * as React from "react";
 
 import { merge } from "./lib/merge";
-import { leave, settle } from "./lib/motion";
+import { entered, leave, settle } from "./lib/motion";
 import { useMark, useName, useRefs, useValue } from "./lib/shared";
 import { OrLink, type OrLinkProps } from "./or-link";
 
+export const start = "idle";
+
 type Delays = { delay?: number; closeDelay?: number };
 
-const DelayContext = React.createContext<Delays>({});
+/** A provider's delays, and when one of its tooltips last closed. */
+const DelayContext = React.createContext<
+  Delays & { timeout?: number; group?: { closedAt: number } }
+>({});
 
-function TooltipProvider({ children, ...delays }: Delays & { children?: React.ReactNode }) {
-  return <DelayContext.Provider value={delays}>{children}</DelayContext.Provider>;
+function TooltipProvider({
+  children,
+  ...delays
+}: Delays & { timeout?: number; children?: React.ReactNode }) {
+  const [group] = React.useState({ closedAt: 0 });
+  return <DelayContext.Provider value={{ ...delays, group }}>{children}</DelayContext.Provider>;
 }
 
 type TooltipProps = {
@@ -20,6 +29,7 @@ type TooltipProps = {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  onOpenChangeComplete?: (open: boolean) => void;
   disabled?: boolean;
   disableHoverablePopup?: boolean;
 };
@@ -28,8 +38,10 @@ const TooltipContext = React.createContext<{
   name: string;
   id: string;
   setId: (id: string | undefined) => void;
+  trigger: React.RefObject<HTMLElement | null>;
   open: boolean;
   change: (open: boolean, wait?: number) => void;
+  complete?: (open: boolean) => void;
   disabled: boolean;
   grace: number;
 } | null>(null);
@@ -47,10 +59,13 @@ function TooltipRoot({
   open: given,
   defaultOpen = false,
   onOpenChange,
+  onOpenChangeComplete,
   disabled = false,
   disableHoverablePopup = false,
 }: TooltipProps) {
   const name = useName();
+  const trigger = React.useRef<HTMLElement>(null);
+  const { group } = React.useContext(DelayContext);
   const [id = name, setId] = React.useState<string>();
   const timer = React.useRef(0);
   const [value, setValue] = useValue(given, defaultOpen, onOpenChange);
@@ -75,6 +90,7 @@ function TooltipRoot({
     return () => {
       document.removeEventListener("keydown", press, true);
       if (closeOpen === close) closeOpen = undefined;
+      if (group) group.closedAt = Date.now();
     };
   }, [open]);
   React.useEffect(() => () => clearTimeout(timer.current), []);
@@ -84,8 +100,10 @@ function TooltipRoot({
         name,
         id,
         setId,
+        trigger,
         open,
         change,
+        complete: onOpenChangeComplete,
         disabled,
         grace: disableHoverablePopup ? 0 : 100,
       }}
@@ -97,12 +115,20 @@ function TooltipRoot({
 
 type TooltipTargetProps = OrLinkProps<"button"> & Delays & { closeOnClick?: boolean };
 
-function TooltipTarget({ delay, closeDelay, closeOnClick = true, ...props }: TooltipTargetProps) {
-  const { name, id, change, disabled, grace } = useTooltip();
+function TooltipTarget({
+  delay,
+  closeDelay,
+  closeOnClick = true,
+  ref: theirs,
+  ...props
+}: TooltipTargetProps) {
+  const { name, id, trigger, change, disabled, grace } = useTooltip();
   const delays = React.useContext(DelayContext);
   function enter(event: React.PointerEvent) {
     if (event.pointerType === "touch") return;
-    change(true, closeOpen ? 0 : (delay ?? delays.delay));
+    const { group, timeout = 400 } = delays;
+    const soon = closeOpen || (group && Date.now() - group.closedAt < timeout);
+    change(true, soon ? 0 : (delay ?? delays.delay));
   }
   function focus(event: React.FocusEvent) {
     if (event.target.matches(":focus-visible")) change(true);
@@ -110,6 +136,7 @@ function TooltipTarget({ delay, closeDelay, closeOnClick = true, ...props }: Too
   return (
     <OrLink
       tag="button"
+      ref={useRefs(trigger, theirs as React.Ref<HTMLElement>)}
       aria-describedby={disabled ? undefined : id}
       {...merge<React.ComponentProps<"button">>(
         {
@@ -131,16 +158,20 @@ function TooltipPopup({
   ref: theirs,
   ...props
 }: React.ComponentProps<"span"> & { side: string }) {
-  const { name, id, setId, open, change, grace } = useTooltip();
+  const { name, id, setId, trigger, open, change, complete, grace } = useTooltip();
   const ref = React.useRef<HTMLSpanElement>(null);
   useMark(setId, props.id);
   React.useLayoutEffect(() => {
     ref.current!.togglePopover(open);
   }, [open]);
   function toggling(event: React.ToggleEvent) {
-    const trigger = document.querySelector(`[aria-describedby~="${id}"]`);
-    if (event.newState !== "open") leave(ref.current!);
-    else if (trigger) settle(ref.current!, trigger, side, props.style!.positionArea as string);
+    const popup = ref.current!;
+    if (event.newState !== "open") void leave(popup).then(() => complete?.(false));
+    else {
+      if (trigger.current)
+        settle(popup, trigger.current, side, props.style!.positionArea as string);
+      void entered(popup).then(() => popup.matches(":popover-open") && complete?.(true));
+    }
   }
   return (
     <span
@@ -155,6 +186,7 @@ function TooltipPopup({
           onPointerEnter: () => grace && change(true),
           onPointerLeave: () => change(false, grace),
           style: { positionAnchor: `--${name}` },
+          className: "popup",
         },
         props,
       )}

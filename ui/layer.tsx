@@ -43,5 +43,5 @@ function show(element: HTMLElement | null) {
 
 /** Above everything, so that nothing around it cuts it off or moves it. */
 export const layer = (
-  <div ref={show} popover="manual" className="inset-auto overflow-visible bg-transparent" />
+  <div ref={show} popover="manual" className="popup inset-auto overflow-visible bg-transparent" />
 );

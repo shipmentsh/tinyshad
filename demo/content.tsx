@@ -73,6 +73,8 @@ import {
   ItemTitle,
 } from "../ui/item";
 import { Kbd, KbdGroup } from "../ui/kbd";
+import { highlightCode } from "../ui/lib/highlighter";
+import { OnThisPage } from "../ui/on-this-page";
 import {
   Pagination,
   PaginationContent,
@@ -104,6 +106,9 @@ import { Text } from "../ui/text";
 import { Typeset } from "../ui/typeset";
 import { Part } from "./part";
 
+const code =
+  'export function Hello({ name }: { name: string }) {\n  // Says hello\n  return <p className="hello">Hello, {name}</p>;\n}\n';
+const lines = (await highlightCode(code, "tsx")) ?? [];
 const variants = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const;
 const picture =
   "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'><rect width='1' height='1' fill='teal'/></svg>";
@@ -332,6 +337,16 @@ export function Content() {
             <CodeBlockLine variant="highlighted">same</CodeBlockLine>
           </CodeBlockContent>
         </CodeBlock>
+        <CodeBlock>
+          <CodeBlockActions>
+            <CodeBlockCopyButton value={code} />
+          </CodeBlockActions>
+          <CodeBlockContent lineNumbers aria-label="Highlighted">
+            {lines.map((line, index) => (
+              <CodeBlockLine key={index}>{line}</CodeBlockLine>
+            ))}
+          </CodeBlockContent>
+        </CodeBlock>
       </Part>
       <Part name="collapsible">
         <Collapsible>
@@ -383,6 +398,16 @@ export function Content() {
           <Kbd>⌘</Kbd>
           <Kbd>K</Kbd>
         </KbdGroup>
+      </Part>
+      <Part name="on-this-page">
+        <OnThisPage
+          items={[
+            { id: "accordion", text: "Accordion" },
+            { id: "code-block", text: "Code block" },
+            { id: "collapsible", text: "Collapsible", level: 3 },
+            { id: "typeset", text: "Typeset" },
+          ]}
+        />
       </Part>
       <Part name="pagination">
         <Pagination>

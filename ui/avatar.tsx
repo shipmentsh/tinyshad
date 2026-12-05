@@ -1,27 +1,38 @@
+import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
 import { cn } from "./lib/cn";
 import { merge } from "./lib/merge";
 
-const sizes = { default: "size-8", sm: "size-6", lg: "size-10" };
+const avatarVariants = cva(
+  "group/avatar relative flex shrink-0 rounded-full bg-muted select-none",
+  {
+    variants: {
+      size: {
+        default: "size-8",
+        sm: "size-6",
+        lg: "size-10",
+      },
+    },
+    defaultVariants: {
+      size: "default",
+    },
+  },
+);
 
 function Avatar({
   className,
   size = "default",
   children,
   ...props
-}: React.ComponentProps<"span"> & { size?: keyof typeof sizes }) {
+}: React.ComponentProps<"span"> & VariantProps<typeof avatarVariants>) {
   const parts = React.Children.toArray(children).filter(React.isValidElement<{ alt?: string }>);
   const isNamed = parts.some(({ type, props }) => type === AvatarImage && props.alt !== undefined);
   return (
     <span
       data-slot="avatar"
       data-size={size}
-      className={cn(
-        "group/avatar relative flex shrink-0 rounded-full bg-muted select-none",
-        sizes[size],
-        className,
-      )}
+      className={cn(avatarVariants({ size }), className)}
       {...props}
     >
       {React.Children.map(children, (part) =>
@@ -38,15 +49,23 @@ function AvatarImage({
   className,
   alt,
   onLoadingStatusChange: changed,
+  ref,
   ...props
 }: React.ComponentProps<"img"> & {
   onLoadingStatusChange?: (status: "loaded" | "error") => void;
 }) {
+  // An image can be done before the page hydrates, and then it has no load event.
+  function done(image: HTMLImageElement | null) {
+    if (image?.complete) changed?.(image.naturalWidth ? "loaded" : "error");
+    if (typeof ref === "function") return ref(image);
+    if (ref) ref.current = image;
+  }
   return (
     <>
       <span className={cn("absolute inset-0 overflow-clip rounded-full object-cover", className)}>
         <img
           alt=""
+          ref={changed ? done : ref}
           data-slot="avatar-image"
           className="absolute top-0 left-0 size-[10000%] max-w-none origin-top-left scale-1 object-[inherit] [object-fit:inherit]"
           {...merge(

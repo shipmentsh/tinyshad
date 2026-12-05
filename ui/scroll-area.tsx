@@ -4,13 +4,12 @@ import { cn } from "./lib/cn";
 
 function ScrollArea({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
-      tabIndex={0}
-      data-slot="scroll-area"
-      className={cn("relative overflow-auto", className)}
-      {...props}
-    />
+    <div data-slot="scroll-area" className={cn("relative overflow-auto", className)} {...props} />
   );
 }
 
-export { ScrollArea };
+// The area scrolls with the browser's own scrollbars, so this renders nothing.
+const ScrollBar: React.FC<{ orientation?: "vertical" | "horizontal"; className?: string }> = () =>
+  null;
+
+export { ScrollArea, ScrollBar };

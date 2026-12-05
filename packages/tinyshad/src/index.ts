@@ -15,7 +15,8 @@ function tinyshad() {
   const [command, ...names] = positionals;
   if (values.version) return say(pkg.version);
   if (values.help || !command) return say(copy.help);
-  if (command !== "add" && command !== "icons") stop(copy.help);
+  if (command === "init") stop(copy.errors.init());
+  if (command !== "add" && command !== "icons") stop(copy.errors.command(command));
 
   const site = readSite(values.css);
   const sets = iconSets();

@@ -8,6 +8,8 @@ import { trigger, type ButtonVariants } from "./lib/button-variants";
 import { cn } from "./lib/cn";
 import type { PartProps } from "./lib/shared";
 
+export const start = "use";
+
 function Questionnaire({ className, ...props }: PartProps<typeof QuestionnairePrimitive.Root>) {
   return (
     <QuestionnairePrimitive.Root

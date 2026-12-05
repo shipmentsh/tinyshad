@@ -1,12 +1,15 @@
 "use client";
 
 import { Select as SelectPrimitive } from "@base-ui/react/select";
+import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "./icons";
 import { layer, PopupContainer } from "./layer";
 import { cn } from "./lib/cn";
 import type { PartProps } from "./lib/shared";
+
+export const start = "use";
 
 const Select = SelectPrimitive.Root;
 
@@ -26,25 +29,37 @@ function SelectValue({ className, ...props }: PartProps<typeof SelectPrimitive.V
   );
 }
 
+const selectTriggerVariants = cva(
+  "flex w-fit items-center justify-between gap-2 rounded-md border border-input px-3 whitespace-nowrap data-disabled:opacity-50 data-placeholder:text-muted-foreground aria-invalid:border-destructive [&_svg:not([class*=size-])]:size-4",
+  {
+    variants: {
+      size: {
+        default: "h-9",
+        sm: "h-8 text-sm",
+      },
+    },
+    defaultVariants: {
+      size: "default",
+    },
+  },
+);
+
 function SelectTrigger({
   className,
   children,
   size = "default",
   ...props
-}: PartProps<typeof SelectPrimitive.Trigger> & { size?: "sm" | "default" }) {
+}: PartProps<typeof SelectPrimitive.Trigger> & VariantProps<typeof selectTriggerVariants>) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
-      className={cn(
-        "flex h-9 w-fit items-center justify-between gap-2 rounded-md border border-input px-3 whitespace-nowrap data-disabled:opacity-50 data-placeholder:text-muted-foreground aria-invalid:border-destructive data-[size=sm]:h-8 data-[size=sm]:text-sm [&_svg:not([class*=size-])]:size-4",
-        className,
-      )}
+      className={cn(selectTriggerVariants({ size }), className)}
       {...props}
     >
       {children}
       <SelectPrimitive.Icon className="flex">
-        <ChevronDownIcon />
+        <ChevronDownIcon aria-hidden />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -116,7 +131,7 @@ function SelectItem({ className, children, ...props }: PartProps<typeof SelectPr
         {children}
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className="absolute end-2">
-        <CheckIcon />
+        <CheckIcon aria-hidden />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   );
@@ -142,7 +157,7 @@ function SelectScrollUpButton({
       className={cn("top-0 z-10 flex w-full justify-center bg-popover py-1", className)}
       {...props}
     >
-      <ChevronUpIcon size={16} />
+      <ChevronUpIcon aria-hidden size={16} />
     </SelectPrimitive.ScrollUpArrow>
   );
 }
@@ -157,7 +172,7 @@ function SelectScrollDownButton({
       className={cn("bottom-0 z-10 flex w-full justify-center bg-popover py-1", className)}
       {...props}
     >
-      <ChevronDownIcon size={16} />
+      <ChevronDownIcon aria-hidden size={16} />
     </SelectPrimitive.ScrollDownArrow>
   );
 }

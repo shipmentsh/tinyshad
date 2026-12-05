@@ -4,6 +4,8 @@ import * as React from "react";
 
 import { merge } from "./lib/merge";
 
+export const start = "use";
+
 function CopyButton({
   value,
   icon,

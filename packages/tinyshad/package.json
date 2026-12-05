@@ -9,9 +9,18 @@
     "tailwindcss",
     "ui"
   ],
+  "homepage": "https://github.com/shipmentsh/tinyshad#readme",
+  "bugs": "https://github.com/shipmentsh/tinyshad/issues",
   "license": "MIT",
-  "author": "App Foundation",
-  "bin": "dist/index.mjs",
+  "author": "Shipment",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shipmentsh/tinyshad.git",
+    "directory": "packages/tinyshad"
+  },
+  "bin": {
+    "tinyshad": "dist/index.mjs"
+  },
   "files": [
     "dist",
     "ui"
@@ -19,7 +28,7 @@
   "type": "module",
   "scripts": {
     "build": "vp pack",
-    "prepack": "vp pack && rm -rf ui && cp -R ../../ui ui && cp ../../README.md ../../LICENSE .",
+    "prepack": "bun run build && rm -rf ui && cp -R ../../ui ui && cp ../../README.md ../../LICENSE .",
     "postpack": "rm -rf ui README.md LICENSE"
   },
   "devDependencies": {
@@ -29,16 +38,17 @@
     "@phosphor-icons/react": "2.1.10",
     "@remixicon/react": "4.9.0",
     "@shadcn/react": "0.3.1",
-    "@tabler/icons-react": "3.53.0",
+    "@tabler/icons-react": "3.55.0",
     "class-variance-authority": "0.7.1",
     "cmdk": "1.1.1",
     "input-otp": "1.5.0",
-    "lucide-react": "1.81.0",
-    "next": "16.4.6",
+    "lucide-react": "1.87.0",
+    "next": "16.5.0",
     "react": "19.3.1",
-    "react-day-picker": "10.0.2"
+    "react-day-picker": "10.0.2",
+    "shiki": "4.6.0"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   }
 }

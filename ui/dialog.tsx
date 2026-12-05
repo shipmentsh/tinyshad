@@ -43,7 +43,7 @@ function DialogContent({
       {children}
       {showCloseButton && (
         <DialogClose variant="ghost" size="icon-sm" className="absolute end-2 top-2">
-          <XIcon />
+          <XIcon aria-hidden />
           <span className="sr-only">Close</span>
         </DialogClose>
       )}
@@ -93,6 +93,13 @@ function DialogDescription({ className, ...props }: React.ComponentProps<"p">) {
   );
 }
 
+// A <dialog> is in the top layer and its backdrop is ::backdrop, so these render nothing of their own.
+function DialogPortal({ children }: { children?: React.ReactNode }) {
+  return children;
+}
+
+const DialogOverlay: React.FC<React.ComponentProps<"div">> = () => null;
+
 export {
   Dialog,
   DialogClose,
@@ -100,6 +107,8 @@ export {
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogOverlay,
+  DialogPortal,
   DialogTitle,
   DialogTrigger,
 };

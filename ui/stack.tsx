@@ -17,7 +17,7 @@ const stackVariants = cva("flex min-w-0", {
     },
     align: {
       start: "items-start",
-      center: "items-center text-center",
+      center: "items-center",
       end: "items-end",
     },
     justify: {

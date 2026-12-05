@@ -24,13 +24,20 @@ export async function shut(dialog: HTMLDialogElement) {
   dialog.close();
 }
 
+const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+
 /** Shows a popover that's about to close until its closing animation is over. */
-export function leave(popover: HTMLElement) {
+export async function leave(popover: HTMLElement) {
   popover.dataset.endingStyle = "";
-  requestAnimationFrame(async () => {
-    await done(own(popover));
-    delete popover.dataset.endingStyle;
-  });
+  await frame();
+  await done(own(popover));
+  delete popover.dataset.endingStyle;
+}
+
+/** Waits for the opening animation, which starts the frame after it opens. */
+export async function entered(popup: HTMLElement) {
+  await frame();
+  await done(own(popup));
 }
 
 const opposite: Record<string, string> = {

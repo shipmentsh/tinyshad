@@ -5,6 +5,8 @@ import * as React from "react";
 import { merge } from "./lib/merge";
 import { useMark, useRefs, useValue } from "./lib/shared";
 
+export const start = "use";
+
 type CollapsibleProps = React.ComponentProps<"div"> & {
   open?: boolean;
   defaultOpen?: boolean;

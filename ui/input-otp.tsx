@@ -40,7 +40,7 @@ function InputOTPSlot({ className, ...props }: React.ComponentProps<typeof OTPSl
 function InputOTPSeparator(props: React.ComponentProps<"div">) {
   return (
     <div role="separator" data-slot="input-otp-separator" {...props}>
-      <MinusIcon size={16} />
+      <MinusIcon aria-hidden size={16} />
     </div>
   );
 }

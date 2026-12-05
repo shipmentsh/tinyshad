@@ -1,4 +1,4 @@
-import type * as React from "react";
+import * as React from "react";
 
 import { cn } from "./lib/cn";
 
@@ -9,25 +9,53 @@ function Progress({
   value,
   min = 0,
   max = 100,
+  format,
+  locale,
+  getAriaValueText,
   ...props
-}: Omit<React.ComponentProps<"progress">, "value"> & {
+}: Omit<React.ComponentProps<"progress">, "value" | "children"> & {
   value: number | null;
   min?: number;
   max?: number;
+  format?: Intl.NumberFormatOptions;
+  locale?: Intl.LocalesArgument;
+  getAriaValueText?: (formatted: string | null, value: number | null) => string;
+  children?: React.ReactNode;
 }) {
-  const percent = value === null ? 0 : Math.round(((value - min) / (max - min)) * 100);
+  const share = value === null ? 0 : (value - min) / (max - min);
+  const formatted =
+    value === null
+      ? null
+      : format
+        ? new Intl.NumberFormat(locale, format).format(value)
+        : new Intl.NumberFormat(locale, { style: "percent" }).format(share);
+  const text = getAriaValueText
+    ? getAriaValueText(formatted, value)
+    : (formatted ?? "indeterminate progress");
   return (
     <label
       data-slot="progress"
       data-indeterminate={value === null ? "" : undefined}
+      data-progressing={value !== null && value < max ? "" : undefined}
       data-complete={value === max ? "" : undefined}
-      style={{ "--progress": percent, ...style } as React.CSSProperties}
+      style={
+        {
+          "--progress": Math.round(share * 100),
+          "--progress-value": JSON.stringify(formatted ?? ""),
+          ...style,
+        } as React.CSSProperties
+      }
       className={cn("group/progress relative flex flex-wrap justify-between gap-2", className)}
     >
-      {children}
+      {React.Children.map(children, (child) =>
+        React.isValidElement(child) && child.type === ProgressValue
+          ? React.cloneElement(child as React.ReactElement<ValueProps>, { formatted, value })
+          : child,
+      )}
       <progress
         value={value === null ? undefined : value - min}
         max={max - min}
+        aria-valuetext={text}
         className="sr-only"
         {...props}
       />
@@ -62,19 +90,28 @@ function ProgressLabel(props: React.ComponentProps<"span">) {
   return <span data-slot="progress-label" {...props} />;
 }
 
-function ProgressValue({ className, children, ...props }: React.ComponentProps<"span">) {
+type ValueProps = Omit<React.ComponentProps<"span">, "children"> & {
+  children?:
+    | React.ReactNode
+    | ((formatted: string | null, value: number | null) => React.ReactNode);
+  formatted?: string | null;
+  value?: number | null;
+};
+
+/** Shows the value as Progress formats it, or what `children` makes of it. */
+function ProgressValue({ className, children, formatted, value, ...props }: ValueProps) {
   return (
     <span
       aria-hidden
       data-slot="progress-value"
       className={cn(
-        !children &&
-          "[counter-reset:progress_var(--progress)] group-not-data-indeterminate/progress:before:content-[counter(progress)_'%']",
+        children === undefined &&
+          "group-not-data-indeterminate/progress:before:content-(--progress-value)",
         className,
       )}
       {...props}
     >
-      {children}
+      {typeof children === "function" ? children(formatted ?? null, value ?? null) : children}
     </span>
   );
 }

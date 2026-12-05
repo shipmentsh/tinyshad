@@ -463,11 +463,12 @@ test("carousel", async ({ page }) => {
 
 test("a carousel's api", async ({ page }) => {
   const part = page.locator("#carousel-api");
-  await expect(part.getByText("Photo 1 of 4")).toBeVisible();
+  // Four slides of half the width stop three times, as in Embla.
+  await expect(part.getByText("Photo 1 of 3")).toBeVisible();
   await part.getByRole("button", { name: "Last" }).click();
-  await expect(part.getByText("Photo 4 of 4")).toBeVisible();
-  await part.locator("[data-slot=carousel-content]").press("ArrowLeft");
-  await expect(part.getByText("Photo 3 of 4")).toBeVisible();
+  await expect(part.getByText("Photo 3 of 3")).toBeVisible();
+  await part.locator("[data-slot=carousel-content] > div").press("ArrowLeft");
+  await expect(part.getByText("Photo 2 of 3")).toBeVisible();
 });
 
 test("dragging a carousel", async ({ page }) => {
@@ -486,23 +487,27 @@ test("dragging a carousel", async ({ page }) => {
   const settled = (list: Locator, to: number[]) =>
     expect.poll(() => scrolled(list), { intervals: [700] }).toEqual(to);
 
-  const [wide, tall] = await page.locator("#carousel [data-slot=carousel-content]").all();
-  const step = (await box(wide!)).width + 16;
+  const rows = page.locator("#carousel [data-slot=carousel-content] > div");
+  await expect(rows).toHaveCount(2);
+  const [wide, tall] = await rows.all();
+  // The row reaches under the view by the gap before each slide.
+  const { width } = await box(wide!);
+  const step = Math.round(width);
   await drag(wide!, -100, 0);
   await settled(wide!, [0, 0]);
   await drag(wide!, -100, 0, 0);
   await settled(wide!, [step, 0]);
   await drag(wide!, -step * 0.6, 0);
-  await settled(wide!, [step * 2, 0]);
+  await settled(wide!, [Math.round(width * 2), 0]);
   await drag(wide!, 100, 0, 0);
   await settled(wide!, [step, 0]);
 
   await drag(tall!, 0, -100);
-  await settled(tall!, [0, 144]);
+  await settled(tall!, [0, Math.round((await box(tall!)).height)]);
   await drag(tall!, 0, 30, 0);
   await settled(tall!, [0, 0]);
 
-  const photos = page.locator("#carousel-api [data-slot=carousel-content]");
+  const photos = page.locator("#carousel-api [data-slot=carousel-content] > div");
   const link = photos.getByRole("link", { name: "Photo 1" });
   await photos.evaluate((element) => element.setAttribute("dir", "rtl"));
   const { x, y } = await box(link);
@@ -513,8 +518,8 @@ test("dragging a carousel", async ({ page }) => {
   await page.mouse.up();
   await expect(photos).not.toHaveAttribute("data-dragging");
   expect(page.url()).not.toContain("#photo");
-  await drag(photos, 300, 0, 0);
-  await settled(photos, [-(await box(photos)).width / 2 - 16, 0]);
+  await drag(photos, 60, 0, 0);
+  await settled(photos, [-Math.round((await box(photos)).width / 2), 0]);
   await photos.getByRole("link", { name: "Photo 2" }).click();
   expect(page.url()).toContain("#photo-2");
 });
@@ -551,10 +556,34 @@ test("collapsible and tabs", async ({ page }) => {
 
 test("copying code", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.locator("#code-block").getByRole("button", { name: "Copy" }).click();
+  await page.locator("#code-block").getByRole("button", { name: "Copy" }).first().click();
   await expect(page.locator("#code-block").getByRole("button", { name: "Copied" })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("hello");
 });
+
+for (const css of [true, false])
+  test(`on this page, ${css ? "by CSS" : "where CSS can't"}`, async ({ page }) => {
+    if (!css)
+      await page.addInitScript(() => {
+        const supports = CSS.supports.bind(CSS);
+        CSS.supports = (...args: [string]) =>
+          !args[0].startsWith("scroll-target") && supports(...args);
+      });
+    await page.reload();
+    const links = page.locator("[data-slot=on-this-page-link]");
+    const current = css ? ":target-current" : "[aria-current=location]";
+    await links.first().waitFor();
+    const marked = () =>
+      links.evaluateAll((all, current) => all.findIndex((one) => one.matches(current)), current);
+    for (const [id, at] of [
+      ["code-block", 1],
+      ["pagination", 2],
+      ["typeset", 3],
+    ] as const) {
+      await page.evaluate((id) => document.getElementById(id)!.scrollIntoView(), id);
+      await expect.poll(marked).toBe(at);
+    }
+  });
 
 test("checkbox, switch and radio group", async ({ page }) => {
   const checkbox = page.locator("#checkbox").getByRole("checkbox", { name: "Controlled" });
@@ -571,6 +600,10 @@ test("checkbox, switch and radio group", async ({ page }) => {
   await expect(free).toBeChecked();
   await page.getByRole("radio", { name: "B", exact: true }).press("ArrowUp");
   await expect(page.getByRole("radio", { name: "A", exact: true })).toBeChecked();
+  const fixed = page.getByRole("radiogroup", { name: "Fixed" });
+  await fixed.getByText("No").click();
+  await fixed.getByRole("radio", { name: "Yes" }).press("ArrowDown");
+  await expect(fixed.getByRole("radio", { name: "Yes" })).toBeChecked();
 });
 
 test("input group, one-time code", async ({ page }) => {
@@ -646,6 +679,7 @@ test("slider, toggle, calendar", async ({ page }) => {
   await expect(right).toHaveAttribute("aria-pressed", "true");
   const left = page.locator("#toggle-group").getByRole("button", { name: "Left" });
   await expect(left).toHaveAttribute("aria-pressed", "false");
+  await expect(left).toHaveAttribute("data-variant", "outline");
   await right.press("ArrowRight");
   await expect(left).toBeFocused();
   await expect(right).toHaveAttribute("tabindex", "-1");

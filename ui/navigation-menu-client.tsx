@@ -6,13 +6,18 @@ import { merge } from "./lib/merge";
 import { leave } from "./lib/motion";
 import { its, modified, rove, useMark, useName } from "./lib/shared";
 
+export const start = "idle";
+
 function MenuList(props: React.ComponentProps<"ul">) {
   function press(event: React.KeyboardEvent<HTMLUListElement>) {
     const item = event.target as HTMLElement;
-    if (event.key === "ArrowDown" && item.ariaExpanded === "false" && !modified(event)) {
+    const orientation = event.currentTarget.closest("nav")?.dataset.orientation;
+    const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
+    const opens = orientation !== "vertical" ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+    if (event.key === opens && item.ariaExpanded === "false" && !modified(event)) {
       event.preventDefault();
       item.click();
-    } else rove(event, ":scope > li > :is(button, a)", { loop: false });
+    } else rove(event, ":scope > li > :is(button, a)", { orientation, loop: false });
   }
   return <ul {...merge({ onKeyDown: press }, props)} />;
 }
@@ -92,7 +97,7 @@ function MenuPanel(props: React.ComponentProps<"div">) {
   function toggling(event: React.ToggleEvent<HTMLDivElement>) {
     const panel = event.currentTarget;
     if (event.newState === "open") delete panel.dataset.endingStyle;
-    else leave(panel);
+    else void leave(panel);
   }
   function followed(event: React.MouseEvent<HTMLDivElement>) {
     if ((event.target as Element).closest("a")) event.currentTarget.hidePopover();
@@ -105,7 +110,12 @@ function MenuPanel(props: React.ComponentProps<"div">) {
       id={id}
       popover="auto"
       {...merge(
-        { onClick: followed, onBeforeToggle: its(toggling), onToggle: its(toggled) },
+        {
+          onClick: followed,
+          onBeforeToggle: its(toggling),
+          onToggle: its(toggled),
+          className: "popup",
+        },
         props,
       )}
     />

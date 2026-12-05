@@ -30,7 +30,9 @@ function Section({
   as = "section",
   ...props
 }: React.ComponentProps<"section"> &
-  VariantProps<typeof sectionVariants> & { as?: "section" | "header" | "footer" | "div" }) {
+  VariantProps<typeof sectionVariants> & {
+    as?: "section" | "header" | "footer" | "main" | "article" | "aside" | "div";
+  }) {
   const Tag = as as "section";
   return (
     <Tag

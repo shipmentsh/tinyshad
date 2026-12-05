@@ -13,6 +13,8 @@ import { trigger, type ButtonVariants } from "./lib/button-variants";
 import { cn } from "./lib/cn";
 import type { PartProps } from "./lib/shared";
 
+export const start = "visible";
+
 function MessageScrollerProvider(
   props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>,
 ) {
@@ -101,7 +103,7 @@ function MessageScrollerButton({
     >
       {children ?? (
         <>
-          <ArrowDownIcon />
+          <ArrowDownIcon aria-hidden />
           <span className="sr-only">
             {direction === "end" ? "Scroll to end" : "Scroll to start"}
           </span>

@@ -123,15 +123,19 @@ function TraceCollapsibleTrigger({
 // What's closed stays in the page.
 function TraceCollapsibleContent({
   className,
+  children,
   keepMounted: _kept,
   ...props
 }: React.ComponentProps<"div"> & { keepMounted?: boolean }) {
   return (
-    <div
-      data-slot="trace-collapsible-content"
-      className={cn("ms-2 mt-2 mb-1 min-w-0 ps-4 wrap-break-word", className)}
-      {...props}
-    />
+    <div data-slot="trace-collapsible-content" className="ms-2 mt-2 mb-1 min-w-0 ps-4" {...props}>
+      <div
+        data-slot="trace-collapsible-content-inner"
+        className={cn("min-w-0 wrap-break-word", className)}
+      >
+        {children}
+      </div>
+    </div>
   );
 }
 

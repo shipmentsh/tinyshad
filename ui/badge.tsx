@@ -4,7 +4,7 @@ import { cn } from "./lib/cn";
 import { OrLink, type OrLinkProps } from "./or-link";
 
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center gap-1 rounded-md border border-transparent px-2 text-xs/5 whitespace-nowrap [&>svg]:size-3",
+  "group/badge inline-flex w-fit shrink-0 items-center gap-1 rounded-md border border-transparent px-2 text-xs/5 whitespace-nowrap [&>svg]:size-3",
   {
     variants: {
       variant: {

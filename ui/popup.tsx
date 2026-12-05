@@ -5,8 +5,10 @@ import * as React from "react";
 import { blockPage, PopupContainer } from "./layer";
 import type { TriggerProps } from "./lib/button-variants";
 import { merge } from "./lib/merge";
-import { shut } from "./lib/motion";
+import { entered, shut } from "./lib/motion";
 import { focus, its, useMark, useName, useRefs, useValue } from "./lib/shared";
+
+export const start = "use";
 
 type PopupProps = {
   children?: React.ReactNode;
@@ -32,7 +34,11 @@ function usePopupState({ open: given, defaultOpen = false, ...props }: PopupProp
   function changed(next: boolean) {
     change(next);
     countToggle();
-    props.onOpenChangeComplete?.(next);
+    const complete = props.onOpenChangeComplete;
+    if (!complete) return;
+    if (!next || !ref.current) return complete(next);
+    const popup = ref.current;
+    void entered(popup).then(() => popup.matches("[open], :popover-open") && complete(true));
   }
   return {
     name,
@@ -141,6 +147,10 @@ function ModalContent({ initialFocus, finalFocus, ref: theirs, ...props }: Modal
   const dismiss = context.dismiss && props.closedby !== "closerequest";
   const pressed = React.useRef(false);
   useMark(setId, props.id);
+  // The browser can open it before this starts.
+  React.useLayoutEffect(() => {
+    if (ref.current!.open) changed(true);
+  }, []);
   function hide() {
     change(false);
     if (!controlled) void shut(ref.current!);
@@ -213,6 +223,7 @@ function ModalContent({ initialFocus, finalFocus, ref: theirs, ...props }: Modal
             onPointerDown: press,
             onClick: clicked,
             onBlur: left,
+            className: "popup",
           },
           props,
         )}

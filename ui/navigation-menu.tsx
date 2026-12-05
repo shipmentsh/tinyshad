@@ -9,11 +9,13 @@ import { MenuItem, MenuList, MenuPanel, MenuTrigger } from "./navigation-menu-cl
 function NavigationMenu({
   className,
   align = "start",
+  orientation = "horizontal",
   delay,
   closeDelay,
   ...props
 }: React.ComponentProps<"nav"> & {
   align?: "start" | "center" | "end";
+  orientation?: "horizontal" | "vertical";
   delay?: number;
   closeDelay?: number;
 }) {
@@ -21,6 +23,7 @@ function NavigationMenu({
     <nav
       data-slot="navigation-menu"
       data-align={align}
+      data-orientation={orientation}
       data-delay={delay}
       data-close-delay={closeDelay}
       className={cn("group/navigation-menu flex max-w-max", className)}
@@ -33,7 +36,10 @@ function NavigationMenuList({ className, ...props }: React.ComponentProps<"ul">)
   return (
     <MenuList
       data-slot="navigation-menu-list"
-      className={cn("flex items-center gap-1", className)}
+      className={cn(
+        "flex items-center gap-1 group-data-[orientation=vertical]/navigation-menu:flex-col group-data-[orientation=vertical]/navigation-menu:items-stretch",
+        className,
+      )}
       {...props}
     />
   );
@@ -64,7 +70,10 @@ function NavigationMenuTrigger({ className, children, ...props }: React.Componen
       {...props}
     >
       {children}
-      <ChevronDownIcon className="size-4 group-aria-expanded/navigation-menu-trigger:rotate-180" />
+      <ChevronDownIcon
+        aria-hidden
+        className="size-4 group-aria-expanded/navigation-menu-trigger:rotate-180"
+      />
     </MenuTrigger>
   );
 }
@@ -74,7 +83,7 @@ function NavigationMenuContent({ className, ...props }: React.ComponentProps<"di
     <MenuPanel
       data-slot="navigation-menu-content"
       className={cn(
-        "z-50 my-2 max-w-[calc(100vw-1rem)] rounded-md border border-border bg-popover p-2 text-popover-foreground [position-anchor:--navigation-menu-item] [position-area:self-block-end_span-self-inline-end] [position-try-fallbacks:flip-inline] group-data-[align=center]/navigation-menu:[position-area:self-block-end_span-all] group-data-[align=end]/navigation-menu:[position-area:self-block-end_span-self-inline-start]",
+        "z-50 my-2 max-w-[calc(100vw-1rem)] rounded-md border border-border bg-popover p-2 text-popover-foreground [position-anchor:--navigation-menu-item] [position-area:self-block-end_span-self-inline-end] [position-try-fallbacks:flip-inline] group-data-[align=center]/navigation-menu:[position-area:self-block-end_span-all] group-data-[align=end]/navigation-menu:[position-area:self-block-end_span-self-inline-start] group-data-[orientation=vertical]/navigation-menu:mx-2 group-data-[orientation=vertical]/navigation-menu:my-0 group-data-[orientation=vertical]/navigation-menu:[position-area:self-inline-end_span-self-block-end]! group-data-[orientation=vertical]/navigation-menu:[position-try-fallbacks:flip-block]!",
         className,
       )}
       {...props}
@@ -102,12 +111,21 @@ function NavigationMenuLink({
   );
 }
 
+// The content is a popover in the top layer, placed under its trigger, so these render nothing of their own.
+function NavigationMenuPositioner({ children }: { children?: React.ReactNode }) {
+  return children;
+}
+
+const NavigationMenuIndicator: React.FC<React.ComponentProps<"div">> = () => null;
+
 export {
   NavigationMenu,
   NavigationMenuContent,
+  NavigationMenuIndicator,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuPositioner,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 };

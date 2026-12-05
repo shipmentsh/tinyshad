@@ -73,7 +73,7 @@
 @custom-variant data-panel-open (&:where([data-panel-open], [open] > summary));
 @custom-variant data-popup-open (&:where([data-popup-open], [aria-haspopup][aria-expanded="true"]));
 @custom-variant data-checked (&:where([data-checked], :checked));
-@custom-variant data-unchecked (&:where([data-unchecked], input:not(:checked)));
+@custom-variant data-unchecked (&:where([data-unchecked], :is([type="checkbox"], [type="radio"]):not(:checked)));
 @custom-variant data-disabled (&:where([data-disabled], :disabled));
 
 /* Makes a <details> open and close smoothly, with duration-200 beside it. */
@@ -98,38 +98,30 @@
   }
 }
 
-/* Grid's columns. */
-@theme {
-  --grid-template-columns-1-3: minmax(0, 1fr) minmax(0, 2fr);
-  --grid-template-columns-2-3: minmax(0, 2fr) minmax(0, 1fr);
-  --grid-template-columns-1-4: minmax(0, 1fr) minmax(0, 3fr);
-  --grid-template-columns-3-4: minmax(0, 3fr) minmax(0, 1fr);
-  --grid-template-columns-2-5: minmax(0, 2fr) minmax(0, 3fr);
-  --grid-template-columns-3-5: minmax(0, 3fr) minmax(0, 2fr);
-}
-@source inline("{,sm:,md:,lg:,xl:}grid-cols-{1,2,3,4,5,6,1-3,2-3,1-4,3-4,2-5,3-5}");
-
 @layer base {
   body {
     @apply bg-background text-foreground;
   }
-  :root:has(dialog:modal) {
-    overflow: hidden;
-  }
-  :is(dialog:not([open]), [popover]:not(:popover-open)):not([data-ending-style]) {
+}
+
+/* A dialog or popover: hidden while closed, and above the page while it closes. */
+@utility popup {
+  &:is(dialog:not([open]), [popover]:not(:popover-open)):not([data-ending-style]) {
     display: none !important;
   }
+  :root:has(&:modal) {
+    overflow: hidden;
+  }
   /* Keeps it above the page while it closes, where the browser can. */
-  [popover] {
+  :where(&[popover]) {
     transition: overlay 1s allow-discrete;
   }
-  [popover][data-ending-style] {
+  :where(&[popover][data-ending-style]) {
     display: block;
     pointer-events: none;
   }
   /* Tailwind's defaults, which Safari loses in @starting-style and when a popover flips. */
-  dialog,
-  [popover] {
+  :where(&) {
     --tw-translate-x: 0;
     --tw-translate-y: 0;
     --tw-scale-x: 1;
@@ -143,16 +135,14 @@
   }
 }
 
-@layer components {
-  .typeset {
-    --typeset-font-body: inherit;
-    --typeset-font-heading: var(--font-heading);
-    --typeset-font-mono: var(--font-mono);
-    --typeset-size: 1em;
-    --typeset-leading: 1.5;
-    --typeset-flow: 1.25em;
-  }
-  @scope (.typeset) to (.not-typeset) {
+@utility typeset {
+  --typeset-font-body: inherit;
+  --typeset-font-heading: var(--font-heading);
+  --typeset-font-mono: var(--font-mono);
+  --typeset-size: 1em;
+  --typeset-leading: 1.5;
+  --typeset-flow: 1.25em;
+  @scope (&) to (.not-typeset) {
     :scope {
       font-family: var(--typeset-font-body);
       font-size: var(--typeset-size);

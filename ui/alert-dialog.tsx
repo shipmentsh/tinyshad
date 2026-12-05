@@ -1,3 +1,4 @@
+import { cva, type VariantProps } from "class-variance-authority";
 import type * as React from "react";
 
 import { Button } from "./button";
@@ -22,22 +23,33 @@ function AlertDialogTrigger(props: TriggerProps) {
   return <ModalTrigger data-slot="alert-dialog-trigger" {...trigger(props)} />;
 }
 
+const alertDialogContentVariants = cva(
+  "group/alert-dialog-content m-auto grid max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] gap-4 overflow-y-auto rounded-lg border border-border bg-popover p-6 text-popover-foreground backdrop:bg-black/50",
+  {
+    variants: {
+      size: {
+        default: "max-w-lg",
+        sm: "max-w-xs",
+      },
+    },
+    defaultVariants: {
+      size: "default",
+    },
+  },
+);
+
 function AlertDialogContent({
   className,
   size = "default",
   ...props
-}: ModalContentProps & { size?: "default" | "sm" }) {
+}: ModalContentProps & VariantProps<typeof alertDialogContentVariants>) {
   return (
     <ModalContent
       role="alertdialog"
       closedby="closerequest"
       data-slot="alert-dialog-content"
       data-size={size}
-      className={cn(
-        "m-auto grid max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] gap-4 overflow-y-auto rounded-lg border border-border bg-popover p-6 text-popover-foreground backdrop:bg-black/50",
-        size === "sm" ? "max-w-xs" : "max-w-lg",
-        className,
-      )}
+      className={cn(alertDialogContentVariants({ size }), className)}
       {...props}
     />
   );
@@ -95,6 +107,13 @@ function AlertDialogCancel({ variant = "outline", ...props }: TriggerProps) {
   return <ModalClose data-slot="alert-dialog-cancel" {...trigger({ variant, ...props })} />;
 }
 
+// A <dialog> is in the top layer and its backdrop is ::backdrop, so these render nothing of their own.
+function AlertDialogPortal({ children }: { children?: React.ReactNode }) {
+  return children;
+}
+
+const AlertDialogOverlay: React.FC<React.ComponentProps<"div">> = () => null;
+
 export {
   AlertDialog,
   AlertDialogAction,
@@ -104,6 +123,8 @@ export {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
+  AlertDialogOverlay,
+  AlertDialogPortal,
   AlertDialogTitle,
   AlertDialogTrigger,
 };

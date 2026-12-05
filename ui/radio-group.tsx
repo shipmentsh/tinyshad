@@ -16,7 +16,7 @@ function RadioGroupItem({ className, ...props }: RadioProps) {
     <Radio
       data-slot="radio-group-item"
       className={cn(
-        "grid size-4 shrink-0 appearance-none place-content-center rounded-full border border-input before:size-2 before:rounded-full checked:border-primary checked:before:bg-primary disabled:opacity-50 aria-invalid:border-destructive forced-colors:appearance-auto",
+        "peer grid size-4 shrink-0 appearance-none place-content-center rounded-full border border-input before:size-2 before:rounded-full checked:border-primary checked:before:bg-primary disabled:opacity-50 aria-invalid:border-destructive forced-colors:appearance-auto",
         className,
       )}
       {...props}

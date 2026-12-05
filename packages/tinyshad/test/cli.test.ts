@@ -120,6 +120,12 @@ test("changes the icons", () => {
   expect(read("src/components/ui/icons.tsx")).toContain('from "@tabler/icons-react"');
 });
 
+test("brings the highlighter with the code block", () => {
+  const { run, list } = site();
+  run("add", "code-block");
+  expect(list("src/components/ui/lib")).toContain("highlighter.tsx");
+});
+
 test("has Next's Link in a Next, vinext or tinynext site", () => {
   for (const framework of ["next", "vinext", "tinynext"]) {
     const installed = { ...dependencies, [framework]: "1" };
@@ -142,6 +148,11 @@ test("says what's wrong", () => {
   expect(site().run("add", "nope")).toContain("There's no nope.");
   expect(site().run("icons", "nope")).toContain("The sets are");
   expect(site({ "src/app.css": "" }).run("add")).toContain("Set up Tailwind 4 first");
+  expect(site().run("init")).toContain("There's no init");
+  expect(site().run("remove")).toContain("There's no remove command.");
+  expect(site().run("add", "--css", "app.css")).toContain("There's no app.css.");
+  const prefixed = site({ "src/app.css": '@import "tailwindcss" prefix(tw);\n' });
+  expect(prefixed.run("add", "card")).toContain("gives Tailwind a prefix");
 });
 
 test("leaves a site's own icons alone", () => {
@@ -176,6 +187,14 @@ test("imports the theme once", () => {
   expect(read("src/app.css")).toBe(css);
 });
 
+test("sees the theme in the stylesheet it's told of", () => {
+  const css = '@import "tailwindcss";\n@import "../src/components/ui/theme.css";\n';
+  const { run, read } = site({ ".styles/app.css": css });
+  run("add", "card", "--css", ".styles/app.css");
+  expect(read(".styles/app.css")).toBe(css);
+  expect(read("src/app.css")).toBe('@import "tailwindcss";\n');
+});
+
 test("asks which stylesheet", () => {
   const { run, read } = site({ "emails/email.css": '@import "tailwindcss";\n' });
   expect(run("add", "card")).toContain("Say which with --css");
@@ -203,6 +222,10 @@ test("installs what's missing", () => {
     [{ "pnpm-lock.yaml": "" }, "pnpm add @tabler/icons-react@3"],
     [{ "pnpm-lock.yaml": "", "pnpm-workspace.yaml": "" }, "pnpm add -w @tabler/icons-react@3"],
     [{ "package.json": '{ "packageManager": "yarn@4.1.0" }' }, "yarn add @tabler/icons-react@3"],
+    [
+      { "package.json": '{ "workspaces": [] }', "yarn.lock": "# yarn lockfile v1\n" },
+      "yarn add -W @tabler/icons-react@3",
+    ],
   ] as const) {
     const { run } = site({ "package.json": "{}", ...files });
     expect(run("add", "spinner")).toContain(`this didn't work:\n${command}\n`);
@@ -221,4 +244,16 @@ test("every set has every icon", () => {
   );
   expect(names[0]).toHaveLength(17);
   for (const set of names) expect(set).toEqual(names[0]);
+});
+
+test("pins every package a part imports", () => {
+  const files = readdirSync(ui, { recursive: true, encoding: "utf8" }).filter((file) =>
+    /\.tsx?$/.test(file),
+  );
+  const packages = files.flatMap((file) =>
+    [...readFileSync(join(ui, file), "utf8").matchAll(/ from "([^".][^"]*)"/g)].map(
+      ([, from]) => /^(@[^/]+\/)?[^/]+/.exec(from!)![0],
+    ),
+  );
+  for (const name of new Set(packages)) expect(dependencies).toHaveProperty([name]);
 });

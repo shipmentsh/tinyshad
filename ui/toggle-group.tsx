@@ -1,5 +1,3 @@
-"use client";
-
 import type { VariantProps } from "class-variance-authority";
 import * as React from "react";
 
@@ -12,7 +10,7 @@ import {
   type ToggleProps,
 } from "./toggle-client";
 
-const ToggleGroupContext = React.createContext<VariantProps<typeof toggleVariants>>({});
+type Variants = VariantProps<typeof toggleVariants>;
 
 function ToggleGroup({
   className,
@@ -21,41 +19,48 @@ function ToggleGroup({
   spacing = 2,
   orientation = "horizontal",
   style,
+  children,
   ...props
-}: ToggleGroupProps & VariantProps<typeof toggleVariants> & { spacing?: number }) {
+}: ToggleGroupProps & Variants & { spacing?: number }) {
   return (
-    <ToggleGroupContext.Provider value={{ variant, size }}>
-      <ToggleGroupRoot
-        orientation={orientation}
-        data-slot="toggle-group"
-        data-variant={variant}
-        data-size={size}
-        data-spacing={spacing}
-        style={{ "--gap": spacing, ...style } as React.CSSProperties}
-        className={cn(
-          "flex w-fit items-center gap-[--spacing(var(--gap))] data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[spacing=0]:*:not-first:rounded-s-none data-[spacing=0]:*:not-last:rounded-e-none data-[orientation=horizontal]:data-[spacing=0]:*:not-first:border-s-0 data-[orientation=vertical]:data-[spacing=0]:*:rounded-none data-[orientation=vertical]:data-[spacing=0]:*:not-first:border-t-0",
-          className,
-        )}
-        {...props}
-      />
-    </ToggleGroupContext.Provider>
+    <ToggleGroupRoot
+      orientation={orientation}
+      data-slot="toggle-group"
+      data-variant={variant}
+      data-size={size}
+      data-spacing={spacing}
+      style={{ "--gap": spacing, ...style } as React.CSSProperties}
+      className={cn(
+        "group/toggle-group flex w-fit items-center gap-[--spacing(var(--gap))] data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[spacing=0]:*:not-first:rounded-s-none data-[spacing=0]:*:not-last:rounded-e-none data-[orientation=horizontal]:data-[spacing=0]:*:not-first:border-s-0 data-[orientation=vertical]:data-[spacing=0]:*:rounded-none data-[orientation=vertical]:data-[spacing=0]:*:not-first:border-t-0",
+        className,
+      )}
+      {...props}
+    >
+      {/* The items in it take its variant and size here, so their classes are made on the server. */}
+      {React.Children.map(children, (child) =>
+        React.isValidElement<Variants>(child) && child.type === ToggleGroupItem
+          ? React.cloneElement(child, {
+              ...(variant && { variant }),
+              ...(size && { size }),
+            })
+          : child,
+      )}
+    </ToggleGroupRoot>
   );
 }
 
 function ToggleGroupItem({
   className,
-  variant,
-  size,
+  variant = "default",
+  size = "default",
   ...props
-}: ToggleProps & VariantProps<typeof toggleVariants>) {
-  const group = React.useContext(ToggleGroupContext);
-  const chosen = { variant: group.variant ?? variant, size: group.size ?? size };
+}: ToggleProps & Variants) {
   return (
     <ToggleButton
       data-slot="toggle-group-item"
-      data-variant={chosen.variant}
-      data-size={chosen.size}
-      className={cn("shrink-0", toggleVariants(chosen), className)}
+      data-variant={variant}
+      data-size={size}
+      className={cn("shrink-0 focus-visible:z-10", toggleVariants({ variant, size }), className)}
       {...props}
     />
   );

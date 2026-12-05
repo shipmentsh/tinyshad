@@ -4,6 +4,9 @@ import { copy } from "./copy.ts";
 import { stop } from "./io.ts";
 import type { Part } from "./parts.ts";
 
+/** What a part brings that it doesn't import, as shadcn's do. */
+const brings: Record<string, string> = { "code-block": "lib/highlighter" };
+
 /**
  * The files for these parts and the parts they import, and the packages they use. `keepIcons`
  * leaves out icons.tsx, for a site with its own.
@@ -16,6 +19,7 @@ export const collect = (parts: Map<string, Part>, names: Iterable<string>, keepI
     const { file, text } = parts.get(name) ?? stop(copy.errors.noPart(name));
     if (files.has(file)) return;
     files.set(file, text);
+    if (brings[name]) add(brings[name]);
     for (const [, from = ""] of text.matchAll(/ from "([^"]+)"/g))
       if (from.startsWith("./")) add(path.posix.join(path.posix.dirname(file), from));
       else packages.add(/^(@[^/]+\/)?[^/]+/.exec(from)?.[0] ?? from);

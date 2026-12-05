@@ -10,6 +10,7 @@ export function merge<Props extends object>(
     const their = theirs[name as keyof Props] as unknown;
     if (their === undefined) all[name] = our;
     else if (name === "style") all[name] = { ...(our as object), ...(their as object) };
+    else if (name === "className") all[name] = `${our as string} ${their as string}`;
     else if (/^on[A-Z]/.test(name))
       all[name] = (event: Parameters<Handler>[0]) => {
         (their as Handler)(event);

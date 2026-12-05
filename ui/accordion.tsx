@@ -11,7 +11,13 @@ import { ChevronDownIcon } from "./icons";
 import { cn } from "./lib/cn";
 
 function Accordion({ className, ...props }: AccordionProps) {
-  return <AccordionRoot data-slot="accordion" className={cn("w-full", className)} {...props} />;
+  return (
+    <AccordionRoot
+      data-slot="accordion"
+      className={cn("flex w-full flex-col", className)}
+      {...props}
+    />
+  );
 }
 
 function AccordionItem({ className, ...props }: AccordionItemProps) {
@@ -35,7 +41,12 @@ function AccordionTrigger({ className, children, ...props }: React.ComponentProp
       {...props}
     >
       <h3>{children}</h3>
-      <ChevronDownIcon size={16} data-slot="accordion-trigger-icon" className="shrink-0" />
+      <ChevronDownIcon
+        aria-hidden
+        size={16}
+        data-slot="accordion-trigger-icon"
+        className="shrink-0"
+      />
     </AccordionSummary>
   );
 }

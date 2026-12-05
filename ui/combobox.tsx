@@ -10,6 +10,8 @@ import { trigger, type ButtonVariants } from "./lib/button-variants";
 import { cn } from "./lib/cn";
 import type { PartProps } from "./lib/shared";
 
+export const start = "use";
+
 const Combobox = ComboboxPrimitive.Root;
 
 function ComboboxValue(props: React.ComponentProps<typeof ComboboxPrimitive.Value>) {
@@ -23,7 +25,7 @@ function ComboboxTrigger({
   return (
     <ComboboxPrimitive.Trigger data-slot="combobox-trigger" {...trigger(props)}>
       {children}
-      <ChevronDownIcon className="size-4" />
+      <ChevronDownIcon aria-hidden className="size-4" />
     </ComboboxPrimitive.Trigger>
   );
 }
@@ -36,7 +38,7 @@ function ComboboxClear(props: PartProps<typeof ComboboxPrimitive.Clear>) {
       render={<InputGroupButton size="icon-xs" />}
       {...props}
     >
-      <XIcon />
+      <XIcon aria-hidden />
     </ComboboxPrimitive.Clear>
   );
 }
@@ -128,7 +130,7 @@ function ComboboxItem({ className, children, ...props }: PartProps<typeof Combob
     >
       {children}
       <ComboboxPrimitive.ItemIndicator className="absolute end-2">
-        <CheckIcon />
+        <CheckIcon aria-hidden />
       </ComboboxPrimitive.ItemIndicator>
     </ComboboxPrimitive.Item>
   );
@@ -210,7 +212,7 @@ function ComboboxChip({
           data-slot="combobox-chip-remove"
           {...trigger({ variant: "ghost", size: "icon-xs" })}
         >
-          <XIcon />
+          <XIcon aria-hidden />
         </ComboboxPrimitive.ChipRemove>
       )}
     </ComboboxPrimitive.Chip>

@@ -16,6 +16,8 @@ import { trigger, type ButtonVariants } from "./lib/button-variants";
 import { cn } from "./lib/cn";
 import type { PartProps } from "./lib/shared";
 
+export const start = "idle";
+
 const toast = ToastPrimitive.createToastManager();
 
 function ToastProvider(props: React.ComponentProps<typeof ToastPrimitive.Provider>) {
@@ -112,17 +114,17 @@ function ToastClose({
       data-slot="toast-close"
       {...trigger({ variant, size, ...props })}
     >
-      {children ?? <XIcon />}
+      {children ?? <XIcon aria-hidden />}
     </ToastPrimitive.Close>
   );
 }
 
 const icons = {
-  success: <CircleCheckIcon size={16} />,
-  info: <InfoIcon size={16} />,
-  warning: <TriangleAlertIcon size={16} />,
-  error: <OctagonXIcon size={16} />,
-  loading: <LoaderIcon size={16} className="animate-spin" />,
+  success: <CircleCheckIcon aria-hidden size={16} />,
+  info: <InfoIcon aria-hidden size={16} />,
+  warning: <TriangleAlertIcon aria-hidden size={16} />,
+  error: <OctagonXIcon aria-hidden size={16} />,
+  loading: <LoaderIcon aria-hidden size={16} className="animate-spin" />,
 };
 
 function ToastList() {

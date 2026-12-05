@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu } from "@base-ui/react/menu";
+import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
 import { CheckIcon, ChevronRightIcon } from "./icons";
@@ -9,6 +10,8 @@ import { trigger, type ButtonVariants } from "./lib/button-variants";
 import { cn } from "./lib/cn";
 import type { PartProps } from "./lib/shared";
 import { Link } from "./link";
+
+export const start = "use";
 
 function DropdownMenu(props: React.ComponentProps<typeof Menu.Root>) {
   return <Menu.Root {...props} />;
@@ -72,8 +75,20 @@ function DropdownMenuLabel({
   );
 }
 
-const item =
-  "relative flex items-center gap-2 rounded-sm px-2 py-1 outline-none select-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-inset:ps-8 data-[variant=destructive]:text-destructive [&_svg:not([class*=size-])]:size-4";
+const itemVariants = cva(
+  "relative flex items-center gap-2 rounded-sm px-2 py-1 outline-none select-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-inset:ps-8 [&_svg:not([class*=size-])]:size-4",
+  {
+    variants: {
+      variant: {
+        default: "",
+        destructive: "text-destructive",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  },
+);
 
 function DropdownMenuItem({
   className,
@@ -81,16 +96,16 @@ function DropdownMenuItem({
   variant = "default",
   href,
   ...props
-}: PartProps<typeof Menu.Item> & {
-  href?: string;
-  inset?: boolean;
-  variant?: "default" | "destructive";
-}) {
+}: PartProps<typeof Menu.Item> &
+  VariantProps<typeof itemVariants> & {
+    href?: string;
+    inset?: boolean;
+  }) {
   const shared = {
     "data-slot": "dropdown-menu-item",
     "data-inset": inset,
     "data-variant": variant,
-    className: cn(item, className),
+    className: cn(itemVariants({ variant }), className),
   };
   return href === undefined ? (
     <Menu.Item {...shared} {...props} />
@@ -113,11 +128,11 @@ function DropdownMenuSubTrigger({
     <Menu.SubmenuTrigger
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
-      className={cn(item, "data-popup-open:bg-accent", className)}
+      className={cn(itemVariants(), "data-popup-open:bg-accent", className)}
       {...props}
     >
       {children}
-      <ChevronRightIcon className="ms-auto rtl:rotate-180" />
+      <ChevronRightIcon aria-hidden className="ms-auto rtl:rotate-180" />
     </Menu.SubmenuTrigger>
   );
 }
@@ -149,12 +164,15 @@ function DropdownMenuCheckboxItem({
     <Menu.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
       data-inset={inset}
-      className={cn(item, "pe-8", className)}
+      className={cn(itemVariants(), "pe-8", className)}
       {...props}
     >
       {children}
-      <Menu.CheckboxItemIndicator className="absolute end-2">
-        <CheckIcon />
+      <Menu.CheckboxItemIndicator
+        data-slot="dropdown-menu-checkbox-item-indicator"
+        className="absolute end-2"
+      >
+        <CheckIcon aria-hidden />
       </Menu.CheckboxItemIndicator>
     </Menu.CheckboxItem>
   );
@@ -174,12 +192,15 @@ function DropdownMenuRadioItem({
     <Menu.RadioItem
       data-slot="dropdown-menu-radio-item"
       data-inset={inset}
-      className={cn(item, "pe-8", className)}
+      className={cn(itemVariants(), "pe-8", className)}
       {...props}
     >
       {children}
-      <Menu.RadioItemIndicator className="absolute end-2">
-        <CheckIcon />
+      <Menu.RadioItemIndicator
+        data-slot="dropdown-menu-radio-item-indicator"
+        className="absolute end-2"
+      >
+        <CheckIcon aria-hidden />
       </Menu.RadioItemIndicator>
     </Menu.RadioItem>
   );

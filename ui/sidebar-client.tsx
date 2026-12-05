@@ -6,6 +6,8 @@ import { merge } from "./lib/merge";
 import { focus, useValue } from "./lib/shared";
 import { ModalContent, Popup, PopupDescription, PopupTitle } from "./popup";
 
+export const start = "idle";
+
 const COOKIE = "sidebar_state";
 const SHORTCUT = "b";
 const MOBILE = "(max-width: 767px)";
@@ -109,6 +111,7 @@ function SidebarPanel({
       <Popup open={openMobile} onOpenChange={setOpenMobile}>
         <ModalContent
           dir={props.dir}
+          data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
           data-side={side}
@@ -127,10 +130,11 @@ function SidebarPanel({
       data-collapsible={state === "collapsed" ? collapsible : ""}
       data-side={side}
       data-variant={variant}
-      className="group peer hidden w-(--sidebar-width) shrink-0 text-sidebar-foreground data-[collapsible=icon]:w-(--sidebar-width-icon) data-[collapsible=icon]:not-data-[variant=sidebar]:w-[calc(var(--sidebar-width-icon)+--spacing(4))] data-[collapsible=offcanvas]:w-0 data-[side=right]:order-last md:block"
+      className="group peer hidden w-(--sidebar-width) shrink-0 text-sidebar-foreground data-[collapsible=icon]:w-(--sidebar-width-icon) data-[collapsible=icon]:not-data-[variant=sidebar]:w-[calc(var(--sidebar-width-icon)+--spacing(4))] data-[collapsible=offcanvas]:w-0 data-[side=left]:rtl:order-last data-[side=right]:ltr:order-last md:block"
     >
       <div data-slot="sidebar-container" data-side={side} {...props}>
         <div
+          data-sidebar="sidebar"
           data-slot="sidebar-inner"
           className="flex size-full flex-col overflow-hidden bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-border"
         >

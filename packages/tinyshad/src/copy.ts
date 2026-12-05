@@ -14,6 +14,12 @@ tinyshad icons <set>     Changes the icons
 
   errors: {
     option: (error: string) => `${error.split(". ")[0]}.\n\n${copy.help}`,
+    command: (name: string) => `There's no ${name} command.\n\n${copy.help}`,
+    init: () =>
+      `There's no init: tinyshad add sets the site up as it adds the parts.\n\n${copy.help}`,
+    noFile: (path: string) => `There's no ${path}.`,
+    prefix: (path: string) =>
+      `${path} gives Tailwind a prefix, and the parts' classes have none. Import Tailwind without prefix().`,
     notSite: "Run this in your site's folder.",
     noTailwind:
       'Set up Tailwind 4 first: no stylesheet here has @import "tailwindcss". If it\'s elsewhere, say where with --css.',

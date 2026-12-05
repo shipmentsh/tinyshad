@@ -7,6 +7,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { CheckIcon, SearchIcon } from "./icons";
 import { cn } from "./lib/cn";
 
+export const start = "use";
+
 function Command({ className, ...props }: React.ComponentProps<typeof CommandPrimitive>) {
   return (
     <CommandPrimitive
@@ -63,7 +65,7 @@ function CommandInput({
       data-slot="command-input-wrapper"
       className="flex items-center gap-2 border-b border-border px-3"
     >
-      <SearchIcon className="size-4 shrink-0" />
+      <SearchIcon aria-hidden className="size-4 shrink-0" />
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn("h-9 w-full outline-none disabled:opacity-50", className)}
@@ -144,7 +146,10 @@ function CommandItem({
       {...props}
     >
       {children}
-      <CheckIcon className="ms-auto size-4 opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+      <CheckIcon
+        aria-hidden
+        className="ms-auto size-4 opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100"
+      />
     </CommandPrimitive.Item>
   );
 }

@@ -150,6 +150,9 @@ test("an addon's popover stays open, and gives the focus to what's seen", async 
   await expect(page.getByText("In it")).toBeVisible();
 });
 
+// A slide's padding, the gap before it, is under the edge of the view.
+const SHOWN = { ratio: 0.85 };
+
 test("fast presses each move a carousel", async ({ page }) => {
   await open(page, "carousel");
   const part = page.locator("[data-slot=carousel]").first();
@@ -158,25 +161,25 @@ test("fast presses each move a carousel", async ({ page }) => {
     await next.click();
     await page.waitForTimeout(60);
   }
-  await expect(part.getByText("4")).toBeInViewport({ ratio: 1 });
+  await expect(part.getByText("4")).toBeInViewport(SHOWN);
   await page.waitForTimeout(400);
   await next.click();
-  await expect(part.getByText("5")).toBeInViewport({ ratio: 1 });
+  await expect(part.getByText("5")).toBeInViewport(SHOWN);
   expect(await said(page)).toContain("scroll");
 });
 
 test("a carousel's arrow keys, right to left and in a dialog", async ({ page }) => {
   await open(page, "carousel");
   const rtl = page.locator("[data-slot=carousel]").nth(1);
-  await rtl.locator("[data-slot=carousel-content]").focus();
+  await rtl.locator("[data-slot=carousel-content] > div").focus();
   await page.keyboard.press("Alt+ArrowLeft");
   await page.keyboard.press("ArrowLeft");
-  await expect(rtl.getByText("2")).toBeInViewport({ ratio: 1 });
+  await expect(rtl.getByText("2")).toBeInViewport(SHOWN);
   await button(page, "Dialog").click();
   const dialog = page.getByRole("dialog");
-  await dialog.locator("[data-slot=carousel-content]").focus();
+  await dialog.locator("[data-slot=carousel-content] > div").focus();
   await page.keyboard.press("ArrowRight");
-  await expect(dialog.getByText("2")).toBeInViewport({ ratio: 1 });
+  await expect(dialog.getByText("2")).toBeInViewport(SHOWN);
 });
 
 test("keys with a modifier are the browser's, and one tab has the focus", async ({ page }) => {

@@ -3,16 +3,35 @@
 import * as React from "react";
 
 import { merge } from "./lib/merge";
-import { modified, taken, useRefs } from "./lib/shared";
+import { modified, taken } from "./lib/shared";
+
+export const start = "visible";
 
 /** What has its own use for the arrows and the mouse. */
 const BUSY = "input, select, textarea, [contenteditable], audio, video, dialog, [popover]";
 
-type CarouselApi = ReturnType<typeof createApi>;
+type CarouselEvent = "select" | "scroll" | "reInit";
+
+interface CarouselApi {
+  scrollSnapList: () => number[];
+  selectedScrollSnap: () => number;
+  scrollTo: (index: number) => void;
+  scrollPrev: () => void;
+  scrollNext: () => void;
+  canScrollPrev: () => boolean;
+  canScrollNext: () => boolean;
+  containerNode: () => HTMLDivElement;
+  slideNodes: () => HTMLElement[];
+  on: (event: CarouselEvent, listener: (api: CarouselApi) => void) => CarouselApi;
+  off: (event: CarouselEvent, listener: (api: CarouselApi) => void) => CarouselApi;
+}
+
+type Api = CarouselApi & { moved: () => void; emit: (event: CarouselEvent) => void };
 
 /** Where a list can stop, as Embla's api says it. */
 function createApi(ref: React.RefObject<HTMLDivElement | null>, down: boolean, align: string) {
-  const listeners = new Set<() => void>();
+  const listeners = new Map<CarouselEvent, Set<(api: CarouselApi) => void>>();
+  const slides = () => [...ref.current!.children] as HTMLElement[];
   let goal: number | undefined;
   let timer = 0;
   /** Until it has stopped, the next one is counted from where it's going. */
@@ -28,8 +47,8 @@ function createApi(ref: React.RefObject<HTMLDivElement | null>, down: boolean, a
     return { list, size, room, rtl, at: Math.abs(down ? list.scrollTop : list.scrollLeft) };
   };
   function scrollSnapList() {
-    const { list, size, room, rtl } = view();
-    const boxes = [...list.children].map((child) => child.getBoundingClientRect());
+    const { size, room, rtl } = view();
+    const boxes = slides().map((child) => child.getBoundingClientRect());
     const first = boxes[0];
     const stops = boxes.map((box) => {
       const start = down
@@ -39,7 +58,8 @@ function createApi(ref: React.RefObject<HTMLDivElement | null>, down: boolean, a
           : box.left - first!.left;
       const free = size - (down ? box.height : box.width);
       const before = { start: 0, center: free / 2, end: free }[align] ?? 0;
-      return Math.round(Math.max(0, Math.min(room, start - before)));
+      // Within a pixel of the end, as widths have fractions, it's the end.
+      return Math.round(Math.max(0, start - before >= room - 1 ? room : start - before));
     });
     return [...new Set(stops)];
   }
@@ -57,7 +77,7 @@ function createApi(ref: React.RefObject<HTMLDivElement | null>, down: boolean, a
     const to = down ? { top: stop } : { left: rtl ? -stop : stop };
     list.scrollTo({ ...to, behavior: "smooth" });
   }
-  return {
+  const api: Api = {
     scrollSnapList,
     selectedScrollSnap,
     scrollTo,
@@ -67,17 +87,21 @@ function createApi(ref: React.RefObject<HTMLDivElement | null>, down: boolean, a
     canScrollPrev: () => view().at > 1,
     canScrollNext: () => view().at < view().room - 1,
     containerNode: () => ref.current!,
-    slideNodes: () => [...ref.current!.children] as HTMLElement[],
-    on(_event: "select", listener: () => void) {
-      listeners.add(listener);
+    slideNodes: slides,
+    on: (event, listener) => {
+      if (!listeners.has(event)) listeners.set(event, new Set());
+      listeners.get(event)!.add(listener);
+      return api;
     },
-    off(_event: "select", listener: () => void) {
-      listeners.delete(listener);
+    off: (event, listener) => {
+      listeners.get(event)?.delete(listener);
+      return api;
     },
-    select() {
-      for (const listener of listeners) listener();
+    emit: (event) => {
+      for (const listener of listeners.get(event) ?? []) listener(api);
     },
   };
+  return api;
 }
 
 type CarouselProps = React.ComponentProps<"div"> & {
@@ -88,7 +112,9 @@ type CarouselProps = React.ComponentProps<"div"> & {
 
 const CarouselContext = React.createContext<{
   carouselRef: React.RefObject<HTMLDivElement | null>;
-  api: CarouselApi;
+  api: Api;
+  orientation: "horizontal" | "vertical";
+  opts: CarouselProps["opts"];
   canScrollPrev: boolean;
   canScrollNext: boolean;
   scrollPrev: () => void;
@@ -110,11 +136,15 @@ function CarouselRoot({ orientation = "horizontal", opts, setApi, ...props }: Ca
     [orientation, align],
   );
   const [at, setAt] = React.useState({ canScrollPrev: false, canScrollNext: true, selected: 0 });
+  const snaps = React.useRef(0);
   function measure() {
     const canScrollPrev = api.canScrollPrev();
     const canScrollNext = api.canScrollNext();
     const selected = api.selectedScrollSnap();
-    if (selected !== at.selected) api.select();
+    const count = api.scrollSnapList().length;
+    if (snaps.current && count !== snaps.current) api.emit("reInit");
+    snaps.current = count;
+    if (selected !== at.selected) api.emit("select");
     if (
       selected !== at.selected ||
       canScrollPrev !== at.canScrollPrev ||
@@ -135,7 +165,9 @@ function CarouselRoot({ orientation = "horizontal", opts, setApi, ...props }: Ca
   }
   const { scrollPrev, scrollNext } = api;
   return (
-    <CarouselContext.Provider value={{ carouselRef, api, ...at, scrollPrev, scrollNext, measure }}>
+    <CarouselContext.Provider
+      value={{ carouselRef, api, orientation, opts, ...at, scrollPrev, scrollNext, measure }}
+    >
       <div
         role="region"
         aria-roledescription="carousel"
@@ -148,8 +180,18 @@ function CarouselRoot({ orientation = "horizontal", opts, setApi, ...props }: Ca
   );
 }
 
-function CarouselList({ ref: theirs, ...props }: React.ComponentProps<"div">) {
-  const { carouselRef, api, canScrollPrev, canScrollNext, measure } = useCarousel();
+/** The row of slides, which scrolls and has `className`, in a view, as in shadcn. */
+/** Classes for each orientation, which the server part works out, so `cn` stays off the page. */
+type Classes = { classes: Record<"horizontal" | "vertical", string> };
+
+function CarouselList({
+  ref: theirs,
+  classes,
+  children,
+  onScroll,
+  ...props
+}: React.ComponentProps<"div"> & Classes) {
+  const { carouselRef, api, orientation, canScrollPrev, canScrollNext, measure } = useCarousel();
   React.useEffect(() => {
     const observer = new ResizeObserver(measure);
     observer.observe(carouselRef.current!);
@@ -157,6 +199,7 @@ function CarouselList({ ref: theirs, ...props }: React.ComponentProps<"div">) {
   });
   function scrolled() {
     api.moved();
+    api.emit("scroll");
     measure();
   }
   function drag(event: React.MouseEvent<HTMLDivElement>) {
@@ -189,12 +232,29 @@ function CarouselList({ ref: theirs, ...props }: React.ComponentProps<"div">) {
     window.addEventListener("mousemove", move, { signal: stop.signal });
     window.addEventListener("mouseup", drop, { signal: stop.signal });
   }
+  // As in Embla: the view hides the row's margin, which the slides' padding fills.
   return (
-    <div
-      ref={useRefs(carouselRef, theirs)}
-      tabIndex={0}
-      {...merge({ onScroll: scrolled, onMouseDown: drag }, props)}
-    />
+    <div ref={theirs} className="overflow-hidden" {...props}>
+      <div
+        ref={carouselRef}
+        tabIndex={0}
+        className={classes[orientation]}
+        onScroll={(event) => {
+          scrolled();
+          onScroll?.(event);
+        }}
+        onMouseDown={drag}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function CarouselSlide({ classes, ...props }: React.ComponentProps<"div"> & Classes) {
+  const { orientation } = useCarousel();
+  return (
+    <div role="group" aria-roledescription="slide" className={classes[orientation]} {...props} />
   );
 }
 
@@ -216,6 +276,7 @@ export {
   CarouselButton,
   CarouselList,
   CarouselRoot,
+  CarouselSlide,
   useCarousel,
   type CarouselApi,
   type CarouselProps,

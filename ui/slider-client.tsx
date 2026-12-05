@@ -4,6 +4,8 @@ import * as React from "react";
 
 import { modified, useValue } from "./lib/shared";
 
+export const start = "visible";
+
 type SliderProps<Value extends number | readonly number[]> = Omit<
   React.ComponentProps<"div">,
   "defaultValue"
@@ -154,20 +156,21 @@ function SliderRoot<Value extends number | readonly number[]>({
         >
           <div
             data-slot="slider-range"
-            className="absolute rounded-lg bg-primary group-data-[orientation=horizontal]/slider:inset-y-0 group-data-[orientation=vertical]/slider:inset-x-0"
-            style={{
-              [down ? "bottom" : "insetInlineStart"]:
-                values.length > 1 ? `${at(values[0]!) * 100}%` : 0,
-              [down ? "top" : "insetInlineEnd"]: `${(1 - at(values.at(-1)!)) * 100}%`,
-            }}
+            className="absolute rounded-lg bg-primary group-data-[orientation=horizontal]/slider:inset-y-0 group-data-[orientation=horizontal]/slider:start-(--from) group-data-[orientation=horizontal]/slider:end-(--to) group-data-[orientation=vertical]/slider:inset-x-0 group-data-[orientation=vertical]/slider:top-(--to) group-data-[orientation=vertical]/slider:bottom-(--from)"
+            style={
+              {
+                "--from": values.length > 1 ? `${at(values[0]!) * 100}%` : "0%",
+                "--to": `${(1 - at(values.at(-1)!)) * 100}%`,
+              } as React.CSSProperties
+            }
           />
         </div>
         {values.map((one, index) => (
           <div
             key={index}
             data-slot="slider-thumb"
-            className="absolute size-4 rounded-lg border border-primary bg-background has-focus-visible:outline-2 has-focus-visible:outline-ring"
-            style={{ [down ? "bottom" : "insetInlineStart"]: `calc(${at(one)} * (100% - 1rem))` }}
+            className="absolute size-4 rounded-lg border border-primary bg-background has-focus-visible:outline-2 has-focus-visible:outline-ring group-data-[orientation=horizontal]/slider:start-(--at) group-data-[orientation=vertical]/slider:bottom-(--at)"
+            style={{ "--at": `calc(${at(one)} * (100% - 1rem))` } as React.CSSProperties}
           >
             <input
               ref={(input) => {
@@ -182,12 +185,10 @@ function SliderRoot<Value extends number | readonly number[]>({
               name={name}
               form={form}
               disabled={disabled}
-              {...(values.length > 1
-                ? {
-                    "aria-label": `${label ?? ""} ${index + 1}`.trim(),
-                    "aria-labelledby": labelledby && `${labelledby} ${own}${index}`,
-                  }
-                : { "aria-label": label, "aria-labelledby": labelledby })}
+              aria-label={values.length > 1 ? `${label ?? ""} ${index + 1}`.trim() : label}
+              aria-labelledby={
+                values.length > 1 ? labelledby && `${labelledby} ${own}${index}` : labelledby
+              }
               aria-orientation={orientation}
               aria-valuetext={format && new Intl.NumberFormat(locale as string, format).format(one)}
               onFocus={() => {

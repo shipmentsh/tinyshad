@@ -1,21 +1,33 @@
+import { cva, type VariantProps } from "class-variance-authority";
 import type * as React from "react";
 
 import { cn } from "./lib/cn";
+
+const cardVariants = cva(
+  "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-lg border border-border bg-card py-(--card-spacing) text-card-foreground has-[>img:first-child]:pt-0",
+  {
+    variants: {
+      size: {
+        default: "[--card-spacing:--spacing(6)]",
+        sm: "[--card-spacing:--spacing(4)]",
+      },
+    },
+    defaultVariants: {
+      size: "default",
+    },
+  },
+);
 
 function Card({
   className,
   size = "default",
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+}: React.ComponentProps<"div"> & VariantProps<typeof cardVariants>) {
   return (
     <div
       data-slot="card"
       data-size={size}
-      className={cn(
-        "flex flex-col gap-(--card-spacing) overflow-hidden rounded-lg border border-border bg-card py-(--card-spacing) text-card-foreground has-[>img:first-child]:pt-0",
-        size === "sm" ? "[--card-spacing:--spacing(4)]" : "[--card-spacing:--spacing(6)]",
-        className,
-      )}
+      className={cn(cardVariants({ size }), className)}
       {...props}
     />
   );

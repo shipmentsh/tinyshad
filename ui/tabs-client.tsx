@@ -5,6 +5,8 @@ import * as React from "react";
 import { merge } from "./lib/merge";
 import { rove, tabStop, useMark, useRefs, useValue } from "./lib/shared";
 
+export const start = "visible";
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Value = any;
 
@@ -23,6 +25,7 @@ const TabsContext = React.createContext<{
   setIds: React.Dispatch<React.SetStateAction<Record<string, string | undefined>>>;
   value: Value;
   setValue: (value: Value) => void;
+  controlled: boolean;
   orientation: "horizontal" | "vertical";
 } | null>(null);
 
@@ -57,7 +60,9 @@ function TabsRoot({
   const [ids, setIds] = React.useState<Record<string, string | undefined>>({});
   const [value, setValue] = useValue(given, defaultValue, onValueChange);
   return (
-    <TabsContext.Provider value={{ id, ids, setIds, value, setValue, orientation }}>
+    <TabsContext.Provider
+      value={{ id, ids, setIds, value, setValue, controlled: given !== undefined, orientation }}
+    >
       <div data-orientation={orientation} {...props} />
     </TabsContext.Provider>
   );
@@ -69,9 +74,12 @@ type TabListProps = React.ComponentProps<"div"> & {
 };
 
 function TabList({ activateOnFocus, loopFocus, ref: theirs, ...props }: TabListProps) {
-  const { orientation } = useTabs();
+  const { orientation, controlled } = useTabs();
   const ref = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
+    const all = [...ref.current!.querySelectorAll<HTMLElement>(TABS)];
+    // Without a value, or with a disabled tab's, the first tab that can be chosen is.
+    if (!controlled && !all.some((one) => one.ariaSelected === "true")) all[0]?.click();
     tabStop(ref.current!, TABS, (all) => all.find((one) => one.ariaSelected === "true"));
   });
   function focus(event: React.FocusEvent) {

@@ -5,6 +5,8 @@ import * as React from "react";
 import { merge } from "./lib/merge";
 import { its, rove, useRefs, useValue } from "./lib/shared";
 
+export const start = "use";
+
 type AccordionProps = Omit<React.ComponentProps<"div">, "defaultValue"> & {
   multiple?: boolean;
   value?: string[];
@@ -79,15 +81,21 @@ function AccordionDetails({
   const open = accordion.open.includes(item);
   const ref = React.useRef<HTMLDetailsElement>(null);
   const was = React.useRef(open);
+  const forced = React.useRef(false);
   const [toggles, countToggle] = React.useReducer((count: number) => count + 1, 0);
   // It opened, but the site can say it's closed.
   React.useLayoutEffect(() => {
-    if (toggles) ref.current!.open = open;
+    if (!toggles || ref.current!.open === open) return;
+    forced.current = true;
+    ref.current!.open = open;
   }, [open, toggles]);
   function toggled(event: React.ToggleEvent<HTMLDetailsElement>) {
     const next = event.currentTarget.open;
+    const ours = forced.current;
+    forced.current = false;
     if (next === was.current) return;
     was.current = next;
+    if (ours) return;
     accordion.change(item, next);
     onOpenChange?.(next);
     countToggle();

@@ -52,7 +52,7 @@ function PaginationPrevious({
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
     <PaginationLink aria-label="Go to previous page" size="default" {...props}>
-      <ChevronLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
+      <ChevronLeftIcon aria-hidden data-icon="inline-start" className="rtl:rotate-180" />
       <span className="hidden sm:block">{text}</span>
     </PaginationLink>
   );
@@ -65,7 +65,7 @@ function PaginationNext({
   return (
     <PaginationLink aria-label="Go to next page" size="default" {...props}>
       <span className="hidden sm:block">{text}</span>
-      <ChevronRightIcon data-icon="inline-end" className="rtl:rotate-180" />
+      <ChevronRightIcon aria-hidden data-icon="inline-end" className="rtl:rotate-180" />
     </PaginationLink>
   );
 }
@@ -77,7 +77,7 @@ function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span"
       className={cn("flex size-9 items-center justify-center", className)}
       {...props}
     >
-      <EllipsisIcon size={16} />
+      <EllipsisIcon aria-hidden size={16} />
       <span className="sr-only">More pages</span>
     </span>
   );

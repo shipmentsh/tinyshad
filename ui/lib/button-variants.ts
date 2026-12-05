@@ -4,7 +4,7 @@ import type * as React from "react";
 import { cn } from "./cn";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent whitespace-nowrap disabled:opacity-50 aria-disabled:opacity-50 aria-invalid:border-destructive [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent whitespace-nowrap disabled:opacity-50 aria-disabled:opacity-50 aria-invalid:border-destructive [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4",
   {
     variants: {
       variant: {

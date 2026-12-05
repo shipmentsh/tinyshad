@@ -14,14 +14,15 @@ const headingVariants = cva("font-heading font-bold", {
   },
 });
 
-const sizes = { 1: "lg", 2: "default", 3: "sm" } as const;
+const sizes = { 1: "lg", 2: "default", 3: "sm", 4: "sm", 5: "sm", 6: "sm" } as const;
 
 function Heading({
   className,
   level = 1,
   size = sizes[level],
   ...props
-}: React.ComponentProps<"h1"> & VariantProps<typeof headingVariants> & { level?: 1 | 2 | 3 }) {
+}: React.ComponentProps<"h1"> &
+  VariantProps<typeof headingVariants> & { level?: 1 | 2 | 3 | 4 | 5 | 6 }) {
   const Tag = `h${level}` as const;
   return (
     <Tag

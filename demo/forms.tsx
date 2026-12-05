@@ -132,6 +132,14 @@ export function Forms() {
             <RadioGroupItem value="c" disabled /> C
           </Label>
         </RadioGroup>
+        <RadioGroup defaultValue="yes" readOnly aria-label="Fixed">
+          <Label>
+            <RadioGroupItem value="yes" /> Yes
+          </Label>
+          <Label>
+            <RadioGroupItem value="no" /> No
+          </Label>
+        </RadioGroup>
       </Part>
       <Part name="input-group">
         <InputGroup>

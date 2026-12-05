@@ -53,7 +53,7 @@ function SheetContent({
       {children}
       {showCloseButton && (
         <SheetClose variant="ghost" size="icon-sm" className="absolute end-2 top-2">
-          <XIcon />
+          <XIcon aria-hidden />
           <span className="sr-only">Close</span>
         </SheetClose>
       )}

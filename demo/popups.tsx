@@ -154,7 +154,9 @@ export function Popups() {
   React.useEffect(() => {
     const select = () => setSlide(slides!.selectedScrollSnap());
     slides?.on("select", select);
-    return () => slides?.off("select", select);
+    return () => {
+      slides?.off("select", select);
+    };
   }, [slides]);
   const [command, setCommand] = React.useState(false);
   const [popover, setPopover] = React.useState(false);
@@ -415,7 +417,7 @@ export function Popups() {
         <p>
           Photo {slide + 1} of {slides?.scrollSnapList().length}
         </p>
-        <Button onClick={() => slides?.scrollTo(3)}>Last</Button>
+        <Button onClick={() => slides?.scrollTo(slides.scrollSnapList().length - 1)}>Last</Button>
       </Part>
       <Part name="sidebar-icons">
         <SidebarProvider defaultOpen={false} className="min-h-0">

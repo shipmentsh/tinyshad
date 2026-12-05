@@ -13,15 +13,19 @@ const bare = (file: string) =>
 
 /** The stylesheet that imports Tailwind, and whether one imports the theme already. */
 const stylesheet = (css: string | undefined) => {
+  if (css && !fs.existsSync(css)) stop(copy.errors.noFile(css));
   const all = fs.globSync("**/*.css", {
     exclude: (file) => /(^|[\\/])(node_modules|dist|\..+)$/.test(file),
   });
-  const hasTheme = all.some((file) => /@import[^;]*\bui\/theme\.css/.test(bare(file)));
+  const files = css ? [css, ...all] : all;
+  const hasTheme = files.some((file) => /@import[^;]*\bui\/theme\.css/.test(bare(file)));
   const found = css ? [css] : all.filter((file) => bare(file).match(TAILWIND));
   const styles = found[0];
   if (!hasTheme) {
     if (!styles) stop(copy.errors.noTailwind);
-    if (!bare(styles!).match(TAILWIND)) stop(copy.errors.notTailwind(styles!));
+    const imports = bare(styles!).match(TAILWIND);
+    if (!imports) stop(copy.errors.notTailwind(styles!));
+    if (imports!.some((line) => /\bprefix\(/.test(line))) stop(copy.errors.prefix(styles!));
     if (found[1]) stop(copy.errors.manyStylesheets(found));
   }
   return { styles, hasTheme };
@@ -30,8 +34,7 @@ const stylesheet = (css: string | undefined) => {
 /** The folder the parts go in: where they are already, or components/ui in src/ if there is one. */
 const partsFolder = () =>
   FOLDERS.find((folder) => fs.existsSync(path.join(folder, "tinyshad.json"))) ??
-  FOLDERS[Number(fs.existsSync("src"))] ??
-  "";
+  FOLDERS[Number(fs.existsSync("src"))]!;
 
 export type Site = ReturnType<typeof readSite>;
 

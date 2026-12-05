@@ -8,6 +8,8 @@ import { leave, settle } from "./lib/motion";
 import { focus, its, useMark, useRefs } from "./lib/shared";
 import { usePopup, type Focus } from "./popup";
 
+export const start = "use";
+
 function PopoverButton(props: React.ComponentProps<"button">) {
   const { name, id, open } = usePopup();
   return (
@@ -41,12 +43,16 @@ function PopoverPanel({
   const { name, id, setId, open, controlled, changed, toggles, labels } = popup;
   const ref = popup.ref as React.RefObject<HTMLDivElement | null>;
   useMark(setId, props.id);
+  // The browser can open it before this starts.
+  React.useLayoutEffect(() => {
+    if (ref.current!.matches(":popover-open")) changed(true);
+  }, []);
   React.useLayoutEffect(() => {
     if (open || controlled) ref.current!.togglePopover(open);
   }, [ref, open, controlled, toggles]);
   function toggling(event: React.ToggleEvent) {
     const trigger = document.querySelector(`[popovertarget="${id}"]`);
-    if (event.newState !== "open") leave(ref.current!);
+    if (event.newState !== "open") void leave(ref.current!);
     else if (trigger) settle(ref.current!, trigger, side, props.style!.positionArea as string);
   }
   function toggled(event: React.ToggleEvent) {
@@ -77,6 +83,7 @@ function PopoverPanel({
             onToggle: its(toggled),
             onBlur: left,
             style: { positionAnchor: `--${name}` },
+            className: "popup",
           },
           props,
         )}
