@@ -51,7 +51,7 @@ function PopoverPanel({
     if (open || controlled) ref.current!.togglePopover(open);
   }, [ref, open, controlled, toggles]);
   function toggling(event: React.ToggleEvent) {
-    const trigger = document.querySelector(`[popovertarget="${id}"]`);
+    const trigger = document.querySelector(`[popovertarget="${CSS.escape(id)}"]`);
     if (event.newState !== "open") void leave(ref.current!);
     else if (trigger) settle(ref.current!, trigger, side, props.style!.positionArea as string);
   }
@@ -64,7 +64,7 @@ function PopoverPanel({
     (initialFocus?.current ?? first ?? ref.current!).focus();
   }
   function left({ relatedTarget: to }: React.FocusEvent) {
-    const trigger = to?.matches(`[popovertarget="${id}"]`);
+    const trigger = to?.matches(`[popovertarget="${CSS.escape(id)}"]`);
     if (to && !trigger && !ref.current!.contains(to)) ref.current!.hidePopover();
   }
   return (

@@ -23,6 +23,7 @@
   },
   "files": [
     "dist",
+    "docs",
     "ui"
   ],
   "type": "module",
@@ -46,6 +47,7 @@
     "next": "16.5.0",
     "react": "19.3.1",
     "react-day-picker": "10.0.2",
+    "react-dom": "19.3.1",
     "shiki": "4.6.0"
   },
   "engines": {

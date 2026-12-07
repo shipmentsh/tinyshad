@@ -1,20 +1,19 @@
-"use client";
-
-import * as React from "react";
-import { DayPicker, type DayButton, type Locale } from "react-day-picker";
-
-import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from "./icons";
-import { buttonVariants, trigger, type ButtonVariants } from "./lib/button-variants";
+import {
+  CalendarDay,
+  CalendarPicker,
+  type CalendarDayProps,
+  type CalendarProps,
+} from "./calendar-client";
+import { buttonVariants, type ButtonVariants } from "./lib/button-variants";
 import { cn } from "./lib/cn";
 
-export const start = "use";
-
-const chevrons = {
-  left: ChevronLeftIcon,
-  right: ChevronRightIcon,
-  up: ChevronUpIcon,
-  down: ChevronDownIcon,
-};
+function dayClass(className?: string) {
+  return cn(
+    buttonVariants({ variant: "ghost", size: "icon" }),
+    "size-full min-h-(--cell-size) min-w-(--cell-size) flex-col gap-0 border-0 leading-none text-inherit data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground [&>span]:text-xs",
+    className,
+  );
+}
 
 function Calendar({
   className,
@@ -22,25 +21,17 @@ function Calendar({
   showOutsideDays = true,
   captionLayout = "label",
   buttonVariant = "ghost",
-  locale,
-  formatters,
-  components,
   ...props
-}: React.ComponentProps<typeof DayPicker> & {
+}: CalendarProps & {
   buttonVariant?: ButtonVariants["variant"];
 }) {
   const arrow = cn(buttonVariants({ variant: buttonVariant, size: "icon-sm" }));
   return (
-    <DayPicker
+    <CalendarPicker
       data-slot="calendar"
       showOutsideDays={showOutsideDays}
       captionLayout={captionLayout}
-      locale={locale}
       className={cn("w-fit p-2 [--cell-size:--spacing(8)]", className)}
-      formatters={{
-        formatMonthDropdown: (date) => date.toLocaleString(locale?.code, { month: "short" }),
-        ...formatters,
-      }}
       classNames={{
         months: "relative flex flex-col gap-4 md:flex-row",
         month: "flex w-full flex-col gap-4",
@@ -70,55 +61,14 @@ function Calendar({
         hidden: "invisible",
         ...classNames,
       }}
-      components={{
-        Chevron: ({ className, orientation = "down" }) => {
-          const Chevron = chevrons[orientation];
-          return (
-            <Chevron
-              className={cn("size-4", orientation !== "down" && "rtl:rotate-180", className)}
-            />
-          );
-        },
-        DayButton: (props) => <CalendarDayButton locale={locale} {...props} />,
-        ...components,
-      }}
+      day={dayClass()}
       {...props}
     />
   );
 }
 
-function CalendarDayButton({
-  className,
-  day,
-  modifiers,
-  locale,
-  ...props
-}: React.ComponentProps<typeof DayButton> & { locale?: Partial<Locale> }) {
-  const ref = React.useRef<HTMLButtonElement>(null);
-  const { focused, selected, range_start, range_middle, range_end } = modifiers;
-  React.useEffect(() => {
-    if (focused) ref.current?.focus();
-  }, [focused]);
-  return (
-    <button
-      type="button"
-      ref={ref}
-      data-day={day.date.toLocaleDateString(locale?.code)}
-      data-selected-single={selected && !range_start && !range_middle && !range_end}
-      data-range-start={range_start}
-      data-range-end={range_end}
-      data-range-middle={range_middle}
-      {...trigger({
-        variant: "ghost",
-        size: "icon",
-        className: cn(
-          "size-full min-h-(--cell-size) min-w-(--cell-size) flex-col gap-0 border-0 leading-none text-inherit data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground [&>span]:text-xs",
-          className,
-        ),
-        ...props,
-      })}
-    />
-  );
+function CalendarDayButton({ className, ...props }: CalendarDayProps) {
+  return <CalendarDay className={dayClass(className)} {...props} />;
 }
 
 export { Calendar, CalendarDayButton };

@@ -1,17 +1,21 @@
-"use client";
-
-import { Command as CommandPrimitive } from "cmdk";
 import type * as React from "react";
 
+import {
+  CommandEmptyBox,
+  CommandGroupBox,
+  CommandInDialog,
+  CommandInputBox,
+  CommandListBox,
+  CommandOption,
+  CommandRoot,
+  CommandSeparatorLine,
+} from "./command-client";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./dialog";
-import { CheckIcon, SearchIcon } from "./icons";
 import { cn } from "./lib/cn";
 
-export const start = "use";
-
-function Command({ className, ...props }: React.ComponentProps<typeof CommandPrimitive>) {
+function Command({ className, ...props }: React.ComponentProps<typeof CommandRoot>) {
   return (
-    <CommandPrimitive
+    <CommandRoot
       data-slot="command"
       className={cn(
         "flex size-full flex-col overflow-hidden rounded-lg bg-popover text-popover-foreground",
@@ -35,49 +39,32 @@ function CommandDialog({
   description?: string;
   showCloseButton?: boolean;
 }) {
-  // A dialog focuses the first thing in it, which is the list around the input.
-  function focused({ target }: React.FocusEvent) {
-    if (target.matches("[cmdk-root]")) target.querySelector("input")?.focus();
-  }
   return (
     <Dialog {...props}>
-      <DialogContent
-        className={cn("p-0", className)}
-        showCloseButton={showCloseButton}
-        onFocus={focused}
-      >
+      <DialogContent className={cn("p-0", className)} showCloseButton={showCloseButton}>
         <DialogHeader className="sr-only">
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        {children}
+        <CommandInDialog>{children}</CommandInDialog>
       </DialogContent>
     </Dialog>
   );
 }
 
-function CommandInput({
-  className,
-  ...props
-}: React.ComponentProps<typeof CommandPrimitive.Input>) {
+function CommandInput({ className, ...props }: React.ComponentProps<typeof CommandInputBox>) {
   return (
-    <div
-      data-slot="command-input-wrapper"
-      className="flex items-center gap-2 border-b border-border px-3"
-    >
-      <SearchIcon aria-hidden className="size-4 shrink-0" />
-      <CommandPrimitive.Input
-        data-slot="command-input"
-        className={cn("h-9 w-full outline-none disabled:opacity-50", className)}
-        {...props}
-      />
-    </div>
+    <CommandInputBox
+      data-slot="command-input"
+      className={cn("h-9 w-full outline-none disabled:opacity-50", className)}
+      {...props}
+    />
   );
 }
 
-function CommandList({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.List>) {
+function CommandList({ className, ...props }: React.ComponentProps<typeof CommandListBox>) {
   return (
-    <CommandPrimitive.List
+    <CommandListBox
       data-slot="command-list"
       className={cn(
         "max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",
@@ -88,12 +75,9 @@ function CommandList({ className, ...props }: React.ComponentProps<typeof Comman
   );
 }
 
-function CommandEmpty({
-  className,
-  ...props
-}: React.ComponentProps<typeof CommandPrimitive.Empty>) {
+function CommandEmpty({ className, ...props }: React.ComponentProps<typeof CommandEmptyBox>) {
   return (
-    <CommandPrimitive.Empty
+    <CommandEmptyBox
       data-slot="command-empty"
       className={cn("py-6 text-center", className)}
       {...props}
@@ -101,12 +85,9 @@ function CommandEmpty({
   );
 }
 
-function CommandGroup({
-  className,
-  ...props
-}: React.ComponentProps<typeof CommandPrimitive.Group>) {
+function CommandGroup({ className, ...props }: React.ComponentProps<typeof CommandGroupBox>) {
   return (
-    <CommandPrimitive.Group
+    <CommandGroupBox
       data-slot="command-group"
       className={cn(
         "p-1 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1 **:[[cmdk-group-heading]]:text-muted-foreground",
@@ -120,9 +101,9 @@ function CommandGroup({
 function CommandSeparator({
   className,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.Separator>) {
+}: React.ComponentProps<typeof CommandSeparatorLine>) {
   return (
-    <CommandPrimitive.Separator
+    <CommandSeparatorLine
       aria-hidden
       data-slot="command-separator"
       className={cn("h-px bg-border", className)}
@@ -131,26 +112,16 @@ function CommandSeparator({
   );
 }
 
-function CommandItem({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof CommandPrimitive.Item>) {
+function CommandItem({ className, ...props }: React.ComponentProps<typeof CommandOption>) {
   return (
-    <CommandPrimitive.Item
+    <CommandOption
       data-slot="command-item"
       className={cn(
         "group/command-item flex items-center gap-2 rounded-sm px-2 py-1 select-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground [&_svg:not([class*=size-])]:size-4",
         className,
       )}
       {...props}
-    >
-      {children}
-      <CheckIcon
-        aria-hidden
-        className="ms-auto size-4 opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100"
-      />
-    </CommandPrimitive.Item>
+    />
   );
 }
 

@@ -22,7 +22,8 @@ function Progress({
   getAriaValueText?: (formatted: string | null, value: number | null) => string;
   children?: React.ReactNode;
 }) {
-  const share = value === null ? 0 : (value - min) / (max - min);
+  const at = value === null ? null : Math.min(Math.max(value, min), max);
+  const share = at === null ? 0 : max > min ? (at - min) / (max - min) : 1;
   const formatted =
     value === null
       ? null
@@ -36,8 +37,8 @@ function Progress({
     <label
       data-slot="progress"
       data-indeterminate={value === null ? "" : undefined}
-      data-progressing={value !== null && value < max ? "" : undefined}
-      data-complete={value === max ? "" : undefined}
+      data-progressing={at !== null && at < max ? "" : undefined}
+      data-complete={at === max ? "" : undefined}
       style={
         {
           "--progress": Math.round(share * 100),
@@ -53,7 +54,7 @@ function Progress({
           : child,
       )}
       <progress
-        value={value === null ? undefined : value - min}
+        value={at === null ? undefined : at - min}
         max={max - min}
         aria-valuetext={text}
         className="sr-only"

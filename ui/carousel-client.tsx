@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { merge } from "./lib/merge";
-import { modified, taken } from "./lib/shared";
+import { modified, taken, useLatest } from "./lib/shared";
 
 export const start = "visible";
 
@@ -192,11 +192,12 @@ function CarouselList({
   ...props
 }: React.ComponentProps<"div"> & Classes) {
   const { carouselRef, api, orientation, canScrollPrev, canScrollNext, measure } = useCarousel();
+  const resized = useLatest(measure);
   React.useEffect(() => {
-    const observer = new ResizeObserver(measure);
+    const observer = new ResizeObserver(resized);
     observer.observe(carouselRef.current!);
     return () => observer.disconnect();
-  });
+  }, [carouselRef, resized]);
   function scrolled() {
     api.moved();
     api.emit("scroll");

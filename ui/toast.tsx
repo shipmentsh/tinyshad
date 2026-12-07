@@ -1,47 +1,30 @@
-"use client";
-
-import { Toast as ToastPrimitive } from "@base-ui/react/toast";
 import type * as React from "react";
 
-import {
-  CircleCheckIcon,
-  InfoIcon,
-  LoaderIcon,
-  OctagonXIcon,
-  TriangleAlertIcon,
-  XIcon,
-} from "./icons";
-import { layer, useTopModal } from "./layer";
+import { XIcon } from "./icons";
 import { trigger, type ButtonVariants } from "./lib/button-variants";
 import { cn } from "./lib/cn";
-import type { PartProps } from "./lib/shared";
+import {
+  ToastActionPart,
+  ToastClosePart,
+  ToastDescriptionPart,
+  ToastIcon,
+  ToastList,
+  ToastPortal,
+  ToastProvider,
+  ToastRoot,
+  ToastTitlePart,
+  ToastViewport as ToastViewportPart,
+  createToastManager,
+  toast,
+  useToastManager,
+} from "./toast-client";
 
-export const start = "idle";
-
-const toast = ToastPrimitive.createToastManager();
-
-function ToastProvider(props: React.ComponentProps<typeof ToastPrimitive.Provider>) {
-  return <ToastPrimitive.Provider {...props} />;
-}
-
-function ToastPortal({ className, ...props }: PartProps<typeof ToastPrimitive.Portal>) {
+function ToastViewport({ className, ...props }: React.ComponentProps<typeof ToastViewportPart>) {
   return (
-    <ToastPrimitive.Portal
-      data-slot="toast-portal"
-      container={useTopModal()}
-      className={cn("contents", className)}
-      {...props}
-    />
-  );
-}
-
-function ToastViewport({ className, ...props }: PartProps<typeof ToastPrimitive.Viewport>) {
-  return (
-    <ToastPrimitive.Viewport
-      render={layer}
+    <ToastViewportPart
       data-slot="toast-viewport"
       className={cn(
-        "fixed inset-x-4 top-auto bottom-4 flex w-auto flex-col-reverse gap-2 sm:start-auto sm:w-96",
+        "popup fixed inset-x-4 top-auto bottom-4 flex w-auto flex-col-reverse gap-2 overflow-visible bg-transparent text-inherit sm:start-auto sm:w-96",
         className,
       )}
       {...props}
@@ -49,9 +32,9 @@ function ToastViewport({ className, ...props }: PartProps<typeof ToastPrimitive.
   );
 }
 
-function Toast({ className, ...props }: PartProps<typeof ToastPrimitive.Root>) {
+function Toast({ className, ...props }: React.ComponentProps<typeof ToastRoot>) {
   return (
-    <ToastPrimitive.Root
+    <ToastRoot
       data-slot="toast"
       className={cn(
         "translate-x-(--toast-swipe-movement-x) translate-y-(--toast-swipe-movement-y) rounded-md border border-border bg-popover text-popover-foreground select-none data-limited:hidden",
@@ -62,9 +45,9 @@ function Toast({ className, ...props }: PartProps<typeof ToastPrimitive.Root>) {
   );
 }
 
-function ToastContent({ className, ...props }: PartProps<typeof ToastPrimitive.Content>) {
+function ToastContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <ToastPrimitive.Content
+    <div
       data-slot="toast-content"
       className={cn("flex items-center gap-3 p-4", className)}
       {...props}
@@ -72,19 +55,18 @@ function ToastContent({ className, ...props }: PartProps<typeof ToastPrimitive.C
   );
 }
 
-function ToastTitle({ className, ...props }: PartProps<typeof ToastPrimitive.Title>) {
+function ToastTitle({ className, ...props }: React.ComponentProps<typeof ToastTitlePart>) {
   return (
-    <ToastPrimitive.Title
-      data-slot="toast-title"
-      className={cn("font-bold", className)}
-      {...props}
-    />
+    <ToastTitlePart data-slot="toast-title" className={cn("font-bold", className)} {...props} />
   );
 }
 
-function ToastDescription({ className, ...props }: PartProps<typeof ToastPrimitive.Description>) {
+function ToastDescription({
+  className,
+  ...props
+}: React.ComponentProps<typeof ToastDescriptionPart>) {
   return (
-    <ToastPrimitive.Description
+    <ToastDescriptionPart
       data-slot="toast-description"
       className={cn("text-muted-foreground", className)}
       {...props}
@@ -96,10 +78,8 @@ function ToastAction({
   variant = "outline",
   size = "sm",
   ...props
-}: PartProps<typeof ToastPrimitive.Action> & ButtonVariants) {
-  return (
-    <ToastPrimitive.Action data-slot="toast-action" {...trigger({ variant, size, ...props })} />
-  );
+}: React.ComponentProps<typeof ToastActionPart> & ButtonVariants) {
+  return <ToastActionPart data-slot="toast-action" {...trigger({ variant, size, ...props })} />;
 }
 
 function ToastClose({
@@ -107,62 +87,42 @@ function ToastClose({
   variant = "ghost",
   size = "icon-sm",
   ...props
-}: PartProps<typeof ToastPrimitive.Close> & ButtonVariants) {
+}: React.ComponentProps<typeof ToastClosePart> & ButtonVariants) {
   return (
-    <ToastPrimitive.Close
+    <ToastClosePart
       aria-label="Close toast"
       data-slot="toast-close"
       {...trigger({ variant, size, ...props })}
     >
       {children ?? <XIcon aria-hidden />}
-    </ToastPrimitive.Close>
+    </ToastClosePart>
   );
 }
 
-const icons = {
-  success: <CircleCheckIcon aria-hidden size={16} />,
-  info: <InfoIcon aria-hidden size={16} />,
-  warning: <TriangleAlertIcon aria-hidden size={16} />,
-  error: <OctagonXIcon aria-hidden size={16} />,
-  loading: <LoaderIcon aria-hidden size={16} className="animate-spin" />,
-};
-
-function ToastList() {
-  const { toasts } = ToastPrimitive.useToastManager();
-  return toasts.map((item) => (
-    <Toast key={item.id} toast={item}>
-      <ToastContent>
-        {icons[item.type as keyof typeof icons]}
-        <div className="min-w-0 flex-1">
-          <ToastTitle />
-          <ToastDescription />
-        </div>
-        <ToastAction />
-        <ToastClose />
-      </ToastContent>
-    </Toast>
-  ));
-}
-
-function Toaster({
-  children,
-  toastManager = toast,
-  ...props
-}: React.ComponentProps<typeof ToastPrimitive.Provider>) {
+function Toaster({ children, ...props }: React.ComponentProps<typeof ToastProvider>) {
   return (
-    <ToastProvider toastManager={toastManager} {...props}>
+    <ToastProvider {...props}>
       {children}
       <ToastPortal>
         <ToastViewport>
-          <ToastList />
+          <ToastList>
+            <Toast>
+              <ToastContent>
+                <ToastIcon />
+                <div className="min-w-0 flex-1">
+                  <ToastTitle />
+                  <ToastDescription />
+                </div>
+                <ToastAction />
+                <ToastClose />
+              </ToastContent>
+            </Toast>
+          </ToastList>
         </ToastViewport>
       </ToastPortal>
     </ToastProvider>
   );
 }
-
-const createToastManager = ToastPrimitive.createToastManager;
-const useToastManager = ToastPrimitive.useToastManager;
 
 export {
   Toaster,
@@ -171,6 +131,7 @@ export {
   ToastClose,
   ToastContent,
   ToastDescription,
+  ToastList,
   ToastPortal,
   ToastProvider,
   ToastTitle,

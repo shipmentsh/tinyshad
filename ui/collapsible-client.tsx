@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { merge } from "./lib/merge";
-import { useMark, useRefs, useValue } from "./lib/shared";
+import { useLatest, useMark, useRefs, useValue } from "./lib/shared";
 
 export const start = "use";
 
@@ -78,12 +78,12 @@ function CollapsiblePanel({
   React.useLayoutEffect(() => {
     if (hiddenUntilFound && !open) ref.current!.setAttribute("hidden", "until-found");
   }, [hiddenUntilFound, open]);
+  const found = useLatest(() => setOpen(true));
   React.useEffect(() => {
     const panel = ref.current!;
-    const found = () => setOpen(true);
     panel.addEventListener("beforematch", found);
     return () => panel.removeEventListener("beforematch", found);
-  });
+  }, [found]);
   return (
     <div
       id={id}

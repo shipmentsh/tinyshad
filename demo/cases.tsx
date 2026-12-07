@@ -17,8 +17,10 @@ import {
   NavigationMenuTrigger,
 } from "../ui/navigation-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
+import { Progress } from "../ui/progress";
 import { Slider } from "../ui/slider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
+import { Toaster, createToastManager } from "../ui/toast";
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import { Trace, TraceCollapsible, TraceCollapsibleTrigger } from "../ui/trace";
@@ -50,6 +52,10 @@ function Slides(props: React.ComponentProps<typeof CarouselContent>) {
     </Carousel>
   );
 }
+
+const toasts = createToastManager();
+let count = 0;
+let done = () => {};
 
 const cases: Record<string, React.ReactNode> = {
   refs: (
@@ -275,6 +281,33 @@ const cases: Record<string, React.ReactNode> = {
       <CodeBlock>
         <CodeBlockCopyButton value="a" />
       </CodeBlock>
+    </>
+  ),
+  toasts: (
+    <Toaster toastManager={toasts} timeout={500} limit={2}>
+      <button onClick={() => toasts.add({ title: `Toast ${++count}` })}>Add</button>
+      <button
+        onClick={() =>
+          void toasts.promise(new Promise<void>((resolve) => (done = resolve)), {
+            loading: "Saving",
+            success: { title: "Saved", timeout: 0 },
+            error: "Failed",
+          })
+        }
+      >
+        Promise
+      </button>
+      <button onClick={() => done()}>Resolve</button>
+    </Toaster>
+  ),
+  empty: (
+    <>
+      <Progress value={5} min={5} max={5} />
+      <Progress value={150} />
+      <Slider aria-label="One" min={5} max={5} defaultValue={[5]} />
+      <div dir="rtl" className="w-60">
+        <Slider aria-label="Ends" defaultValue={[0, 100]} />
+      </div>
     </>
   ),
 };

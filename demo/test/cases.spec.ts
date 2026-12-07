@@ -237,3 +237,45 @@ test("a site's colors in a layer win", async ({ page }) => {
   await page.addStyleTag({ content: "@layer base { :root { --background: rgb(1, 2, 3); } }" });
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(1, 2, 3)");
 });
+
+test("toasts wait while hovered, past their limit, and for a promise", async ({ page }) => {
+  await open(page, "toasts");
+  const toast = page.locator("[data-slot=toast]");
+  for (let index = 0; index < 3; index++) await button(page, "Add").click();
+  await expect(toast.filter({ visible: true })).toHaveText(["Toast 3", "Toast 2"]);
+  await toast.first().hover();
+  await page.waitForTimeout(800);
+  await expect(toast.filter({ visible: true })).toHaveCount(2);
+  await page.mouse.move(0, 0);
+  await expect(toast).toHaveCount(0);
+
+  await button(page, "Promise").click();
+  await expect(toast).toHaveAttribute("data-type", "loading");
+  await page.waitForTimeout(800);
+  await expect(toast).toContainText("Saving");
+  await button(page, "Resolve").click();
+  await expect(toast).toHaveAttribute("data-type", "success");
+  await expect(toast).toContainText("Saved");
+  const { x, y, height } = (await toast.boundingBox())!;
+  await page.mouse.move(x + 10, y + height / 2);
+  await page.mouse.down();
+  await page.mouse.move(x + 100, y + height / 2, { steps: 5 });
+  await page.mouse.up();
+  await expect(toast).toHaveCount(0);
+});
+
+test("a range of one value", async ({ page }) => {
+  await open(page, "empty");
+  const [one, over] = await page.locator("[data-slot=progress]").all();
+  await expect(one!).toHaveAttribute("data-complete", "");
+  await expect(one!).toHaveCSS("--progress", "100");
+  await expect(over!).toHaveCSS("--progress", "100");
+  await expect(page.locator("[data-slot=slider-thumb]").first()).toHaveCSS("--at", "0%");
+  const ends = page.locator("[dir=rtl] [data-slot=slider]");
+  const track = (await ends.locator("[data-slot=slider-track]").boundingBox())!;
+  const [low, high] = await ends.locator("[data-slot=slider-thumb]").all();
+  const start = (await low!.boundingBox())!;
+  const end = (await high!.boundingBox())!;
+  expect(start.x + start.width).toBeCloseTo(track.x + track.width, 0);
+  expect(end.x).toBeCloseTo(track.x, 0);
+});

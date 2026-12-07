@@ -46,7 +46,7 @@ export const readSite = (css: string | undefined) => {
   const folder = partsFolder();
   return {
     /** What's installed, with what every site has. */
-    installed: { ...packages, react: "", next: "" } as Record<string, string>,
+    installed: { ...packages, react: "", "react-dom": "", next: "" } as Record<string, string>,
     isNext: ["next", "vinext", "tinynext"].some((name) => name in packages),
     ...stylesheet(css),
     folder,

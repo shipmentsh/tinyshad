@@ -1,28 +1,26 @@
-"use client";
-
-import { Menu } from "@base-ui/react/menu";
 import { cva, type VariantProps } from "class-variance-authority";
-import * as React from "react";
+import type * as React from "react";
 
-import { CheckIcon, ChevronRightIcon } from "./icons";
-import { layer, PopupContainer } from "./layer";
+import {
+  DropdownMenu,
+  DropdownMenuGroup,
+  DropdownMenuPortal,
+  DropdownMenuRadioGroup,
+  DropdownMenuSub,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuItem,
+  MenuLabel,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuSubTrigger,
+  MenuTrigger,
+} from "./dropdown-menu-client";
 import { trigger, type ButtonVariants } from "./lib/button-variants";
 import { cn } from "./lib/cn";
-import type { PartProps } from "./lib/shared";
-import { Link } from "./link";
 
-export const start = "use";
-
-function DropdownMenu(props: React.ComponentProps<typeof Menu.Root>) {
-  return <Menu.Root {...props} />;
-}
-
-function DropdownMenuTrigger(props: PartProps<typeof Menu.Trigger> & ButtonVariants) {
-  return <Menu.Trigger data-slot="dropdown-menu-trigger" {...trigger(props)} />;
-}
-
-function DropdownMenuPortal(props: PartProps<typeof Menu.Portal>) {
-  return <Menu.Portal container={React.useContext(PopupContainer)} {...props} />;
+function DropdownMenuTrigger(props: React.ComponentProps<typeof MenuTrigger> & ButtonVariants) {
+  return <MenuTrigger data-slot="dropdown-menu-trigger" {...trigger(props)} />;
 }
 
 function DropdownMenuContent({
@@ -32,41 +30,30 @@ function DropdownMenuContent({
   side = "bottom",
   sideOffset = 4,
   ...props
-}: PartProps<typeof Menu.Popup> &
-  Pick<Menu.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset">) {
+}: React.ComponentProps<typeof MenuContent>) {
   return (
-    <DropdownMenuPortal>
-      <Menu.Positioner
-        align={align}
-        alignOffset={alignOffset}
-        side={side}
-        sideOffset={sideOffset}
-        render={layer}
-      >
-        <Menu.Popup
-          data-slot="dropdown-menu-content"
-          className={cn(
-            "max-h-(--available-height) min-w-32 overflow-y-auto rounded-md border border-border bg-popover p-1 text-popover-foreground outline-none",
-            className,
-          )}
-          {...props}
-        />
-      </Menu.Positioner>
-    </DropdownMenuPortal>
+    <MenuContent
+      align={align}
+      alignOffset={alignOffset}
+      side={side}
+      sideOffset={sideOffset}
+      data-slot="dropdown-menu-content"
+      className={cn(
+        "max-h-(--available-height) min-w-32 overflow-y-auto rounded-md border border-border bg-popover p-1 text-popover-foreground outline-none",
+        className,
+      )}
+      {...props}
+    />
   );
-}
-
-function DropdownMenuGroup(props: PartProps<typeof Menu.Group>) {
-  return <Menu.Group data-slot="dropdown-menu-group" {...props} />;
 }
 
 function DropdownMenuLabel({
   className,
   inset,
   ...props
-}: PartProps<typeof Menu.GroupLabel> & { inset?: boolean }) {
+}: React.ComponentProps<typeof MenuLabel> & { inset?: boolean }) {
   return (
-    <Menu.GroupLabel
+    <MenuLabel
       data-slot="dropdown-menu-label"
       data-inset={inset}
       className={cn("px-2 py-1 text-muted-foreground data-inset:ps-8", className)}
@@ -94,46 +81,34 @@ function DropdownMenuItem({
   className,
   inset,
   variant = "default",
-  href,
   ...props
-}: PartProps<typeof Menu.Item> &
+}: React.ComponentProps<typeof MenuItem> &
   VariantProps<typeof itemVariants> & {
-    href?: string;
     inset?: boolean;
   }) {
-  const shared = {
-    "data-slot": "dropdown-menu-item",
-    "data-inset": inset,
-    "data-variant": variant,
-    className: cn(itemVariants({ variant }), className),
-  };
-  return href === undefined ? (
-    <Menu.Item {...shared} {...props} />
-  ) : (
-    <Menu.LinkItem closeOnClick render={<Link href={href} />} {...shared} {...(props as object)} />
+  return (
+    <MenuItem
+      data-slot="dropdown-menu-item"
+      data-inset={inset}
+      data-variant={variant}
+      className={cn(itemVariants({ variant }), className)}
+      {...props}
+    />
   );
-}
-
-function DropdownMenuSub(props: React.ComponentProps<typeof Menu.SubmenuRoot>) {
-  return <Menu.SubmenuRoot {...props} />;
 }
 
 function DropdownMenuSubTrigger({
   className,
-  children,
   inset,
   ...props
-}: PartProps<typeof Menu.SubmenuTrigger> & { inset?: boolean }) {
+}: React.ComponentProps<typeof MenuSubTrigger> & { inset?: boolean }) {
   return (
-    <Menu.SubmenuTrigger
+    <MenuSubTrigger
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
       className={cn(itemVariants(), "data-popup-open:bg-accent", className)}
       {...props}
-    >
-      {children}
-      <ChevronRightIcon aria-hidden className="ms-auto rtl:rotate-180" />
-    </Menu.SubmenuTrigger>
+    />
   );
 }
 
@@ -156,59 +131,40 @@ function DropdownMenuSubContent({
 
 function DropdownMenuCheckboxItem({
   className,
-  children,
   inset,
   ...props
-}: PartProps<typeof Menu.CheckboxItem> & { inset?: boolean }) {
+}: React.ComponentProps<typeof MenuCheckboxItem> & { inset?: boolean }) {
   return (
-    <Menu.CheckboxItem
+    <MenuCheckboxItem
       data-slot="dropdown-menu-checkbox-item"
       data-inset={inset}
       className={cn(itemVariants(), "pe-8", className)}
       {...props}
-    >
-      {children}
-      <Menu.CheckboxItemIndicator
-        data-slot="dropdown-menu-checkbox-item-indicator"
-        className="absolute end-2"
-      >
-        <CheckIcon aria-hidden />
-      </Menu.CheckboxItemIndicator>
-    </Menu.CheckboxItem>
+    />
   );
-}
-
-function DropdownMenuRadioGroup(props: PartProps<typeof Menu.RadioGroup>) {
-  return <Menu.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />;
 }
 
 function DropdownMenuRadioItem({
   className,
-  children,
   inset,
   ...props
-}: PartProps<typeof Menu.RadioItem> & { inset?: boolean }) {
+}: React.ComponentProps<typeof MenuRadioItem> & { inset?: boolean }) {
   return (
-    <Menu.RadioItem
+    <MenuRadioItem
       data-slot="dropdown-menu-radio-item"
       data-inset={inset}
       className={cn(itemVariants(), "pe-8", className)}
       {...props}
-    >
-      {children}
-      <Menu.RadioItemIndicator
-        data-slot="dropdown-menu-radio-item-indicator"
-        className="absolute end-2"
-      >
-        <CheckIcon aria-hidden />
-      </Menu.RadioItemIndicator>
-    </Menu.RadioItem>
+    />
   );
 }
 
-function DropdownMenuSeparator({ className, ...props }: PartProps<typeof Menu.Separator>) {
+function DropdownMenuSeparator({
+  className,
+  ...props
+}: React.ComponentProps<typeof MenuSeparator>) {
   return (
-    <Menu.Separator
+    <MenuSeparator
       data-slot="dropdown-menu-separator"
       className={cn("-mx-1 my-1 h-px bg-border", className)}
       {...props}

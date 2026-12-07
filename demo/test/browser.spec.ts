@@ -762,6 +762,24 @@ test("toast", async ({ page }) => {
   await expect(toast).toHaveCount(0);
 });
 
+test("toasts animate in and out", async ({ page }) => {
+  await page.addStyleTag({
+    content: `
+      [data-slot=toast] { transition: opacity 0.4s; }
+      [data-slot=toast]:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+    `,
+  });
+  await page.locator("#toast").getByRole("button", { name: "Toast" }).click();
+  const toast = page.locator("[data-slot=toast]");
+  await expect.poll(() => toast.evaluate((one) => one.getAnimations().length)).toBe(1);
+  await expect(toast).toHaveCSS("opacity", "1");
+  await toast.hover();
+  await page.getByRole("button", { name: "Close toast" }).click();
+  await expect(toast).toHaveAttribute("data-ending-style", "");
+  await expect(toast).toHaveAttribute("data-closed", "");
+  await expect(toast).toHaveCount(0);
+});
+
 test("a toast above dialogs", async ({ page }) => {
   await page.locator("#dialog").getByRole("button", { name: "Open", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Edit" });

@@ -39,7 +39,7 @@ function OnThisPageNav({ ref: theirs, ...props }: React.ComponentProps<"nav">) {
       removeEventListener("scroll", update);
       removeEventListener("resize", update);
     };
-  });
+  }, [props.children]);
   return <nav ref={useRefs(ref, theirs)} {...props} />;
 }
 

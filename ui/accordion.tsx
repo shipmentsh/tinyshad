@@ -1,4 +1,4 @@
-import type * as React from "react";
+import * as React from "react";
 
 import {
   AccordionDetails,
@@ -10,29 +10,67 @@ import {
 import { ChevronDownIcon } from "./icons";
 import { cn } from "./lib/cn";
 
+/** What a plain item is given, to work with no JavaScript. */
+type Plain = { plain?: { name?: string; open: boolean } };
+
+/** Whether it's only the browser's: what nothing has to watch or move between. */
+function plain(props: AccordionProps) {
+  const { value, onValueChange, disabled, orientation, loopFocus, children } = props;
+  if (value || onValueChange || disabled || orientation || loopFocus) return false;
+  return React.Children.toArray(children).every(
+    (child) =>
+      React.isValidElement<AccordionItemProps>(child) &&
+      child.type === AccordionItem &&
+      !child.props.disabled &&
+      !child.props.onOpenChange,
+  );
+}
+
 function Accordion({ className, ...props }: AccordionProps) {
+  const name = React.useId();
+  const classes = cn("flex w-full flex-col", className);
+  if (!plain(props)) return <AccordionRoot data-slot="accordion" className={classes} {...props} />;
+  const { multiple, defaultValue = [], children, ...rest } = props;
   return (
-    <AccordionRoot
-      data-slot="accordion"
-      className={cn("flex w-full flex-col", className)}
-      {...props}
-    />
+    <div data-orientation="vertical" data-slot="accordion" className={classes} {...rest}>
+      {React.Children.map(children, (child) => {
+        const item = child as React.ReactElement<AccordionItemProps & Plain>;
+        const open = defaultValue.includes(item.props.value!);
+        return React.cloneElement(item, { plain: { name: multiple ? undefined : name, open } });
+      })}
+    </div>
   );
 }
 
-function AccordionItem({ className, ...props }: AccordionItemProps) {
+function AccordionItem({ className, plain, children, ...props }: AccordionItemProps & Plain) {
+  const classes = cn("border-b border-border last:border-b-0", className);
+  if (!plain)
+    return (
+      <AccordionDetails data-slot="accordion-item" className={classes} {...props}>
+        {children}
+      </AccordionDetails>
+    );
+  const { value: _value, ...rest } = props;
   return (
-    <AccordionDetails
-      data-slot="accordion-item"
-      className={cn("border-b border-border last:border-b-0", className)}
-      {...props}
-    />
+    <details {...plain} data-slot="accordion-item" className={classes} {...rest}>
+      {React.Children.map(children, (child) =>
+        React.isValidElement<Plain>(child) && child.type === AccordionTrigger
+          ? React.cloneElement(child, { plain: plain })
+          : child,
+      )}
+    </details>
   );
 }
 
-function AccordionTrigger({ className, children, ...props }: React.ComponentProps<"summary">) {
+function AccordionTrigger({
+  className,
+  children,
+  plain,
+  ...props
+}: React.ComponentProps<"summary"> & Plain) {
+  const Summary = plain ? "summary" : AccordionSummary;
   return (
-    <AccordionSummary
+    <Summary
       data-slot="accordion-trigger"
       className={cn(
         "flex items-center justify-between gap-4 py-4 aria-disabled:opacity-50 [&::-webkit-details-marker]:hidden [details[open]>&>svg:last-child]:rotate-180",
@@ -47,7 +85,7 @@ function AccordionTrigger({ className, children, ...props }: React.ComponentProp
         data-slot="accordion-trigger-icon"
         className="shrink-0"
       />
-    </AccordionSummary>
+    </Summary>
   );
 }
 

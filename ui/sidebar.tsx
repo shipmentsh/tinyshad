@@ -11,11 +11,12 @@ import {
   SidebarPanel,
   SidebarRoot,
   SidebarToggle,
+  SidebarTooltip,
   useSidebar,
   type SidebarProviderProps,
 } from "./sidebar-client";
 import { Skeleton } from "./skeleton";
-import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
+import { TooltipContent, TooltipTrigger } from "./tooltip";
 
 function SidebarProvider({ className, style, ...props }: SidebarProviderProps) {
   return (
@@ -296,14 +297,14 @@ function SidebarMenuButton({
   const { className: hidden, ...content } =
     typeof tooltip === "string" ? { children: tooltip, className: "" } : tooltip;
   return (
-    <Tooltip>
+    <SidebarTooltip>
       <TooltipTrigger aria-describedby={undefined} {...button} />
       <TooltipContent
         side="right"
         className={cn("hidden open:hidden group-data-[collapsible=icon]:open:flex", hidden)}
         {...content}
       />
-    </Tooltip>
+    </SidebarTooltip>
   );
 }
 

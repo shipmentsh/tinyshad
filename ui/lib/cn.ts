@@ -103,7 +103,7 @@ const seen = new Map<string, string>();
 
 /** Joins classes. A later one replaces those before it that set the same. */
 export function cn(...classes: Class[]) {
-  const joined = classes.filter(Boolean).join(" ");
+  const joined = classes.filter(Boolean).join(" ").trim();
   const known = seen.get(joined);
   if (known !== undefined) return known;
   const kept: { name: string; when: string; root: string }[] = [];

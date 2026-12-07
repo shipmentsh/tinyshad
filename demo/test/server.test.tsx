@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { renderToString } from "react-dom/server";
 import { expect, test, vi } from "vite-plus/test";
 
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../../ui/accordion";
 import { Avatar, AvatarFallback, AvatarImage } from "../../ui/avatar";
 import { Button } from "../../ui/button";
 import { Checkbox } from "../../ui/checkbox";
@@ -18,6 +19,30 @@ test("renders on the server without a warning", () => {
   expect(warned).not.toHaveBeenCalled();
   for (const part of ["dialog", "accordion", "calendar", "trace"])
     expect(html).toContain(`id="${part}"`);
+});
+
+test("an accordion that only the browser runs looks the same", () => {
+  const items = (
+    <>
+      <AccordionItem value="a">
+        <AccordionTrigger>A</AccordionTrigger>
+        <AccordionContent>First</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="b">
+        <AccordionTrigger>B</AccordionTrigger>
+        <AccordionContent>Second</AccordionContent>
+      </AccordionItem>
+    </>
+  );
+  const html = (watched: boolean) =>
+    renderToString(
+      <Accordion defaultValue={["a"]} onValueChange={watched ? () => {} : undefined}>
+        {items.props.children}
+      </Accordion>,
+    ).replace(/name="[^"]+"/g, 'name=""');
+  expect(html(false)).toBe(html(true));
+  expect(html(false).match(/name=""/g)).toHaveLength(2);
+  expect(html(false)).toContain('name="" open=""');
 });
 
 test("a class from outside wins", () => {
@@ -56,38 +81,42 @@ test("only what needs JavaScript is a client component", () => {
     .filter((entry) => entry.isFile())
     .map((entry) => join(entry.parentPath.slice(folder.length + 1), entry.name))
     .filter((file) => readFileSync(join(folder, file), "utf8").startsWith('"use client"'))
-    .map((file) => file.replace(/\.tsx?$/, ""))
     .sort();
-  expect(client).toEqual([
+  expect(client.map((file) => file.replace(/\.tsx?$/, ""))).toEqual([
     "accordion-client",
-    "calendar",
+    "calendar-client",
     "carousel-client",
     "code-block-client",
     "collapsible-client",
-    "combobox",
-    "command",
+    "combobox-client",
+    "command-client",
     "direction",
-    "dropdown-menu",
+    "dropdown-menu-client",
     "input-group-client",
     "input-otp-client",
     "layer",
     "lib/motion",
     "lib/shared",
-    "message-scroller",
+    "message-scroller-client",
     "navigation-menu-client",
     "on-this-page-client",
     "popover-client",
     "popup",
-    "questionnaire",
+    "questionnaire-client",
     "radio-group-client",
-    "select",
+    "select-client",
     "sidebar-client",
     "slider-client",
     "tabs-client",
-    "toast",
+    "toast-client",
     "toggle-client",
     "tooltip-client",
   ]);
+  // cn and cva stay on the server.
+  for (const file of client)
+    expect(readFileSync(join(folder, file), "utf8")).not.toMatch(
+      /^import (?!type)[^;]*"\.\/lib\/(cn|button-variants)"|class-variance-authority/m,
+    );
 });
 
 test("highlights code with the site's own text color", async () => {

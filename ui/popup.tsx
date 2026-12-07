@@ -6,7 +6,7 @@ import { blockPage, PopupContainer } from "./layer";
 import type { TriggerProps } from "./lib/button-variants";
 import { merge } from "./lib/merge";
 import { entered, shut } from "./lib/motion";
-import { focus, its, useMark, useName, useRefs, useValue } from "./lib/shared";
+import { focus, its, useLatest, useMark, useName, useRefs, useValue } from "./lib/shared";
 
 export const start = "use";
 
@@ -167,14 +167,15 @@ function ModalContent({ initialFocus, finalFocus, ref: theirs, ...props }: Modal
   React.useLayoutEffect(() => {
     if (open && modal) return blockPage(ref.current!);
   }, [ref, open, modal]);
+  const hiding = useLatest(hide);
   // For browsers without closedby, which close only modal ones with Escape.
   React.useEffect(() => {
     if (!open || modal || "closedBy" in HTMLDialogElement.prototype) return;
     function press(event: KeyboardEvent) {
-      if (event.key === "Escape" && !event.defaultPrevented) hide();
+      if (event.key === "Escape" && !event.defaultPrevented) hiding();
     }
     function point({ target }: PointerEvent) {
-      if (dismiss && !ref.current!.contains(target as Node)) hide();
+      if (dismiss && !ref.current!.contains(target as Node)) hiding();
     }
     document.addEventListener("keydown", press);
     document.addEventListener("pointerdown", point);
@@ -182,7 +183,7 @@ function ModalContent({ initialFocus, finalFocus, ref: theirs, ...props }: Modal
       document.removeEventListener("keydown", press);
       document.removeEventListener("pointerdown", point);
     };
-  });
+  }, [ref, open, modal, dismiss, hiding]);
   function opened(event: React.ToggleEvent) {
     if (event.newState !== "open" || ref.current!.dataset.endingStyle !== undefined) return;
     changed(true);

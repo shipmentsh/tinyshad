@@ -1,29 +1,22 @@
-"use client";
-
-import {
-  MessageScroller as MessageScrollerPrimitive,
-  useMessageScroller,
-  useMessageScrollerScrollable,
-  useMessageScrollerVisibility,
-} from "@shadcn/react/message-scroller";
-import type * as React from "react";
-
 import { ArrowDownIcon } from "./icons";
 import { trigger, type ButtonVariants } from "./lib/button-variants";
 import { cn } from "./lib/cn";
 import type { PartProps } from "./lib/shared";
+import {
+  MessageScrollerEntry,
+  MessageScrollerJump,
+  MessageScrollerList,
+  MessageScrollerPane,
+  MessageScrollerProvider,
+  MessageScrollerRoot,
+  useMessageScroller,
+  useMessageScrollerScrollable,
+  useMessageScrollerVisibility,
+} from "./message-scroller-client";
 
-export const start = "visible";
-
-function MessageScrollerProvider(
-  props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>,
-) {
-  return <MessageScrollerPrimitive.Provider {...props} />;
-}
-
-function MessageScroller({ className, ...props }: PartProps<typeof MessageScrollerPrimitive.Root>) {
+function MessageScroller({ className, ...props }: PartProps<typeof MessageScrollerRoot>) {
   return (
-    <MessageScrollerPrimitive.Root
+    <MessageScrollerRoot
       data-slot="message-scroller"
       className={cn("relative flex size-full min-h-0 flex-col overflow-hidden", className)}
       {...props}
@@ -31,12 +24,9 @@ function MessageScroller({ className, ...props }: PartProps<typeof MessageScroll
   );
 }
 
-function MessageScrollerViewport({
-  className,
-  ...props
-}: PartProps<typeof MessageScrollerPrimitive.Viewport>) {
+function MessageScrollerViewport({ className, ...props }: PartProps<typeof MessageScrollerPane>) {
   return (
-    <MessageScrollerPrimitive.Viewport
+    <MessageScrollerPane
       data-slot="message-scroller-viewport"
       className={cn(
         "size-full min-h-0 min-w-0 overflow-y-auto overscroll-contain contain-content data-pending-scroll:invisible",
@@ -47,12 +37,9 @@ function MessageScrollerViewport({
   );
 }
 
-function MessageScrollerContent({
-  className,
-  ...props
-}: PartProps<typeof MessageScrollerPrimitive.Content>) {
+function MessageScrollerContent({ className, ...props }: PartProps<typeof MessageScrollerList>) {
   return (
-    <MessageScrollerPrimitive.Content
+    <MessageScrollerList
       data-slot="message-scroller-content"
       className={cn("flex h-max min-h-full flex-col gap-6", className)}
       {...props}
@@ -64,9 +51,9 @@ function MessageScrollerItem({
   className,
   scrollAnchor = false,
   ...props
-}: PartProps<typeof MessageScrollerPrimitive.Item>) {
+}: PartProps<typeof MessageScrollerEntry>) {
   return (
-    <MessageScrollerPrimitive.Item
+    <MessageScrollerEntry
       data-slot="message-scroller-item"
       scrollAnchor={scrollAnchor}
       className={cn(
@@ -85,9 +72,9 @@ function MessageScrollerButton({
   variant = "secondary",
   size = "icon-sm",
   ...props
-}: PartProps<typeof MessageScrollerPrimitive.Button> & ButtonVariants) {
+}: PartProps<typeof MessageScrollerJump> & ButtonVariants) {
   return (
-    <MessageScrollerPrimitive.Button
+    <MessageScrollerJump
       data-slot="message-scroller-button"
       data-direction={direction}
       direction={direction}
@@ -109,7 +96,7 @@ function MessageScrollerButton({
           </span>
         </>
       )}
-    </MessageScrollerPrimitive.Button>
+    </MessageScrollerJump>
   );
 }
 

@@ -42,6 +42,7 @@ function MenuItem(props: React.ComponentProps<"li">) {
   const [open, setOpen] = React.useState(false);
   const timer = React.useRef(0);
   const shownAt = React.useRef(0);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
   function show(next: boolean) {
     const panel = document.getElementById(id);
     if (!panel || panel.matches(":popover-open") === next) return;

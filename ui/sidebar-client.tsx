@@ -3,8 +3,9 @@
 import * as React from "react";
 
 import { merge } from "./lib/merge";
-import { focus, useValue } from "./lib/shared";
+import { focus, useLatest, useValue } from "./lib/shared";
 import { ModalContent, Popup, PopupDescription, PopupTitle } from "./popup";
+import { TooltipRoot, type TooltipProps } from "./tooltip-client";
 
 export const start = "idle";
 
@@ -68,15 +69,16 @@ function SidebarRoot({
     if (isMobile) setOpenMobile(!openMobile);
     else setOpen(!open);
   }
+  const toggle = useLatest(toggleSidebar);
   React.useEffect(() => {
     function press(event: KeyboardEvent) {
       if (event.key !== SHORTCUT || !(event.metaKey || event.ctrlKey)) return;
       event.preventDefault();
-      toggleSidebar();
+      toggle();
     }
     window.addEventListener("keydown", press);
     return () => window.removeEventListener("keydown", press);
-  });
+  }, [toggle]);
   return (
     <SidebarContext.Provider
       value={{
@@ -154,4 +156,17 @@ function SidebarToggle(props: React.ComponentProps<"button">) {
   return <button type="button" {...merge({ onClick: toggle }, props)} />;
 }
 
-export { SidebarPanel, SidebarRoot, SidebarToggle, useSidebar, type SidebarProviderProps };
+/** A menu button's tooltip, which shows only while the sidebar is down to icons. */
+function SidebarTooltip(props: TooltipProps) {
+  const { state, isMobile } = useSidebar();
+  return <TooltipRoot disabled={state !== "collapsed" || isMobile} {...props} />;
+}
+
+export {
+  SidebarPanel,
+  SidebarRoot,
+  SidebarToggle,
+  SidebarTooltip,
+  useSidebar,
+  type SidebarProviderProps,
+};

@@ -32,6 +32,15 @@ export function useRefs<Element>(
   );
 }
 
+/** A function that always runs the newest one, so an effect can keep its listener. */
+export function useLatest<Args extends unknown[]>(run: (...args: Args) => void) {
+  const latest = React.useRef(run);
+  React.useLayoutEffect(() => {
+    latest.current = run;
+  });
+  return React.useCallback((...args: Args) => latest.current(...args), []);
+}
+
 /** An id that can also be a CSS name. */
 export function useName() {
   return React.useId().replace(/\W/g, "_");

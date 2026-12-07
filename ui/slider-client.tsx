@@ -64,7 +64,11 @@ function SliderRoot<Value extends number | readonly number[]>({
     latest.current = values;
   });
   const down = orientation === "vertical";
-  const at = (one: number) => (one - min) / (max - min);
+  const at = (one: number) => (max > min ? (one - min) / (max - min) : 0);
+  const formatter = React.useMemo(
+    () => format && new Intl.NumberFormat(locale as string, format),
+    [locale, format],
+  );
   const give = (next: readonly number[]) => (typeof current === "number" ? next[0]! : next);
 
   /** Moves a thumb, which moves the ones in its way. */
@@ -92,11 +96,12 @@ function SliderRoot<Value extends number | readonly number[]>({
   function pointed({ clientX, clientY }: React.PointerEvent) {
     const list = control.current!;
     const box = list.getBoundingClientRect();
-    const thumb = 16;
+    const thumb = list.querySelector<HTMLElement>("[data-slot=slider-thumb]")!;
+    const size = down ? thumb.offsetHeight : thumb.offsetWidth;
     const rtl = getComputedStyle(list).direction === "rtl";
     const along = down
-      ? (box.bottom - clientY - thumb / 2) / (box.height - thumb)
-      : ((rtl ? box.right - clientX : clientX - box.left) - thumb / 2) / (box.width - thumb);
+      ? (box.bottom - clientY - size / 2) / (box.height - size)
+      : ((rtl ? box.right - clientX : clientX - box.left) - size / 2) / (box.width - size);
     return min + Math.max(0, Math.min(1, along)) * (max - min);
   }
   function press(event: React.PointerEvent) {
@@ -169,8 +174,8 @@ function SliderRoot<Value extends number | readonly number[]>({
           <div
             key={index}
             data-slot="slider-thumb"
-            className="absolute size-4 rounded-lg border border-primary bg-background has-focus-visible:outline-2 has-focus-visible:outline-ring group-data-[orientation=horizontal]/slider:start-(--at) group-data-[orientation=vertical]/slider:bottom-(--at)"
-            style={{ "--at": `calc(${at(one)} * (100% - 1rem))` } as React.CSSProperties}
+            className="absolute size-4 rounded-lg border border-primary bg-background has-focus-visible:outline-2 has-focus-visible:outline-ring group-data-[orientation=horizontal]/slider:start-(--at) group-data-[orientation=horizontal]/slider:-translate-x-(--at) group-data-[orientation=horizontal]/slider:rtl:translate-x-(--at) group-data-[orientation=vertical]/slider:bottom-(--at) group-data-[orientation=vertical]/slider:translate-y-(--at)"
+            style={{ "--at": `${at(one) * 100}%` } as React.CSSProperties}
           >
             <input
               ref={(input) => {
@@ -190,7 +195,7 @@ function SliderRoot<Value extends number | readonly number[]>({
                 values.length > 1 ? labelledby && `${labelledby} ${own}${index}` : labelledby
               }
               aria-orientation={orientation}
-              aria-valuetext={format && new Intl.NumberFormat(locale as string, format).format(one)}
+              aria-valuetext={formatter && formatter.format(one)}
               onFocus={() => {
                 committed.current = values;
               }}

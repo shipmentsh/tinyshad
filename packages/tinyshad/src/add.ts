@@ -21,7 +21,7 @@ export const collect = (parts: Map<string, Part>, names: Iterable<string>, keepI
     files.set(file, text);
     if (brings[name]) add(brings[name]);
     for (const [, from = ""] of text.matchAll(/ from "([^"]+)"/g))
-      if (from.startsWith("./")) add(path.posix.join(path.posix.dirname(file), from));
+      if (from.startsWith(".")) add(path.posix.join(path.posix.dirname(file), from));
       else packages.add(/^(@[^/]+\/)?[^/]+/.exec(from)?.[0] ?? from);
   };
   for (const name of names) add(name.replace(/(?<=[a-z])(?=[A-Z])/g, "-").toLowerCase());
