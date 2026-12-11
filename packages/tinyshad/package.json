@@ -1,7 +1,7 @@
 {
   "name": "tinyshad",
   "version": "0.1.0",
-  "description": "shadcn/ui components built on native browser elements, with Base UI only where needed. Unstyled, tiny, and copied into your project.",
+  "description": "Use shadcn/ui, ship zero JavaScript for most components and a fraction for the rest. Unstyled.",
   "keywords": [
     "components",
     "react",
