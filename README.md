@@ -1,5 +1,9 @@
 # tinyshad
 
+[![Shipment](https://raw.githubusercontent.com/shipmentsh/tinyshad/main/.github/shipment.svg)](https://shipment.sh)
+[![npm](https://img.shields.io/npm/v/tinyshad?style=for-the-badge&labelColor=080c0d&color=ff9a4a)](https://www.npmjs.com/package/tinyshad)
+[![License: MIT](https://img.shields.io/github/license/shipmentsh/tinyshad?style=for-the-badge&labelColor=080c0d&color=86d8a8)](https://github.com/shipmentsh/tinyshad/blob/main/LICENSE)
+
 [shadcn/ui](https://ui.shadcn.com) components built on native browser elements, with [Base UI](https://base-ui.com) only where needed. Unstyled, tiny, and copied straight into your project so you own the code.
 
 ## What you get
