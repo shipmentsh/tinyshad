@@ -7,7 +7,7 @@ import { CheckIcon, ChevronDownIcon, XIcon } from "./icons";
 import { layer, PopupContainer } from "./layer";
 import type { PartProps } from "./lib/shared";
 
-export const start = "use";
+export const hydrate = "use";
 
 function ComboboxRoot<Value, Multiple extends boolean | undefined = false, Item = Value>(
   props: ComboboxPrimitive.Root.Props<Value, Multiple, Item>,

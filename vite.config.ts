@@ -1,6 +1,6 @@
 import { defineConfig } from "vite-plus";
 
-const ignore = ["**/dist/**", "**/*.md"];
+const ignore = ["**/dist/**", "**/*.md", "compare/**"];
 
 export default defineConfig({
   fmt: { printWidth: 100, sortImports: true, ignorePatterns: ignore },

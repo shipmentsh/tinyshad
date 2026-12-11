@@ -52,6 +52,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "../ui/hover-card";
 import { Input } from "../ui/input";
 import { Link } from "../ui/link";
 import {
@@ -290,6 +291,14 @@ export function Popups() {
       </Part>
       <Part name="dropdown-menu">
         <Menu />
+      </Part>
+      <Part name="hover-card">
+        <HoverCard>
+          <HoverCardTrigger href="#nextjs">@nextjs</HoverCardTrigger>
+          <HoverCardContent>
+            The React Framework. <a href="#more">More</a>
+          </HoverCardContent>
+        </HoverCard>
       </Part>
       <Part name="tooltip">
         <Stack orientation="horizontal">

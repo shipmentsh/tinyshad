@@ -4,7 +4,13 @@ import { cn } from "./lib/cn";
 
 function ScrollArea({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div data-slot="scroll-area" className={cn("relative overflow-auto", className)} {...props} />
+    // Focusable, so the keyboard can scroll it.
+    <div
+      data-slot="scroll-area"
+      tabIndex={0}
+      className={cn("relative overflow-auto", className)}
+      {...props}
+    />
   );
 }
 

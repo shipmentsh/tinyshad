@@ -1,0 +1,956 @@
+{
+ "accordion": {
+  "s": {
+   "js": 11.9,
+   "overLink": 11.9,
+   "total": 188.7,
+   "html": 3.1
+  },
+  "t": {
+   "js": 1.5,
+   "overLink": 1.5,
+   "total": 178.4,
+   "html": 2.7
+  }
+ },
+ "alert": {
+  "s": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.3
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.1
+  }
+ },
+ "alert-dialog": {
+  "s": {
+   "js": 42.5,
+   "overLink": 42.5,
+   "total": 219.3,
+   "html": 2.8
+  },
+  "t": {
+   "js": 6.2,
+   "overLink": 6.2,
+   "total": 183,
+   "html": 2.8
+  }
+ },
+ "aspect-ratio": {
+  "s": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2
+  }
+ },
+ "attachment": {
+  "s": {
+   "js": 4.4,
+   "overLink": 4.4,
+   "total": 181.3,
+   "html": 3.2
+  },
+  "t": {
+   "js": 3.4,
+   "overLink": 0,
+   "total": 180.2,
+   "html": 2.8
+  }
+ },
+ "avatar": {
+  "s": {
+   "js": 15.7,
+   "overLink": 15.7,
+   "total": 192.5,
+   "html": 2.2
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.3
+  }
+ },
+ "badge": {
+  "s": {
+   "js": 0.2,
+   "overLink": 0.2,
+   "total": 177.1,
+   "html": 2.5
+  },
+  "t": {
+   "js": 3.4,
+   "overLink": 0,
+   "total": 180.2,
+   "html": 2.2
+  }
+ },
+ "breadcrumb": {
+  "s": {
+   "js": 1.4,
+   "overLink": 1.4,
+   "total": 178.2,
+   "html": 2.8
+  },
+  "t": {
+   "js": 3.4,
+   "overLink": 0,
+   "total": 180.2,
+   "html": 2.7
+  }
+ },
+ "bubble": {
+  "s": {
+   "js": 0.2,
+   "overLink": 0.2,
+   "total": 177.1,
+   "html": 2.6
+  },
+  "t": {
+   "js": 3.4,
+   "overLink": 0,
+   "total": 180.2,
+   "html": 2.4
+  }
+ },
+ "button": {
+  "s": {
+   "js": 4.4,
+   "overLink": 4.4,
+   "total": 181.3,
+   "html": 2.7
+  },
+  "t": {
+   "js": 3.4,
+   "overLink": 0,
+   "total": 180.2,
+   "html": 2.4
+  }
+ },
+ "button-group": {
+  "s": {
+   "js": 15.3,
+   "overLink": 15.3,
+   "total": 192.1,
+   "html": 2.9
+  },
+  "t": {
+   "js": 3.4,
+   "overLink": 0,
+   "total": 180.2,
+   "html": 2.5
+  }
+ },
+ "calendar": {
+  "s": {
+   "js": 39.2,
+   "overLink": 39.2,
+   "total": 216,
+   "html": 5
+  },
+  "t": {
+   "js": 21.2,
+   "overLink": 21.2,
+   "total": 198.1,
+   "html": 4.4
+  }
+ },
+ "card": {
+  "s": {
+   "js": 7,
+   "overLink": 7,
+   "total": 183.8,
+   "html": 3.2
+  },
+  "t": {
+   "js": 3.4,
+   "overLink": 0,
+   "total": 180.2,
+   "html": 2.7
+  }
+ },
+ "carousel": {
+  "s": {
+   "js": 25.4,
+   "overLink": 25.4,
+   "total": 202.2,
+   "html": 3.2
+  },
+  "t": {
+   "js": 2.8,
+   "overLink": 2.8,
+   "total": 179.7,
+   "html": 3.3
+  }
+ },
+ "checkbox": {
+  "s": {
+   "js": 22.1,
+   "overLink": 22.1,
+   "total": 198.9,
+   "html": 2.6
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.3
+  }
+ },
+ "code-block": {
+  "s": {
+   "js": 19.2,
+   "overLink": 19.2,
+   "total": 196,
+   "html": 4
+  },
+  "t": {
+   "js": 0.6,
+   "overLink": 0.6,
+   "total": 177.5,
+   "html": 3.8
+  }
+ },
+ "collapsible": {
+  "s": {
+   "js": 9,
+   "overLink": 9,
+   "total": 185.9,
+   "html": 2.6
+  },
+  "t": {
+   "js": 1.5,
+   "overLink": 1.5,
+   "total": 178.3,
+   "html": 2.4
+  }
+ },
+ "combobox": {
+  "s": {
+   "js": 75,
+   "overLink": 75,
+   "total": 251.8,
+   "html": 3.5
+  },
+  "t": {
+   "js": 64.1,
+   "overLink": 64.1,
+   "total": 241,
+   "html": 2.9
+  }
+ },
+ "command": {
+  "s": {
+   "js": 65.5,
+   "overLink": 65.5,
+   "total": 242.3,
+   "html": 4
+  },
+  "t": {
+   "js": 21.5,
+   "overLink": 21.5,
+   "total": 198.4,
+   "html": 3.4
+  }
+ },
+ "dialog": {
+  "s": {
+   "js": 46,
+   "overLink": 46,
+   "total": 222.8,
+   "html": 3
+  },
+  "t": {
+   "js": 6.2,
+   "overLink": 6.2,
+   "total": 183,
+   "html": 3.3
+  }
+ },
+ "direction": {
+  "s": {
+   "js": 0.3,
+   "overLink": 0.3,
+   "total": 177.2,
+   "html": 2
+  },
+  "t": {
+   "js": 0.3,
+   "overLink": 0.3,
+   "total": 177.2,
+   "html": 2
+  }
+ },
+ "dropdown-menu": {
+  "s": {
+   "js": 73.3,
+   "overLink": 73.3,
+   "total": 250.2,
+   "html": 3
+  },
+  "t": {
+   "js": 64.2,
+   "overLink": 64.2,
+   "total": 241.1,
+   "html": 3
+  }
+ },
+ "empty": {
+  "s": {
+   "js": 4.4,
+   "overLink": 4.4,
+   "total": 181.3,
+   "html": 2.8
+  },
+  "t": {
+   "js": 3.4,
+   "overLink": 0,
+   "total": 180.2,
+   "html": 2.5
+  }
+ },
+ "field": {
+  "s": {
+   "js": 24.3,
+   "overLink": 24.3,
+   "total": 201.1,
+   "html": 3.9
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 3.2
+  }
+ },
+ "input": {
+  "s": {
+   "js": 5,
+   "overLink": 5,
+   "total": 181.8,
+   "html": 2.3
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2
+  }
+ },
+ "input-group": {
+  "s": {
+   "js": 19.9,
+   "overLink": 19.9,
+   "total": 196.7,
+   "html": 3.1
+  },
+  "t": {
+   "js": 1.1,
+   "overLink": 1.1,
+   "total": 177.9,
+   "html": 2.6
+  }
+ },
+ "input-otp": {
+  "s": {
+   "js": 16.6,
+   "overLink": 16.6,
+   "total": 193.5,
+   "html": 3
+  },
+  "t": {
+   "js": 4.1,
+   "overLink": 4.1,
+   "total": 181,
+   "html": 3
+  }
+ },
+ "item": {
+  "s": {
+   "js": 15.3,
+   "overLink": 15.3,
+   "total": 192.1,
+   "html": 2.9
+  },
+  "t": {
+   "js": 3.4,
+   "overLink": 0,
+   "total": 180.2,
+   "html": 2.4
+  }
+ },
+ "kbd": {
+  "s": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.1
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2
+  }
+ },
+ "label": {
+  "s": {
+   "js": 15.8,
+   "overLink": 15.8,
+   "total": 192.7,
+   "html": 2.4
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.1
+  }
+ },
+ "marker": {
+  "s": {
+   "js": 0.2,
+   "overLink": 0.2,
+   "total": 177.1,
+   "html": 2.2
+  },
+  "t": {
+   "js": 3.4,
+   "overLink": 0,
+   "total": 180.2,
+   "html": 2.2
+  }
+ },
+ "message": {
+  "s": {
+   "js": 15.7,
+   "overLink": 15.7,
+   "total": 192.5,
+   "html": 3
+  },
+  "t": {
+   "js": 3.4,
+   "overLink": 0,
+   "total": 180.2,
+   "html": 2.6
+  }
+ },
+ "message-scroller": {
+  "s": {
+   "js": 24,
+   "overLink": 24,
+   "total": 200.8,
+   "html": 4.3
+  },
+  "t": {
+   "js": 9.3,
+   "overLink": 9.3,
+   "total": 186.2,
+   "html": 4
+  }
+ },
+ "native-select": {
+  "s": {
+   "js": 1.3,
+   "overLink": 1.3,
+   "total": 178.1,
+   "html": 2.7
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.5
+  }
+ },
+ "navigation-menu": {
+  "s": {
+   "js": 47.8,
+   "overLink": 47.8,
+   "total": 224.6,
+   "html": 4
+  },
+  "t": {
+   "js": 6,
+   "overLink": 6,
+   "total": 182.9,
+   "html": 3.2
+  }
+ },
+ "pagination": {
+  "s": {
+   "js": 5.4,
+   "overLink": 5.4,
+   "total": 182.3,
+   "html": 3.4
+  },
+  "t": {
+   "js": 3.4,
+   "overLink": 0,
+   "total": 180.2,
+   "html": 3.1
+  }
+ },
+ "popover": {
+  "s": {
+   "js": 58.4,
+   "overLink": 58.4,
+   "total": 235.2,
+   "html": 2.9
+  },
+  "t": {
+   "js": 3.6,
+   "overLink": 3.6,
+   "total": 180.5,
+   "html": 2.8
+  }
+ },
+ "progress": {
+  "s": {
+   "js": 14.5,
+   "overLink": 14.5,
+   "total": 191.4,
+   "html": 2.3
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.2
+  }
+ },
+ "questionnaire": {
+  "s": {
+   "js": 24.9,
+   "overLink": 24.9,
+   "total": 201.7,
+   "html": 4.2
+  },
+  "t": {
+   "js": 7.4,
+   "overLink": 7.4,
+   "total": 184.2,
+   "html": 3.8
+  }
+ },
+ "radio-group": {
+  "s": {
+   "js": 28.1,
+   "overLink": 28.1,
+   "total": 205,
+   "html": 2.8
+  },
+  "t": {
+   "js": 0.7,
+   "overLink": 0.7,
+   "total": 177.5,
+   "html": 2.4
+  }
+ },
+ "scroll-area": {
+  "s": {
+   "js": 19.9,
+   "overLink": 19.9,
+   "total": 196.7,
+   "html": 2.5
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.2
+  }
+ },
+ "select": {
+  "s": {
+   "js": 67.8,
+   "overLink": 67.8,
+   "total": 244.7,
+   "html": 3
+  },
+  "t": {
+   "js": 55.5,
+   "overLink": 55.5,
+   "total": 232.4,
+   "html": 3.2
+  }
+ },
+ "separator": {
+  "s": {
+   "js": 12.9,
+   "overLink": 12.9,
+   "total": 189.7,
+   "html": 2.1
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.1
+  }
+ },
+ "sheet": {
+  "s": {
+   "js": 46,
+   "overLink": 46,
+   "total": 222.8,
+   "html": 3.1
+  },
+  "t": {
+   "js": 6.2,
+   "overLink": 6.2,
+   "total": 183,
+   "html": 3.3
+  }
+ },
+ "sidebar": {
+  "s": {
+   "js": 69.8,
+   "overLink": 69.8,
+   "total": 246.6,
+   "html": 3.9
+  },
+  "t": {
+   "js": 8.1,
+   "overLink": 8.1,
+   "total": 184.9,
+   "html": 3.8
+  }
+ },
+ "skeleton": {
+  "s": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2
+  }
+ },
+ "slider": {
+  "s": {
+   "js": 16.7,
+   "overLink": 16.7,
+   "total": 193.6,
+   "html": 3.2
+  },
+  "t": {
+   "js": 2.6,
+   "overLink": 2.6,
+   "total": 179.5,
+   "html": 2.6
+  }
+ },
+ "spinner": {
+  "s": {
+   "js": 1.3,
+   "overLink": 1.3,
+   "total": 178.1,
+   "html": 2.2
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.3
+  }
+ },
+ "switch": {
+  "s": {
+   "js": 18.7,
+   "overLink": 18.7,
+   "total": 195.6,
+   "html": 2.7
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.2
+  }
+ },
+ "table": {
+  "s": {
+   "js": 11.3,
+   "overLink": 11.3,
+   "total": 188.1,
+   "html": 2.6
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.5
+  }
+ },
+ "tabs": {
+  "s": {
+   "js": 27.6,
+   "overLink": 27.6,
+   "total": 204.4,
+   "html": 2.9
+  },
+  "t": {
+   "js": 1.7,
+   "overLink": 1.7,
+   "total": 178.6,
+   "html": 2.5
+  }
+ },
+ "textarea": {
+  "s": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.1
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2
+  }
+ },
+ "toast": {
+  "s": {
+   "js": 38.7,
+   "overLink": 38.7,
+   "total": 215.6,
+   "html": 2.4
+  },
+  "t": {
+   "js": 11.5,
+   "overLink": 11.5,
+   "total": 188.3,
+   "html": 2.1
+  }
+ },
+ "toggle": {
+  "s": {
+   "js": 17.6,
+   "overLink": 17.6,
+   "total": 194.4,
+   "html": 2.3
+  },
+  "t": {
+   "js": 1.4,
+   "overLink": 1.4,
+   "total": 178.3,
+   "html": 2.2
+  }
+ },
+ "toggle-group": {
+  "s": {
+   "js": 24.9,
+   "overLink": 24.9,
+   "total": 201.7,
+   "html": 2.8
+  },
+  "t": {
+   "js": 1.4,
+   "overLink": 1.4,
+   "total": 178.3,
+   "html": 2.6
+  }
+ },
+ "tooltip": {
+  "s": {
+   "js": 50.9,
+   "overLink": 50.9,
+   "total": 227.7,
+   "html": 2.6
+  },
+  "t": {
+   "js": 5.8,
+   "overLink": 5.8,
+   "total": 182.7,
+   "html": 2.5
+  }
+ },
+ "trace": {
+  "s": {
+   "js": 10.4,
+   "overLink": 10.4,
+   "total": 187.2,
+   "html": 3.4
+  },
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 3
+  }
+ },
+ "container": {
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 1.9
+  }
+ },
+ "section": {
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 1.9
+  }
+ },
+ "stack": {
+  "t": {
+   "js": 3.4,
+   "overLink": 0,
+   "total": 180.2,
+   "html": 2.2
+  }
+ },
+ "grid": {
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2.1
+  }
+ },
+ "heading": {
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 1.9
+  }
+ },
+ "text": {
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 1.9
+  }
+ },
+ "typeset": {
+  "t": {
+   "js": 0,
+   "overLink": 0,
+   "total": 176.8,
+   "html": 2
+  }
+ },
+ "on-this-page": {
+  "t": {
+   "js": 4.3,
+   "overLink": 4.3,
+   "total": 181.2,
+   "html": 2.3
+  }
+ },
+ "chart": {
+  "s": {
+   "js": 112.6,
+   "overLink": 112.6,
+   "total": 289.4,
+   "html": 2.4
+  }
+ },
+ "context-menu": {
+  "s": {
+   "js": 73.9,
+   "overLink": 73.9,
+   "total": 250.8,
+   "html": 2.3
+  }
+ },
+ "drawer": {
+  "s": {
+   "js": 53.4,
+   "overLink": 53.4,
+   "total": 230.3,
+   "html": 2.8
+  }
+ },
+ "hover-card": {
+  "s": {
+   "js": 48.2,
+   "overLink": 48.2,
+   "total": 225,
+   "html": 2.2
+  },
+  "t": {
+   "js": 5.8,
+   "overLink": 5.8,
+   "total": 182.7,
+   "html": 2.3
+  }
+ },
+ "menubar": {
+  "s": {
+   "js": 75.6,
+   "overLink": 75.6,
+   "total": 252.5,
+   "html": 2.5
+  }
+ },
+ "resizable": {
+  "s": {
+   "js": 39.5,
+   "overLink": 39.5,
+   "total": 216.3,
+   "html": 2.6
+  }
+ },
+ "page-landing": {
+  "s": {
+   "js": 84.5,
+   "overLink": 84.5,
+   "total": 261.3,
+   "html": 8.8
+  },
+  "t": {
+   "js": 9.3,
+   "overLink": 9.3,
+   "total": 186.2,
+   "html": 6.5
+  }
+ },
+ "page-all": {
+  "s": {
+   "js": 212.8,
+   "overLink": 212.8,
+   "total": 389.7,
+   "html": 38
+  },
+  "t": {
+   "js": 141.8,
+   "overLink": 141.8,
+   "total": 318.7,
+   "html": 34.1
+  }
+ },
+ "baseline": {
+  "s": {
+   "js": 0,
+   "total": 176.8
+  },
+  "t": {
+   "js": 0,
+   "total": 176.8
+  }
+ }
+}

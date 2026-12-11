@@ -426,6 +426,18 @@ test("navigation menu, by touch", async ({ browser }) => {
   await context.close();
 });
 
+test("hover card", async ({ page }) => {
+  const part = page.locator("#hover-card");
+  await part.getByRole("link", { name: "@nextjs" }).hover();
+  await expect(part.getByText("The React Framework.")).toBeVisible();
+  await part.getByRole("link", { name: "More" }).hover();
+  await page.waitForTimeout(500);
+  await expect(part.getByText("The React Framework.")).toBeVisible();
+  await page.mouse.move(5, 5);
+  await expect(part.getByText("The React Framework.")).toBeHidden();
+  await check(page, "#hover-card");
+});
+
 test("accordion", async ({ page }) => {
   const part = page.locator("#accordion");
   const item = (text: string) => part.locator("details", { hasText: text });

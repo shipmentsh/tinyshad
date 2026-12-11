@@ -6,7 +6,7 @@ import * as React from "react";
 import { CheckIcon, SearchIcon } from "./icons";
 import { merge } from "./lib/merge";
 
-export const start = "use";
+export const hydrate = "use";
 
 const DialogContext = React.createContext(false);
 

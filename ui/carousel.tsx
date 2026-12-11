@@ -7,6 +7,7 @@ import {
   CarouselSlide,
   useCarousel,
   type CarouselApi,
+  type CarouselPlugin,
   type CarouselProps,
 } from "./carousel-client";
 import { ChevronLeftIcon, ChevronRightIcon } from "./icons";
@@ -88,4 +89,5 @@ export {
   CarouselNext,
   useCarousel,
   type CarouselApi,
+  type CarouselPlugin,
 };

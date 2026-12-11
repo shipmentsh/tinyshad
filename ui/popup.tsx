@@ -8,7 +8,7 @@ import { merge } from "./lib/merge";
 import { entered, shut } from "./lib/motion";
 import { focus, its, useLatest, useMark, useName, useRefs, useValue } from "./lib/shared";
 
-export const start = "use";
+export const hydrate = "use";
 
 type PopupProps = {
   children?: React.ReactNode;

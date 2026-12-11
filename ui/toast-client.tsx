@@ -9,7 +9,7 @@ import { merge } from "./lib/merge";
 import { leave } from "./lib/motion";
 import { useLatest, useRefs } from "./lib/shared";
 
-export const start = "idle";
+export const hydrate = "idle";
 
 type ToastObject = {
   id: string;

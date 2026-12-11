@@ -3,9 +3,9 @@
 import * as React from "react";
 
 import { merge } from "./lib/merge";
-import { modified, taken, useLatest } from "./lib/shared";
+import { modified, taken, useLatest, useRefs } from "./lib/shared";
 
-export const start = "visible";
+export const hydrate = "visible";
 
 /** What has its own use for the arrows and the mouse. */
 const BUSY = "input, select, textarea, [contenteditable], audio, video, dialog, [popover]";
@@ -20,20 +20,40 @@ interface CarouselApi {
   scrollNext: () => void;
   canScrollPrev: () => boolean;
   canScrollNext: () => boolean;
+  rootNode: () => HTMLDivElement;
   containerNode: () => HTMLDivElement;
+  plugins: () => Record<string, CarouselPlugin>;
   slideNodes: () => HTMLElement[];
   on: (event: CarouselEvent, listener: (api: CarouselApi) => void) => CarouselApi;
   off: (event: CarouselEvent, listener: (api: CarouselApi) => void) => CarouselApi;
 }
 
-type Api = CarouselApi & { moved: () => void; emit: (event: CarouselEvent) => void };
+/** A plugin, as Embla's: `init` gets the api when the carousel starts, `destroy` when it stops. */
+interface CarouselPlugin {
+  name: string;
+  init: (api: CarouselApi) => void;
+  destroy: () => void;
+}
+
+type Api = CarouselApi & {
+  moved: () => void;
+  emit: (event: CarouselEvent) => void;
+  use: (plugins: CarouselPlugin[]) => void;
+};
 
 /** Where a list can stop, as Embla's api says it. */
-function createApi(ref: React.RefObject<HTMLDivElement | null>, down: boolean, align: string) {
+function createApi(
+  root: React.RefObject<HTMLDivElement | null>,
+  ref: React.RefObject<HTMLDivElement | null>,
+  down: boolean,
+  align: string,
+  loop: boolean,
+) {
   const listeners = new Map<CarouselEvent, Set<(api: CarouselApi) => void>>();
   const slides = () => [...ref.current!.children] as HTMLElement[];
   let goal: number | undefined;
   let timer = 0;
+  let used: Record<string, CarouselPlugin> = {};
   /** Until it has stopped, the next one is counted from where it's going. */
   function moved() {
     clearTimeout(timer);
@@ -70,9 +90,11 @@ function createApi(ref: React.RefObject<HTMLDivElement | null>, down: boolean, a
   }
   function scrollTo(index: number) {
     const { list, rtl } = view();
-    const stop = scrollSnapList()[index];
+    const stops = scrollSnapList();
+    // Past an end, a loop goes round to the other.
+    const stop = stops[loop ? (index + stops.length) % stops.length : index];
     if (stop === undefined) return;
-    goal = index;
+    goal = stops.indexOf(stop);
     moved();
     const to = down ? { top: stop } : { left: rtl ? -stop : stop };
     list.scrollTo({ ...to, behavior: "smooth" });
@@ -84,9 +106,16 @@ function createApi(ref: React.RefObject<HTMLDivElement | null>, down: boolean, a
     moved,
     scrollPrev: () => scrollTo((goal ?? selectedScrollSnap()) - 1),
     scrollNext: () => scrollTo((goal ?? selectedScrollSnap()) + 1),
-    canScrollPrev: () => view().at > 1,
-    canScrollNext: () => view().at < view().room - 1,
+    canScrollPrev: () => (loop && view().room > 1) || view().at > 1,
+    canScrollNext: () => (loop && view().room > 1) || view().at < view().room - 1,
+    rootNode: () => root.current!,
     containerNode: () => ref.current!,
+    plugins: () => used,
+    use: (plugins) => {
+      for (const plugin of Object.values(used)) plugin.destroy();
+      used = Object.fromEntries(plugins.map((plugin) => [plugin.name, plugin]));
+      for (const plugin of plugins) plugin.init(api);
+    },
     slideNodes: slides,
     on: (event, listener) => {
       if (!listeners.has(event)) listeners.set(event, new Set());
@@ -106,7 +135,8 @@ function createApi(ref: React.RefObject<HTMLDivElement | null>, down: boolean, a
 
 type CarouselProps = React.ComponentProps<"div"> & {
   orientation?: "horizontal" | "vertical";
-  opts?: { align?: "start" | "center" | "end"; direction?: "ltr" | "rtl" };
+  opts?: { align?: "start" | "center" | "end"; direction?: "ltr" | "rtl"; loop?: boolean };
+  plugins?: CarouselPlugin[];
   setApi?: (api: CarouselApi) => void;
 };
 
@@ -128,12 +158,21 @@ function useCarousel() {
   return carousel;
 }
 
-function CarouselRoot({ orientation = "horizontal", opts, setApi, ...props }: CarouselProps) {
+function CarouselRoot({
+  orientation = "horizontal",
+  opts,
+  plugins,
+  setApi,
+  ref: theirs,
+  ...props
+}: CarouselProps) {
+  const root = React.useRef<HTMLDivElement>(null);
   const carouselRef = React.useRef<HTMLDivElement>(null);
   const align = opts?.align ?? "center";
+  const loop = Boolean(opts?.loop);
   const api = React.useMemo(
-    () => createApi(carouselRef, orientation === "vertical", align),
-    [orientation, align],
+    () => createApi(root, carouselRef, orientation === "vertical", align, loop),
+    [orientation, align, loop],
   );
   const [at, setAt] = React.useState({ canScrollPrev: false, canScrollNext: true, selected: 0 });
   const snaps = React.useRef(0);
@@ -155,6 +194,11 @@ function CarouselRoot({ orientation = "horizontal", opts, setApi, ...props }: Ca
   React.useEffect(() => {
     setApi?.(api);
   }, [api, setApi]);
+  React.useEffect(() => {
+    if (!plugins?.length) return;
+    api.use(plugins);
+    return () => api.use([]);
+  }, [api, plugins]);
   function press(event: React.KeyboardEvent) {
     if (modified(event) || taken(event, BUSY)) return;
     const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
@@ -169,6 +213,7 @@ function CarouselRoot({ orientation = "horizontal", opts, setApi, ...props }: Ca
       value={{ carouselRef, api, orientation, opts, ...at, scrollPrev, scrollNext, measure }}
     >
       <div
+        ref={useRefs(root, theirs)}
         role="region"
         aria-roledescription="carousel"
         dir={opts?.direction}
@@ -280,5 +325,6 @@ export {
   CarouselSlide,
   useCarousel,
   type CarouselApi,
+  type CarouselPlugin,
   type CarouselProps,
 };

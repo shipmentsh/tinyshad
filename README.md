@@ -1,70 +1,169 @@
 # tinyshad
 
-[shadcn/ui](https://ui.shadcn.com)'s components for sites, made tiny and unstyled. Most parts send no JavaScript.
+[shadcn/ui](https://ui.shadcn.com) components built on native browser elements, with [Base UI](https://base-ui.com) only where needed. Unstyled, tiny, and copied straight into your project so you own the code.
 
 ## What you get
 
-- **0 KB parts.** 37 of the 65 parts have no JavaScript in a server component. Dialog, Popover, Tabs and 15 others have 0.5 to 5 KB.
-- **shadcn's API.** The names, parts, props and colors are shadcn's, so its docs and examples work.
-- **Built on the browser.** Dialogs are `<dialog>`, accordions `<details>`, popovers `popover`.
-- **Unstyled.** Only what shows what a part is, in colors you set.
-- **Layout and text parts.** Pages need no classes.
-- **Your code.** The parts are copied into your project, to change as you like.
+- **0 KB components.** 37 of 66 components render to plain HTML on the server with zero JavaScript. 14 add 0.3 to 5 KB.
+- **Built on the browser.** Dialogs use `<dialog>`, accordions `<details>`, popovers `popover` — working even before JavaScript loads.
+- **Same shadcn/ui API.** Familiar component names, props and CSS variables, so shadcn/ui's docs and examples work.
+- **Layout and text primitives.** `Section`, `Container`, `Stack`, `Grid`, `Heading` and `Text`, so pages need minimal classes.
+- **Your code, unstyled.** Copied into your project with no heavy defaults. Set your color variables and customize anything.
 
 ## Start
-
-In a project with React 19 and Tailwind 4, on Node 24 or later. It works in Next.js, vinext and [tinynext](https://github.com/shipmentsh/tinynext), or with any bundler. For agents, see [`docs/agents.md`](https://github.com/shipmentsh/tinyshad/blob/main/packages/tinyshad/docs/agents.md).
 
 ```sh
 npx tinyshad add
 ```
 
-## Write a page
+Needs React 19, Tailwind 4 and Node 24+. For agents, see [`docs/agents.md`](https://tinyshad.dev/docs/agents.md).
 
-`add` puts every part in `components/ui` and imports their theme in your stylesheet. `npx tinyshad add button dialog` adds only those.
+## Theming
 
-```tsx
-import { Button } from "./components/ui/button";
-import { Container } from "./components/ui/container";
-import { Heading } from "./components/ui/heading";
-import { Section } from "./components/ui/section";
-import { Stack } from "./components/ui/stack";
-import { Text } from "./components/ui/text";
-
-export default function Page() {
-  return (
-    <Section>
-      <Container>
-        <Stack align="center">
-          <Heading size="xl">Sites that load at once</Heading>
-          <Text variant="muted" size="lg">
-            With nothing to download.
-          </Text>
-          <Stack orientation="horizontal">
-            <Button href="/start">Start</Button>
-            <Button href="/docs" variant="outline">
-              Docs
-            </Button>
-          </Stack>
-        </Stack>
-      </Container>
-    </Section>
-  );
-}
-```
-
-## Colors
-
-Set shadcn's variables in your stylesheet. The rest are made from these.
+Set shadcn's CSS variables in your stylesheet — the rest, like `--muted` and `--border`, are derived from these. Use `light-dark()` to follow the system's color scheme:
 
 ```css
 :root {
-  --background: #fff;
-  --foreground: #111;
+  --background: light-dark(#fff, #111);
+  --foreground: light-dark(#111, #fff);
   --primary: #4f46e5;
-  --radius: 0.5rem;
 }
 ```
+
+## Variants
+
+Components style their variants with [cva](https://cva.style):
+
+```ts
+// components/ui/lib/button-variants.ts
+variant: {
+  default: "bg-primary text-primary-foreground",
+  primary: "bg-indigo-600 text-white",
+},
+```
+
+Then use it like the others:
+
+```tsx
+<Button variant="primary">Buy</Button>
+```
+
+## Icons
+
+Components use [Tabler](https://tabler.io/icons) icons by default (0 KB on server-rendered pages). Switch to [Lucide](https://lucide.dev), [Hugeicons](https://hugeicons.com), [Phosphor](https://phosphoricons.com) or [Remix Icon](https://remixicon.com):
+
+```sh
+npx tinyshad icons lucide
+```
+
+## Layout components
+
+Built-in layout and text components, so pages need minimal classes.
+
+### Container
+
+Centers content and caps its width, with space at the sides.
+
+```tsx
+<Container size="sm">…</Container>
+```
+
+| Prop | Values |
+| --- | --- |
+| `size` | `"default"` (72rem), `"sm"` (42rem) or `"full"` |
+
+### Section
+
+A band of the page, with space above and below.
+
+```tsx
+<Section variant="muted" size="lg">
+  <Container>…</Container>
+</Section>
+```
+
+| Prop | Values |
+| --- | --- |
+| `variant` | `"default"`, `"muted"` or `"dark"` |
+| `size` | `"default"`, `"none"`, `"sm"` or `"lg"` |
+| `as` | `"section"`, `"header"`, `"footer"`, `"main"`, `"article"`, `"aside"` or `"div"` |
+
+### Stack
+
+Puts its children in a column or a row, with a gap.
+
+```tsx
+<Stack orientation="horizontal" justify="between">
+  <Button>Back</Button>
+  <Button>Next</Button>
+</Stack>
+```
+
+| Prop | Values |
+| --- | --- |
+| `orientation` | `"vertical"` (default) or `"horizontal"` |
+| `gap` | `"default"`, `"none"`, `"sm"` or `"lg"` |
+| `align` | `"start"`, `"center"` or `"end"` |
+| `justify` | `"center"`, `"between"` or `"end"` |
+| `as` | `"div"`, `"ul"`, `"ol"` or `"nav"` |
+
+### Grid
+
+Columns that change at Tailwind's breakpoints.
+
+```tsx
+<Grid columns="1 md:2 lg:3">
+  <Card>…</Card>
+  <Card>…</Card>
+  <Card>…</Card>
+</Grid>
+```
+
+| Prop | Values |
+| --- | --- |
+| `columns` | `1` to `6` with breakpoints (`"2 md:3 lg:6"`), or uneven ratios (`"md:2/3"`, `1/3`, `1/4`, `3/4`, `2/5`, `3/5`) |
+| `gap`, `align` | Same as `Stack` |
+| `as` | `"div"`, `"ul"` or `"ol"` |
+
+### Heading
+
+A heading sized by its level, unless you pick a size.
+
+```tsx
+<Heading level={2} size="xl">
+  Pricing
+</Heading>
+```
+
+| Prop | Values |
+| --- | --- |
+| `level` | `1` (default) to `6` |
+| `size` | `"sm"`, `"default"`, `"lg"` or `"xl"` |
+
+### Text
+
+A paragraph, or a span or div.
+
+```tsx
+<Text variant="muted" size="sm">
+  Updated today.
+</Text>
+```
+
+| Prop | Values |
+| --- | --- |
+| `variant` | `"default"` or `"muted"` |
+| `size` | `"default"`, `"sm"` or `"lg"` |
+| `as` | `"p"` (default), `"span"` or `"div"` |
+
+## Components
+
+| Built on | Components |
+| --- | --- |
+| Plain HTML (0 KB) | [Alert](https://ui.shadcn.com/docs/components/alert), [AspectRatio](https://ui.shadcn.com/docs/components/aspect-ratio), [Attachment](https://ui.shadcn.com/docs/components/attachment), [Avatar](https://ui.shadcn.com/docs/components/avatar), [Badge](https://ui.shadcn.com/docs/components/badge), [Breadcrumb](https://ui.shadcn.com/docs/components/breadcrumb), [Bubble](https://ui.shadcn.com/docs/components/bubble), [Button](https://ui.shadcn.com/docs/components/button), [ButtonGroup](https://ui.shadcn.com/docs/components/button-group), [Card](https://ui.shadcn.com/docs/components/card), [Checkbox](https://ui.shadcn.com/docs/components/checkbox), Container, [Empty](https://ui.shadcn.com/docs/components/empty), [Field](https://ui.shadcn.com/docs/components/field), Grid, Heading, [Input](https://ui.shadcn.com/docs/components/input), [Item](https://ui.shadcn.com/docs/components/item), [Kbd](https://ui.shadcn.com/docs/components/kbd), [Label](https://ui.shadcn.com/docs/components/label), [Marker](https://ui.shadcn.com/docs/components/marker), [Message](https://ui.shadcn.com/docs/components/message), [NativeSelect](https://ui.shadcn.com/docs/components/native-select), [Pagination](https://ui.shadcn.com/docs/components/pagination), [Progress](https://ui.shadcn.com/docs/components/progress), [ScrollArea](https://ui.shadcn.com/docs/components/scroll-area), Section, [Separator](https://ui.shadcn.com/docs/components/separator), [Skeleton](https://ui.shadcn.com/docs/components/skeleton), [Spinner](https://ui.shadcn.com/docs/components/spinner), Stack, [Switch](https://ui.shadcn.com/docs/components/switch), [Table](https://ui.shadcn.com/docs/components/table), Text, [Textarea](https://ui.shadcn.com/docs/components/textarea), [Trace](https://ui.shadcn.com/docs/components/trace), [Typeset](https://ui.shadcn.com/docs/typeset) |
+| Native elements + tiny JS | [Accordion](https://ui.shadcn.com/docs/components/accordion), [AlertDialog](https://ui.shadcn.com/docs/components/alert-dialog), [Carousel](https://ui.shadcn.com/docs/components/carousel), [CodeBlock](https://ui.shadcn.com/docs/components/code-block), [Collapsible](https://ui.shadcn.com/docs/components/collapsible), [Dialog](https://ui.shadcn.com/docs/components/dialog), [HoverCard](https://ui.shadcn.com/docs/components/hover-card), [InputGroup](https://ui.shadcn.com/docs/components/input-group), [NavigationMenu](https://ui.shadcn.com/docs/components/navigation-menu), OnThisPage, [Popover](https://ui.shadcn.com/docs/components/popover), [RadioGroup](https://ui.shadcn.com/docs/components/radio-group), [Sheet](https://ui.shadcn.com/docs/components/sheet), [Sidebar](https://ui.shadcn.com/docs/components/sidebar), [Slider](https://ui.shadcn.com/docs/components/slider), [Tabs](https://ui.shadcn.com/docs/components/tabs), [Toggle](https://ui.shadcn.com/docs/components/toggle), [ToggleGroup](https://ui.shadcn.com/docs/components/toggle-group), [Tooltip](https://ui.shadcn.com/docs/components/tooltip) |
+| [Base UI](https://base-ui.com) | [Combobox](https://ui.shadcn.com/docs/components/combobox), [Direction](https://ui.shadcn.com/docs/components/direction), [DropdownMenu](https://ui.shadcn.com/docs/components/dropdown-menu), [Select](https://ui.shadcn.com/docs/components/select) |
+| Libraries | [Calendar](https://ui.shadcn.com/docs/components/calendar) (`react-day-picker`), [Command](https://ui.shadcn.com/docs/components/command) (`cmdk`), [InputOTP](https://ui.shadcn.com/docs/components/input-otp) (`input-otp`), [MessageScroller](https://ui.shadcn.com/docs/components/message-scroller), [Questionnaire](https://ui.shadcn.com/docs/components/questionnaire) |
 
 ## License
 

@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { useRefs } from "./lib/shared";
 
-export const start = "idle";
+export const hydrate = "idle";
 
 /** Where CSS can't, marks the link to the section being read, like Chrome: the one whose heading the page would scroll to is nearest. Those it can't scroll that far share its last screen. */
 function OnThisPageNav({ ref: theirs, ...props }: React.ComponentProps<"nav">) {

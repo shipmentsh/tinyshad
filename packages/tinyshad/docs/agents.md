@@ -15,7 +15,7 @@ The full reference behind the README, for agents that build a site with tinyshad
 
 It adds every part to `components/ui`, or to `src/components/ui` if there's a `src`, imports `theme.css` in your stylesheet and installs the packages the parts use. `npx tinyshad add button dialog` adds some parts and what they need. Running it again updates them, keeping files you changed, which it knows from the `tinyshad.json` beside them. `--overwrite` replaces those too. `--css` says which stylesheet, if more than one imports Tailwind or it's in another package. The parts don't work with Tailwind's `prefix()`.
 
-It's for React 19 and Tailwind 4, with any bundler, Next.js, vinext or tinynext, which runs it on Preact. The browsers are Chrome and Edge 135, Safari 26 and Firefox 147, or newer. In older ones Popover, Tooltip and NavigationMenu open in the wrong place.
+It's for React 19 and Tailwind 4, with any bundler, Next.js, vinext or tinynext, which runs it on Preact. The browsers are Chrome and Edge 135, Safari 26 and Firefox 147, or newer. In older ones Popover, Tooltip, HoverCard and NavigationMenu open in the wrong place.
 
 ## Layout and text
 
@@ -44,24 +44,27 @@ The same as in [shadcn's docs](https://ui.shadcn.com/docs/components), but for t
 - A popup's `initialFocus` and `finalFocus` are refs, and `onOpenChange` gets only whether it's open.
 - A popup whose content has an `id` of yours opens only once the page's JavaScript has started.
 - `DialogPortal`, `DialogOverlay`, their AlertDialog ones, `NavigationMenuPositioner`, `NavigationMenuIndicator` and `ScrollBar` are there so shadcn's code works, and render nothing of their own: popups are in the browser's top layer, the backdrop is `backdrop:` and scrollbars are the browser's.
-- `Accordion` is `<details>`, `Carousel` is a scrolling list, which the mouse drags too, without plugins or `loop`, and `NavigationMenu` opens on hover, one panel for each trigger, without `value` and `onValueChange`.
+- `Accordion` is `<details>`, and `Carousel` a scrolling list, which the mouse drags too. Its `opts.loop` goes back to the start from the end, and to the end from the start, without slides that seem endless. Its `plugins` take tinyshad's own, not Embla's: `Autoplay` from `carousel-autoplay.ts`, with Embla's options (`delay`, `stopOnInteraction`, `stopOnMouseEnter` and the rest) and `play`, `stop`, `reset` and `isPlaying`. It stays still for those who reduce motion.
+- `NavigationMenu` opens on hover, one panel under each trigger. `value` and `onValueChange` say which is open. A `NavigationMenuContent` with a transition, like `transition-all duration-200`, slides from the last panel to the next, with `data-activation-direction` on it.
+- `HoverCard` is a `Tooltip` that stays open while the pointer is on it. Chrome and Edge open both on hover before the page's JavaScript starts, with `interestfor`.
+- A `Slider` works by mouse and keys before its JavaScript starts: it's the browser's `<input type="range">` until then.
 - shadcn's states work in classes, on the browser's elements too: `data-open:`, `data-closed:`, `data-checked:`, `data-unchecked:`, `data-disabled:`, `data-panel-open:` and `data-popup-open:`. An `AccordionTrigger` is a `<summary>`, which has no `aria-expanded`, so use `data-panel-open:` for it.
 - Animations are yours to add, with shadcn's classes: `data-starting-style:` and `data-ending-style:` with a transition, or `data-open:animate-in` and `data-closed:animate-out` from `tw-animate-css`. Popups and toasts wait for them before they close, but not for endless ones. Those beside a trigger have `data-side` and `--transform-origin`, except NavigationMenu's. `transition-details duration-200` on an `AccordionItem` slides it open.
 - `CodeBlock` brings `highlightCode` in `lib/highlighter.tsx`, on [Shiki](https://shiki.style), for server components only: it sends no JavaScript. Colors are GitHub's, light and dark, and plain text is in your text color. There's no `useHighlightedCode`, which would send Shiki to the browser.
 - `OnThisPage` isn't shadcn's. It takes `items` of `{ id, text, level }` and links to those headings. Chrome and Edge mark the one being read with CSS. Elsewhere a little JavaScript does it, from when the page is idle.
-- In tinynext, a part's JavaScript loads when the page is idle and starts when someone first uses it. Tabs, Carousel, RadioGroup, Slider, Toggle and ToggleGroup start when they're seen, and Tooltip, NavigationMenu, Sidebar and Toast when the page is idle. Until then the browser's elements work on their own. It's `export const start` in a part's `-client.tsx` file: `"use"`, `"visible"` or `"idle"`. Other frameworks don't read it.
+- In tinynext, a part's JavaScript loads when the page is idle and starts when someone first uses it. Tabs, Carousel, RadioGroup, Slider, Toggle and ToggleGroup start when they're seen, and Tooltip, HoverCard, NavigationMenu, Sidebar and Toast when the page is idle. Until then the browser's elements work on their own. It's `export const hydrate` in a part's `-client.tsx` file: `"use"`, `"visible"` or `"idle"`. Other frameworks don't read it.
 - An `Accordion` of only `AccordionItem`s, without `value`, `onValueChange`, `disabled`, `orientation`, `loopFocus` or `onOpenChange`, is the browser's alone and sends no JavaScript. Its arrow keys don't move between items; Tab does.
 - `popup` on your own `<dialog>` or `popover` hides it while it's closed and keeps it above the page while it closes, like the parts'.
 - A `ToggleGroupItem` takes its group's `variant` and `size` when it's right inside the `ToggleGroup`, so its classes are made on the server. One inside something else, like a `Tooltip`, takes its own.
 - `Toast` has Base UI's API on the browser's popover. With `<Toaster>` around the page, `toast` is there to call from anywhere: `toast.add({ title: "Saved" })`, and `close`, `update` and `promise`. They wait while hovered or focused, and close by a swipe right or down.
 - Parts follow the page's `dir`. `DirectionProvider` is only for Base UI's: Combobox, DropdownMenu and Select.
 - There's no part for forms. `<form>` and `Field` do it. A `Field` is a `group` only when it has a label, and an `ItemGroup` isn't a `list`: make it a `<ul>` of items for one.
-- Not here: Chart, ContextMenu, Drawer (use `Sheet`), HoverCard, Menubar, Resizable and Sonner (use `Toast`).
+- Left out on purpose: Chart, ContextMenu, Drawer (use `Sheet`), Menubar, Resizable and Sonner (use `Toast`). For a chart, draw SVG in a server component.
 
 | Built on | Parts |
 | --- | --- |
 | Nothing, and 0 KB in a server component | Alert, AspectRatio, Attachment, Avatar, Badge, Breadcrumb, Bubble, Button, ButtonGroup, Card, Checkbox, Container, Empty, Field, Grid, Heading, Input, Item, Kbd, Label, Marker, Message, NativeSelect, Pagination, Progress, ScrollArea, Section, Separator, Skeleton, Spinner, Stack, Switch, Table, Text, Textarea, Trace, Typeset |
-| The browser's elements, with a little JavaScript | Accordion, AlertDialog, Carousel, CodeBlock, Collapsible, Dialog, InputGroup, NavigationMenu, OnThisPage, Popover, RadioGroup, Sheet, Sidebar, Slider, Tabs, Toggle, ToggleGroup, Tooltip |
+| The browser's elements, with a little JavaScript | Accordion, AlertDialog, Carousel, CodeBlock, Collapsible, Dialog, HoverCard, InputGroup, NavigationMenu, OnThisPage, Popover, RadioGroup, Sheet, Sidebar, Slider, Tabs, Toggle, ToggleGroup, Tooltip |
 | [Base UI](https://base-ui.com) | Combobox, Direction, DropdownMenu, Select |
 | [react-day-picker](https://daypicker.dev), [cmdk](https://cmdk.paco.me), [input-otp](https://input-otp.rodz.dev), @shadcn/react | Calendar, Command, InputOTP, MessageScroller, Questionnaire |
 

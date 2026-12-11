@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { modified, useValue } from "./lib/shared";
 
-export const start = "visible";
+export const hydrate = "visible";
 
 type SliderProps<Value extends number | readonly number[]> = Omit<
   React.ComponentProps<"div">,
@@ -58,6 +58,9 @@ function SliderRoot<Value extends number | readonly number[]>({
     onValueChange as never,
   );
   const values = typeof current === "number" ? [current] : current;
+  // Until this runs, the browser's own range moves the thumbs.
+  const [ready, setReady] = React.useState(false);
+  React.useEffect(() => setReady(true), []);
   const latest = React.useRef(values);
   const committed = React.useRef(values);
   React.useEffect(() => {
@@ -145,6 +148,7 @@ function SliderRoot<Value extends number | readonly number[]>({
       })}
       data-orientation={orientation}
       data-disabled={disabled ? "" : undefined}
+      data-static={ready ? undefined : ""}
       {...props}
     >
       <div
@@ -174,7 +178,7 @@ function SliderRoot<Value extends number | readonly number[]>({
           <div
             key={index}
             data-slot="slider-thumb"
-            className="absolute size-4 rounded-lg border border-primary bg-background has-focus-visible:outline-2 has-focus-visible:outline-ring group-data-[orientation=horizontal]/slider:start-(--at) group-data-[orientation=horizontal]/slider:-translate-x-(--at) group-data-[orientation=horizontal]/slider:rtl:translate-x-(--at) group-data-[orientation=vertical]/slider:bottom-(--at) group-data-[orientation=vertical]/slider:translate-y-(--at)"
+            className="absolute size-4 rounded-lg border border-primary bg-background has-focus-visible:outline-2 has-focus-visible:outline-ring group-data-[orientation=horizontal]/slider:start-(--at) group-data-[orientation=horizontal]/slider:-translate-x-(--at) group-data-[orientation=horizontal]/slider:rtl:translate-x-(--at) group-data-[orientation=vertical]/slider:bottom-(--at) group-data-[orientation=vertical]/slider:translate-y-(--at) group-data-static/slider:inset-0! group-data-static/slider:size-auto! group-data-static/slider:translate-0! group-data-static/slider:border-0! group-data-static/slider:bg-transparent! group-data-static/slider:outline-0!"
             style={{ "--at": `${at(one) * 100}%` } as React.CSSProperties}
           >
             <input
@@ -202,7 +206,7 @@ function SliderRoot<Value extends number | readonly number[]>({
               onChange={(event) => move(index, event.target.valueAsNumber)}
               onKeyDown={(event) => key(event, index)}
               onKeyUp={commit}
-              className="pointer-events-none absolute inset-0 m-0 size-full opacity-0 group-data-[orientation=vertical]/slider:[direction:rtl] group-data-[orientation=vertical]/slider:[writing-mode:vertical-lr]"
+              className={`${values.length > 1 ? "group-data-static/slider:pointer-events-none" : "group-data-static/slider:pointer-events-auto"} pointer-events-none absolute inset-0 m-0 size-full appearance-none bg-transparent opacity-0 group-data-static/slider:opacity-100 group-data-[orientation=vertical]/slider:[direction:rtl] group-data-[orientation=vertical]/slider:[writing-mode:vertical-lr] [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:box-border [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-lg [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-primary [&::-moz-range-thumb]:bg-background [&::-moz-range-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-lg [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:bg-background [&:focus-visible::-moz-range-thumb]:outline-2 [&:focus-visible::-moz-range-thumb]:outline-ring [&:focus-visible::-webkit-slider-thumb]:outline-2 [&:focus-visible::-webkit-slider-thumb]:outline-ring`}
             />
           </div>
         ))}

@@ -8,7 +8,7 @@ import { layer, PopupContainer } from "./layer";
 import type { PartProps } from "./lib/shared";
 import { Link } from "./link";
 
-export const start = "use";
+export const hydrate = "use";
 
 function DropdownMenu(props: React.ComponentProps<typeof Menu.Root>) {
   return <Menu.Root {...props} />;

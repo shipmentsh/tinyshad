@@ -7,7 +7,7 @@ import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "./icons";
 import { layer, PopupContainer } from "./layer";
 import type { PartProps } from "./lib/shared";
 
-export const start = "use";
+export const hydrate = "use";
 
 const Select = SelectPrimitive.Root;
 

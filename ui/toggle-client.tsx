@@ -5,7 +5,7 @@ import * as React from "react";
 import { merge } from "./lib/merge";
 import { rove, tabStop, useRefs, useValue } from "./lib/shared";
 
-export const start = "visible";
+export const hydrate = "visible";
 
 type ToggleProps = Omit<React.ComponentProps<"button">, "value"> & {
   value?: string;

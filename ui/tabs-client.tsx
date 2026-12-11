@@ -5,7 +5,7 @@ import * as React from "react";
 import { merge } from "./lib/merge";
 import { rove, tabStop, useMark, useRefs, useValue } from "./lib/shared";
 
-export const start = "visible";
+export const hydrate = "visible";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Value = any;

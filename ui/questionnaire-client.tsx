@@ -5,7 +5,7 @@ import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionn
 import { CheckIcon } from "./icons";
 import type { PartProps } from "./lib/shared";
 
-export const start = "use";
+export const hydrate = "use";
 
 function QuestionnaireRoot(props: PartProps<typeof QuestionnairePrimitive.Root>) {
   return <QuestionnairePrimitive.Root {...props} />;

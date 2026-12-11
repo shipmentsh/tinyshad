@@ -1,0 +1,1773 @@
+{
+ "accordion": {
+  "s": {
+   "js": {
+    "click": true,
+    "keyboard": true,
+    "arrows": false
+   },
+   "nojs": {
+    "click": false,
+    "keyboard": false,
+    "arrows": false
+   },
+   "errors": [],
+   "loaded": 149180,
+   "axe": [],
+   "tree": "- main:\n  - heading \"Is it accessible?\" [level=3]:\n    - button \"Is it accessible?\"\n  - heading \"Is it styled?\" [level=3]:\n    - button \"Is it styled?\"\n  - heading \"Is it animated?\" [level=3]:\n    - button \"Is it animated?\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "keyboard": true,
+    "arrows": false
+   },
+   "nojs": {
+    "click": true,
+    "keyboard": true,
+    "arrows": false
+   },
+   "errors": [],
+   "loaded": 138872,
+   "axe": [],
+   "tree": "- main:\n  - group:\n    - heading \"Is it accessible?\" [level=3]\n  - group:\n    - heading \"Is it styled?\" [level=3]\n  - group:\n    - heading \"Is it animated?\" [level=3]",
+   "afterUse": 0
+  }
+ },
+ "alert": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - alert: Heads up! You can add components to your app using the cli.",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - alert: Heads up! You can add components to your app using the cli.",
+   "afterUse": 0
+  }
+ },
+ "alert-dialog": {
+  "s": {
+   "js": {
+    "click": true,
+    "escape": true,
+    "keyboard": true
+   },
+   "nojs": {
+    "click": false,
+    "escape": false,
+    "keyboard": false
+   },
+   "errors": [],
+   "loaded": 179773,
+   "axe": [],
+   "tree": "- main:\n  - button \"Delete account\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "escape": true,
+    "keyboard": true
+   },
+   "nojs": {
+    "click": true,
+    "escape": true,
+    "keyboard": true
+   },
+   "errors": [],
+   "loaded": 143488,
+   "axe": [],
+   "tree": "- main:\n  - button \"Delete account\"",
+   "afterUse": 0
+  }
+ },
+ "aspect-ratio": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - img \"Photo\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - img \"Photo\"",
+   "afterUse": 0
+  }
+ },
+ "attachment": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 141732,
+   "axe": [],
+   "tree": "- main:\n  - text: report.pdf 12 KB\n  - button \"Remove report.pdf\": ×",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 140673,
+   "axe": [],
+   "tree": "- main:\n  - text: report.pdf 12 KB\n  - button \"Remove report.pdf\": ×",
+   "afterUse": 0
+  }
+ },
+ "avatar": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 152981,
+   "axe": [],
+   "tree": "- main:\n  - img \"@shadcn\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - img \"@shadcn\"",
+   "afterUse": 0
+  }
+ },
+ "badge": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137544,
+   "axe": [
+    "color-contrast (1)"
+   ],
+   "tree": "- main: Badge Secondary Destructive Outline",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 140673,
+   "axe": [],
+   "tree": "- main: Badge Secondary Destructive Outline",
+   "afterUse": 0
+  }
+ },
+ "breadcrumb": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 138684,
+   "axe": [],
+   "tree": "- main:\n  - navigation \"breadcrumb\":\n    - list:\n      - listitem:\n        - link \"Home\":\n          - /url: /\n      - listitem\n      - listitem:\n        - link \"Components\":\n          - /url: /docs\n      - listitem:\n        - link \"Breadcrumb\" [disabled]",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 140673,
+   "axe": [],
+   "tree": "- main:\n  - navigation \"breadcrumb\":\n    - list:\n      - listitem:\n        - link \"Home\":\n          - /url: /\n      - listitem\n      - listitem:\n        - link \"Components\":\n          - /url: /docs\n      - listitem:\n        - link \"Breadcrumb\" [disabled]",
+   "afterUse": 0
+  }
+ },
+ "bubble": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137544,
+   "axe": [],
+   "tree": "- main: Hello Hi there 👍",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 140673,
+   "axe": [],
+   "tree": "- main: Hello Hi there 👍",
+   "afterUse": 0
+  }
+ },
+ "button": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 141732,
+   "axe": [],
+   "tree": "- main:\n  - button \"Button\"\n  - button \"Outline\"\n  - button \"Ghost\"\n  - button \"Link\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 140673,
+   "axe": [],
+   "tree": "- main:\n  - button \"Button\"\n  - button \"Outline\"\n  - button \"Ghost\"\n  - link \"Link\":\n    - /url: /docs",
+   "afterUse": 0
+  }
+ },
+ "button-group": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 152591,
+   "axe": [],
+   "tree": "- main:\n  - group:\n    - button \"Archive\"\n    - button \"Report\"\n    - separator\n    - button \"Snooze\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 140673,
+   "axe": [],
+   "tree": "- main:\n  - group:\n    - button \"Archive\"\n    - button \"Report\"\n    - separator\n    - button \"Snooze\"",
+   "afterUse": 0
+  }
+ },
+ "calendar": {
+  "s": {
+   "js": {
+    "click": true
+   },
+   "nojs": {
+    "click": false
+   },
+   "errors": [],
+   "loaded": 176477,
+   "axe": [
+    "label-content-name-mismatch (35)"
+   ],
+   "tree": "- main:\n  - navigation \"Navigation bar\":\n    - button \"Go to the Previous Month\"\n    - button \"Go to the Next Month\"\n  - status: December 2026\n  - grid \"December 2026\":\n    - rowgroup:\n      - row \"Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026\":\n        - gridcell \"Sunday, November 29th, 2026\":\n          - button \"Sunday, November 29th, 2026\": \"29\"\n        - gridcell \"Monday, November 30th, 2026\":\n          - button \"Monday, November 30th, 2026\": \"30\"\n        - gridcell \"Tuesday, December 1st, 2026\":\n          - button \"Tuesday, December 1st, 2026\": \"1\"\n        - gridcell \"Wednesday, December 2nd, 2026\":\n          - button \"Wednesday, December 2nd, 2026\": \"2\"\n        - gridcell \"Thursday, December 3rd, 2026\":\n          - button \"Thursday, December 3rd, 2026\": \"3\"\n        - gridcell \"Friday, December 4th, 2026\":\n          - button \"Friday, December 4th, 2026\": \"4\"\n        - gridcell \"Saturday, December 5th, 2026\":\n          - button \"Saturday, December 5th, 2026\": \"5\"\n      - row \"Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026\":\n        - gridcell \"Sunday, December 6th, 2026\":\n          - button \"Sunday, December 6th, 2026\": \"6\"\n        - gridcell \"Monday, December 7th, 2026\":\n          - button \"Monday, December 7th, 2026\": \"7\"\n        - gridcell \"Tuesday, December 8th, 2026\":\n          - button \"Tuesday, December 8th, 2026\": \"8\"\n        - gridcell \"Wednesday, December 9th, 2026\":\n          - button \"Wednesday, December 9th, 2026\": \"9\"\n        - gridcell \"Today, Thursday, December 10th, 2026\":\n          - button \"Today, Thursday, December 10th, 2026\": \"10\"\n        - gridcell \"Friday, December 11th, 2026\":\n          - button \"Friday, December 11th, 2026\": \"11\"\n        - gridcell \"Saturday, December 12th, 2026\":\n          - button \"Saturday, December 12th, 2026\": \"12\"\n      - row \"Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026\":\n        - gridcell \"Sunday, December 13th, 2026\":\n          - button \"Sunday, December 13th, 2026\": \"13\"\n        - gridcell \"Monday, December 14th, 2026\":\n          - button \"Monday, December 14th, 2026\": \"14\"\n        - gridcell \"Tuesday, December 15th, 2026\":\n          - button \"Tuesday, December 15th, 2026\": \"15\"\n        - gridcell \"Wednesday, December 16th, 2026\":\n          - button \"Wednesday, December 16th, 2026\": \"16\"\n        - gridcell \"Thursday, December 17th, 2026\":\n          - button \"Thursday, December 17th, 2026\": \"17\"\n        - gridcell \"Friday, December 18th, 2026\":\n          - button \"Friday, December 18th, 2026\": \"18\"\n        - gridcell \"Saturday, December 19th, 2026\":\n          - button \"Saturday, December 19th, 2026\": \"19\"\n      - row \"Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026\":\n        - gridcell \"Sunday, December 20th, 2026\":\n          - button \"Sunday, December 20th, 2026\": \"20\"\n        - gridcell \"Monday, December 21st, 2026\":\n          - button \"Monday, December 21st, 2026\": \"21\"\n        - gridcell \"Tuesday, December 22nd, 2026\":\n          - button \"Tuesday, December 22nd, 2026\": \"22\"\n        - gridcell \"Wednesday, December 23rd, 2026\":\n          - button \"Wednesday, December 23rd, 2026\": \"23\"\n        - gridcell \"Thursday, December 24th, 2026\":\n          - button \"Thursday, December 24th, 2026\": \"24\"\n        - gridcell \"Friday, December 25th, 2026\":\n          - button \"Friday, December 25th, 2026\": \"25\"\n        - gridcell \"Saturday, December 26th, 2026\":\n          - button \"Saturday, December 26th, 2026\": \"26\"\n      - row \"Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027\":\n        - gridcell \"Sunday, December 27th, 2026\":\n          - button \"Sunday, December 27th, 2026\": \"27\"\n        - gridcell \"Monday, December 28th, 2026\":\n          - button \"Monday, December 28th, 2026\": \"28\"\n        - gridcell \"Tuesday, December 29th, 2026\":\n          - button \"Tuesday, December 29th, 2026\": \"29\"\n        - gridcell \"Wednesday, December 30th, 2026\":\n          - button \"Wednesday, December 30th, 2026\": \"30\"\n        - gridcell \"Thursday, December 31st, 2026\":\n          - button \"Thursday, December 31st, 2026\": \"31\"\n        - gridcell \"Friday, January 1st, 2027\":\n          - button \"Friday, January 1st, 2027\": \"1\"\n        - gridcell \"Saturday, January 2nd, 2027\":\n          - button \"Saturday, January 2nd, 2027\": \"2\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true
+   },
+   "nojs": {
+    "click": false
+   },
+   "errors": [],
+   "loaded": 158542,
+   "axe": [
+    "label-content-name-mismatch (35)"
+   ],
+   "tree": "- main:\n  - navigation \"Navigation bar\":\n    - button \"Go to the Previous Month\":\n      - img\n    - button \"Go to the Next Month\":\n      - img\n  - status: December 2026\n  - grid \"December 2026\":\n    - rowgroup:\n      - row \"Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026\":\n        - gridcell \"Sunday, November 29th, 2026\":\n          - button \"Sunday, November 29th, 2026\": \"29\"\n        - gridcell \"Monday, November 30th, 2026\":\n          - button \"Monday, November 30th, 2026\": \"30\"\n        - gridcell \"Tuesday, December 1st, 2026\":\n          - button \"Tuesday, December 1st, 2026\": \"1\"\n        - gridcell \"Wednesday, December 2nd, 2026\":\n          - button \"Wednesday, December 2nd, 2026\": \"2\"\n        - gridcell \"Thursday, December 3rd, 2026\":\n          - button \"Thursday, December 3rd, 2026\": \"3\"\n        - gridcell \"Friday, December 4th, 2026\":\n          - button \"Friday, December 4th, 2026\": \"4\"\n        - gridcell \"Saturday, December 5th, 2026\":\n          - button \"Saturday, December 5th, 2026\": \"5\"\n      - row \"Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026\":\n        - gridcell \"Sunday, December 6th, 2026\":\n          - button \"Sunday, December 6th, 2026\": \"6\"\n        - gridcell \"Monday, December 7th, 2026\":\n          - button \"Monday, December 7th, 2026\": \"7\"\n        - gridcell \"Tuesday, December 8th, 2026\":\n          - button \"Tuesday, December 8th, 2026\": \"8\"\n        - gridcell \"Wednesday, December 9th, 2026\":\n          - button \"Wednesday, December 9th, 2026\": \"9\"\n        - gridcell \"Today, Thursday, December 10th, 2026\":\n          - button \"Today, Thursday, December 10th, 2026\": \"10\"\n        - gridcell \"Friday, December 11th, 2026\":\n          - button \"Friday, December 11th, 2026\": \"11\"\n        - gridcell \"Saturday, December 12th, 2026\":\n          - button \"Saturday, December 12th, 2026\": \"12\"\n      - row \"Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026\":\n        - gridcell \"Sunday, December 13th, 2026\":\n          - button \"Sunday, December 13th, 2026\": \"13\"\n        - gridcell \"Monday, December 14th, 2026\":\n          - button \"Monday, December 14th, 2026\": \"14\"\n        - gridcell \"Tuesday, December 15th, 2026\":\n          - button \"Tuesday, December 15th, 2026\": \"15\"\n        - gridcell \"Wednesday, December 16th, 2026\":\n          - button \"Wednesday, December 16th, 2026\": \"16\"\n        - gridcell \"Thursday, December 17th, 2026\":\n          - button \"Thursday, December 17th, 2026\": \"17\"\n        - gridcell \"Friday, December 18th, 2026\":\n          - button \"Friday, December 18th, 2026\": \"18\"\n        - gridcell \"Saturday, December 19th, 2026\":\n          - button \"Saturday, December 19th, 2026\": \"19\"\n      - row \"Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026\":\n        - gridcell \"Sunday, December 20th, 2026\":\n          - button \"Sunday, December 20th, 2026\": \"20\"\n        - gridcell \"Monday, December 21st, 2026\":\n          - button \"Monday, December 21st, 2026\": \"21\"\n        - gridcell \"Tuesday, December 22nd, 2026\":\n          - button \"Tuesday, December 22nd, 2026\": \"22\"\n        - gridcell \"Wednesday, December 23rd, 2026\":\n          - button \"Wednesday, December 23rd, 2026\": \"23\"\n        - gridcell \"Thursday, December 24th, 2026\":\n          - button \"Thursday, December 24th, 2026\": \"24\"\n        - gridcell \"Friday, December 25th, 2026\":\n          - button \"Friday, December 25th, 2026\": \"25\"\n        - gridcell \"Saturday, December 26th, 2026\":\n          - button \"Saturday, December 26th, 2026\": \"26\"\n      - row \"Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027\":\n        - gridcell \"Sunday, December 27th, 2026\":\n          - button \"Sunday, December 27th, 2026\": \"27\"\n        - gridcell \"Monday, December 28th, 2026\":\n          - button \"Monday, December 28th, 2026\": \"28\"\n        - gridcell \"Tuesday, December 29th, 2026\":\n          - button \"Tuesday, December 29th, 2026\": \"29\"\n        - gridcell \"Wednesday, December 30th, 2026\":\n          - button \"Wednesday, December 30th, 2026\": \"30\"\n        - gridcell \"Thursday, December 31st, 2026\":\n          - button \"Thursday, December 31st, 2026\": \"31\"\n        - gridcell \"Friday, January 1st, 2027\":\n          - button \"Friday, January 1st, 2027\": \"1\"\n        - gridcell \"Saturday, January 2nd, 2027\":\n          - button \"Saturday, January 2nd, 2027\": \"2\"",
+   "afterUse": 0
+  }
+ },
+ "card": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 144323,
+   "axe": [],
+   "tree": "- main:\n  - text: Login to your account Enter your email below.\n  - button \"Sign up\"\n  - textbox \"Email\":\n    - /placeholder: m@example.com\n  - button \"Login\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 140673,
+   "axe": [],
+   "tree": "- main:\n  - text: Login to your account Enter your email below.\n  - button \"Sign up\"\n  - textbox \"Email\":\n    - /placeholder: m@example.com\n  - button \"Login\"",
+   "afterUse": 0
+  }
+ },
+ "carousel": {
+  "s": {
+   "js": {
+    "click": true,
+    "arrows": true
+   },
+   "nojs": {
+    "click": false,
+    "arrows": false
+   },
+   "errors": [],
+   "loaded": 162726,
+   "axe": [],
+   "tree": "- main:\n  - region:\n    - group: \"1\"\n    - group: \"2\"\n    - group: \"3\"\n    - group: \"4\"\n    - group: \"5\"\n    - button \"Previous slide\" [disabled]\n    - button \"Next slide\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "arrows": true
+   },
+   "nojs": {
+    "click": false,
+    "arrows": false
+   },
+   "errors": [],
+   "loaded": 140148,
+   "axe": [],
+   "tree": "- main:\n  - region:\n    - group: \"1\"\n    - group: \"2\"\n    - group: \"3\"\n    - group: \"4\"\n    - group: \"5\"\n    - button \"Previous slide\" [disabled]\n    - button \"Next slide\"",
+   "afterUse": 0
+  }
+ },
+ "checkbox": {
+  "s": {
+   "js": {
+    "click": true,
+    "keyboard": true,
+    "label": true
+   },
+   "nojs": {
+    "click": false,
+    "keyboard": false,
+    "label": false
+   },
+   "errors": [],
+   "loaded": 159402,
+   "axe": [],
+   "tree": "- main:\n  - checkbox \"Accept terms and conditions\"\n  - text: Accept terms and conditions",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "keyboard": true,
+    "label": true
+   },
+   "nojs": {
+    "click": true,
+    "keyboard": true,
+    "label": true
+   },
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - checkbox \"Accept terms and conditions\"\n  - text: Accept terms and conditions",
+   "afterUse": 0
+  }
+ },
+ "code-block": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 156521,
+   "axe": [
+    "color-contrast (1)"
+   ],
+   "tree": "- main:\n  - text: hello.ts\n  - button \"Copy\"\n  - code: \"export function hello(name: string) { return `Hello, ${name}!`; }\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137935,
+   "axe": [],
+   "tree": "- main:\n  - text: hello.ts\n  - button \"Copy\"\n  - code: \"export function hello(name: string) { return `Hello, ${name}!`; }\"",
+   "afterUse": 0
+  }
+ },
+ "collapsible": {
+  "s": {
+   "js": {
+    "click": true,
+    "keyboard": true
+   },
+   "nojs": {
+    "click": false,
+    "keyboard": false
+   },
+   "errors": [],
+   "loaded": 146355,
+   "axe": [],
+   "tree": "- main:\n  - button \"@peduarte starred 3 repositories\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "keyboard": true
+   },
+   "nojs": {
+    "click": false,
+    "keyboard": false
+   },
+   "errors": [],
+   "loaded": 138802,
+   "axe": [],
+   "tree": "- main:\n  - button \"@peduarte starred 3 repositories\"",
+   "afterUse": 0
+  }
+ },
+ "combobox": {
+  "s": {
+   "js": {
+    "click": true,
+    "filter": true
+   },
+   "nojs": {
+    "click": false,
+    "filter": false
+   },
+   "errors": [],
+   "loaded": 212265,
+   "axe": [
+    "button-name (1)"
+   ],
+   "tree": "- main:\n  - group:\n    - combobox \"Framework\"\n    - group:\n      - button",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "filter": true
+   },
+   "nojs": {
+    "click": false,
+    "filter": false
+   },
+   "errors": [],
+   "loaded": 201458,
+   "axe": [],
+   "tree": "- main:\n  - group:\n    - combobox \"Framework\"\n    - group:\n      - button \"Open\"",
+   "afterUse": 0
+  }
+ },
+ "command": {
+  "s": {
+   "js": {
+    "filter": true,
+    "arrows": true
+   },
+   "nojs": {
+    "filter": false,
+    "arrows": false
+   },
+   "errors": [],
+   "loaded": 202813,
+   "axe": [
+    "aria-required-children (1)"
+   ],
+   "tree": "- main:\n  - group:\n    - combobox [expanded]\n    - group\n  - listbox \"Suggestions\":\n    - group \"Suggestions\":\n      - option \"Calendar\" [selected]\n      - option \"Search Emoji\"\n      - option \"Calculator\"\n    - separator\n    - group \"Settings\":\n      - option \"Profile ⌘P\"\n      - option \"Settings ⌘S\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "filter": true,
+    "arrows": true
+   },
+   "nojs": {
+    "filter": false,
+    "arrows": false
+   },
+   "errors": [],
+   "loaded": 158860,
+   "axe": [],
+   "tree": "- main:\n  - combobox [expanded]\n  - listbox \"Suggestions\":\n    - group \"Suggestions\":\n      - option \"Calendar\" [selected]\n      - option \"Search Emoji\"\n      - option \"Calculator\"\n    - group \"Settings\":\n      - option \"Profile ⌘P\"\n      - option \"Settings ⌘S\"",
+   "afterUse": 0
+  }
+ },
+ "dialog": {
+  "s": {
+   "js": {
+    "click": true,
+    "escape": true,
+    "keyboard": true,
+    "outside": true
+   },
+   "nojs": {
+    "click": false,
+    "escape": false,
+    "keyboard": false,
+    "outside": false
+   },
+   "errors": [],
+   "loaded": 183325,
+   "axe": [],
+   "tree": "- main:\n  - button \"Edit profile\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "escape": true,
+    "keyboard": true,
+    "outside": true
+   },
+   "nojs": {
+    "click": true,
+    "escape": true,
+    "keyboard": true,
+    "outside": true
+   },
+   "errors": [],
+   "loaded": 143488,
+   "axe": [],
+   "tree": "- main:\n  - button \"Edit profile\"",
+   "afterUse": 0
+  }
+ },
+ "direction": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137670,
+   "axe": [],
+   "tree": "- main:\n  - paragraph: مرحبا",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137670,
+   "axe": [],
+   "tree": "- main:\n  - paragraph: مرحبا",
+   "afterUse": 0
+  }
+ },
+ "dropdown-menu": {
+  "s": {
+   "js": {
+    "click": true,
+    "escape": true,
+    "keyboard": true,
+    "arrows": true,
+    "typeahead": true
+   },
+   "nojs": {
+    "click": false,
+    "escape": false,
+    "keyboard": false,
+    "arrows": false,
+    "typeahead": false
+   },
+   "errors": [],
+   "loaded": 210670,
+   "axe": [],
+   "tree": "- main:\n  - button \"Open\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "escape": true,
+    "keyboard": true,
+    "arrows": true,
+    "typeahead": true
+   },
+   "nojs": {
+    "click": false,
+    "escape": false,
+    "keyboard": false,
+    "arrows": false,
+    "typeahead": false
+   },
+   "errors": [],
+   "loaded": 201566,
+   "axe": [],
+   "tree": "- main:\n  - button \"Open\"",
+   "afterUse": 0
+  }
+ },
+ "empty": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 141732,
+   "axe": [],
+   "tree": "- main:\n  - text: ∅ No Projects Yet Get started by creating your first project.\n  - button \"Create Project\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 140673,
+   "axe": [],
+   "tree": "- main:\n  - text: ∅ No Projects Yet Get started by creating your first project.\n  - button \"Create Project\"",
+   "afterUse": 0
+  }
+ },
+ "field": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 161604,
+   "axe": [],
+   "tree": "- main:\n  - group \"Payment Method\":\n    - text: Payment Method\n    - paragraph: All transactions are secure and encrypted\n    - group:\n      - text: Name on Card\n      - textbox \"Name on Card\":\n        - /placeholder: Evil Rabbit\n    - group:\n      - checkbox \"Same as shipping address\" [checked]\n      - text: Same as shipping address\n    - group:\n      - text: Comments\n      - textbox \"Comments\"\n      - alert: Required",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - group \"Payment Method\":\n    - text: Payment Method\n    - paragraph: All transactions are secure and encrypted\n    - text: Name on Card\n    - textbox \"Name on Card\":\n      - /placeholder: Evil Rabbit\n    - checkbox \"Same as shipping address\" [checked]\n    - text: Same as shipping address Comments\n    - textbox \"Comments\"\n    - alert: Required",
+   "afterUse": 0
+  }
+ },
+ "input": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 142325,
+   "axe": [],
+   "tree": "- main:\n  - textbox \"Email\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - textbox \"Email\"",
+   "afterUse": 0
+  }
+ },
+ "input-group": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 157206,
+   "axe": [],
+   "tree": "- main:\n  - group:\n    - textbox \"Search\":\n      - /placeholder: Search...\n    - group: ⌕\n    - group:\n      - button \"Search\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 138381,
+   "axe": [],
+   "tree": "- main:\n  - group:\n    - textbox \"Search\":\n      - /placeholder: Search...\n    - group: ⌕\n    - group:\n      - button \"Search\"",
+   "afterUse": 0
+  }
+ },
+ "input-otp": {
+  "s": {
+   "js": {
+    "type": true
+   },
+   "nojs": {
+    "type": true
+   },
+   "errors": [],
+   "loaded": 153936,
+   "axe": [
+    "label (1)"
+   ],
+   "tree": "- main:\n  - separator\n  - textbox",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "type": true
+   },
+   "nojs": {
+    "type": true
+   },
+   "errors": [],
+   "loaded": 141463,
+   "axe": [
+    "label (1)"
+   ],
+   "tree": "- main:\n  - separator\n  - textbox",
+   "afterUse": 0
+  }
+ },
+ "item": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 152591,
+   "axe": [],
+   "tree": "- main:\n  - text: Basic Item\n  - paragraph: A simple item with title and description.\n  - button \"Action\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 140673,
+   "axe": [],
+   "tree": "- main:\n  - text: Basic Item\n  - paragraph: A simple item with title and description.\n  - button \"Action\"",
+   "afterUse": 0
+  }
+ },
+ "kbd": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main: ⌘ K",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main: ⌘ K",
+   "afterUse": 0
+  }
+ },
+ "label": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 153137,
+   "axe": [],
+   "tree": "- main:\n  - text: Your email address\n  - textbox \"Your email address\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - text: Your email address\n  - textbox \"Your email address\"",
+   "afterUse": 0
+  }
+ },
+ "marker": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137544,
+   "axe": [],
+   "tree": "- main: Pinned",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 140673,
+   "axe": [],
+   "tree": "- main: Pinned",
+   "afterUse": 0
+  }
+ },
+ "message": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 152981,
+   "axe": [
+    "color-contrast (1)"
+   ],
+   "tree": "- main: AB Ann Hello Now Hi!",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 140673,
+   "axe": [],
+   "tree": "- main: AB Ann Hello Now Hi!",
+   "afterUse": 0
+  }
+ },
+ "message-scroller": {
+  "s": {
+   "js": {
+    "bottom": true
+   },
+   "nojs": {
+    "bottom": false
+   },
+   "errors": [],
+   "loaded": 161327,
+   "axe": [],
+   "tree": "- main:\n  - region \"Messages\":\n    - log: Message 1 Message 2 Message 3 Message 4 Message 5 Message 6 Message 7 Message 8 Message 9 Message 10 Message 11 Message 12 Message 13 Message 14 Message 15 Message 16 Message 17 Message 18 Message 19 Message 20\n  - button \"Scroll to end\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "bottom": true
+   },
+   "nojs": {
+    "bottom": false
+   },
+   "errors": [],
+   "loaded": 146654,
+   "axe": [],
+   "tree": "- main:\n  - region \"Messages\":\n    - log: Message 1 Message 2 Message 3 Message 4 Message 5 Message 6 Message 7 Message 8 Message 9 Message 10 Message 11 Message 12 Message 13 Message 14 Message 15 Message 16 Message 17 Message 18 Message 19 Message 20",
+   "afterUse": 0
+  }
+ },
+ "native-select": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 138624,
+   "axe": [],
+   "tree": "- main:\n  - combobox \"Status\":\n    - option \"Select status\" [selected]\n    - option \"Todo\"\n    - option \"Done\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - combobox \"Status\":\n    - option \"Select status\" [selected]\n    - option \"Todo\"\n    - option \"Done\"",
+   "afterUse": 0
+  }
+ },
+ "navigation-menu": {
+  "s": {
+   "js": {
+    "hover": true,
+    "click": true,
+    "keyboard": true,
+    "escape": true
+   },
+   "nojs": {
+    "hover": false,
+    "click": false,
+    "keyboard": false,
+    "escape": false
+   },
+   "errors": [],
+   "loaded": 185076,
+   "axe": [],
+   "tree": "- main:\n  - navigation:\n    - list:\n      - listitem:\n        - button \"Getting started\"\n      - listitem:\n        - button \"Components\"\n      - listitem:\n        - link \"Docs\":\n          - /url: /docs",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "hover": true,
+    "click": true,
+    "keyboard": true,
+    "escape": true
+   },
+   "nojs": {
+    "hover": false,
+    "click": true,
+    "keyboard": true,
+    "escape": true
+   },
+   "errors": [],
+   "loaded": 143355,
+   "axe": [],
+   "tree": "- main:\n  - navigation:\n    - list:\n      - listitem:\n        - button \"Getting started\"\n      - listitem:\n        - button \"Components\"\n      - listitem:\n        - link \"Docs\":\n          - /url: /docs",
+   "afterUse": 0
+  }
+ },
+ "pagination": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 142763,
+   "axe": [],
+   "tree": "- main:\n  - navigation \"pagination\":\n    - list:\n      - listitem:\n        - button \"Go to previous page\": Previous\n      - listitem:\n        - button \"1\"\n      - listitem:\n        - button \"2\"\n      - listitem:\n        - button \"3\"\n      - listitem\n      - listitem:\n        - button \"Go to next page\": Next",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 140673,
+   "axe": [],
+   "tree": "- main:\n  - navigation \"pagination\":\n    - list:\n      - listitem:\n        - link \"Go to previous page\":\n          - /url: \"#\"\n          - text: Previous\n      - listitem:\n        - link \"1\":\n          - /url: \"#\"\n      - listitem:\n        - link \"2\":\n          - /url: \"#\"\n      - listitem:\n        - link \"3\":\n          - /url: \"#\"\n      - listitem: More pages\n      - listitem:\n        - link \"Go to next page\":\n          - /url: \"#\"\n          - text: Next",
+   "afterUse": 0
+  }
+ },
+ "popover": {
+  "s": {
+   "js": {
+    "click": true,
+    "escape": true,
+    "keyboard": true
+   },
+   "nojs": {
+    "click": false,
+    "escape": false,
+    "keyboard": false
+   },
+   "errors": [],
+   "loaded": 195697,
+   "axe": [],
+   "tree": "- main:\n  - button \"Open popover\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "escape": true,
+    "keyboard": true
+   },
+   "nojs": {
+    "click": true,
+    "escape": true,
+    "keyboard": true
+   },
+   "errors": [],
+   "loaded": 140948,
+   "axe": [],
+   "tree": "- main:\n  - button \"Open popover\"",
+   "afterUse": 0
+  }
+ },
+ "progress": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 151852,
+   "axe": [],
+   "tree": "- main:\n  - progressbar \"Upload\": x",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - progressbar \"Upload\"",
+   "afterUse": 0
+  }
+ },
+ "questionnaire": {
+  "s": {
+   "js": {
+    "click": true
+   },
+   "nojs": {
+    "click": false
+   },
+   "errors": [],
+   "loaded": 162175,
+   "axe": [],
+   "tree": "- main:\n  - progressbar \"Questionnaire progress\": Question 1 of 2\n  - group \"Which size?\":\n    - text: Which size?\n    - paragraph: Choose one.\n    - radio \"Small For one\"\n    - text: Small For one\n    - radio \"Large\"\n    - text: Large\n  - button \"Next\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true
+   },
+   "nojs": {
+    "click": false
+   },
+   "errors": [],
+   "loaded": 144696,
+   "axe": [],
+   "tree": "- main:\n  - progressbar \"Questionnaire progress\": Question 1 of 2\n  - group \"Which size?\":\n    - text: Which size?\n    - paragraph: Choose one.\n    - radio \"Small For one\"\n    - text: Small For one\n    - radio \"Large\"\n    - text: Large\n  - button \"Next\"",
+   "afterUse": 0
+  }
+ },
+ "radio-group": {
+  "s": {
+   "js": {
+    "click": true,
+    "arrows": true
+   },
+   "nojs": {
+    "click": false,
+    "arrows": false
+   },
+   "errors": [],
+   "loaded": 165438,
+   "axe": [],
+   "tree": "- main:\n  - radiogroup:\n    - radio \"Default\"\n    - text: Default\n    - radio \"Comfortable\" [checked]\n    - text: Comfortable\n    - radio \"Compact\"\n    - text: Compact",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "arrows": true
+   },
+   "nojs": {
+    "click": true,
+    "arrows": true
+   },
+   "errors": [],
+   "loaded": 138026,
+   "axe": [],
+   "tree": "- main:\n  - radiogroup:\n    - radio \"Default\"\n    - text: Default\n    - radio \"Comfortable\" [checked]\n    - text: Comfortable\n    - radio \"Compact\"\n    - text: Compact",
+   "afterUse": 0
+  }
+ },
+ "scroll-area": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 157186,
+   "axe": [],
+   "tree": "- main:\n  - paragraph: Line 1\n  - paragraph: Line 2\n  - paragraph: Line 3\n  - paragraph: Line 4\n  - paragraph: Line 5\n  - paragraph: Line 6\n  - paragraph: Line 7\n  - paragraph: Line 8\n  - paragraph: Line 9\n  - paragraph: Line 10\n  - paragraph: Line 11\n  - paragraph: Line 12\n  - paragraph: Line 13\n  - paragraph: Line 14\n  - paragraph: Line 15\n  - paragraph: Line 16\n  - paragraph: Line 17\n  - paragraph: Line 18\n  - paragraph: Line 19\n  - paragraph: Line 20\n  - paragraph: Line 21\n  - paragraph: Line 22\n  - paragraph: Line 23\n  - paragraph: Line 24\n  - paragraph: Line 25\n  - paragraph: Line 26\n  - paragraph: Line 27\n  - paragraph: Line 28\n  - paragraph: Line 29\n  - paragraph: Line 30\n  - paragraph: Line 31\n  - paragraph: Line 32\n  - paragraph: Line 33\n  - paragraph: Line 34\n  - paragraph: Line 35\n  - paragraph: Line 36\n  - paragraph: Line 37\n  - paragraph: Line 38\n  - paragraph: Line 39\n  - paragraph: Line 40",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - paragraph: Line 1\n  - paragraph: Line 2\n  - paragraph: Line 3\n  - paragraph: Line 4\n  - paragraph: Line 5\n  - paragraph: Line 6\n  - paragraph: Line 7\n  - paragraph: Line 8\n  - paragraph: Line 9\n  - paragraph: Line 10\n  - paragraph: Line 11\n  - paragraph: Line 12\n  - paragraph: Line 13\n  - paragraph: Line 14\n  - paragraph: Line 15\n  - paragraph: Line 16\n  - paragraph: Line 17\n  - paragraph: Line 18\n  - paragraph: Line 19\n  - paragraph: Line 20\n  - paragraph: Line 21\n  - paragraph: Line 22\n  - paragraph: Line 23\n  - paragraph: Line 24\n  - paragraph: Line 25\n  - paragraph: Line 26\n  - paragraph: Line 27\n  - paragraph: Line 28\n  - paragraph: Line 29\n  - paragraph: Line 30\n  - paragraph: Line 31\n  - paragraph: Line 32\n  - paragraph: Line 33\n  - paragraph: Line 34\n  - paragraph: Line 35\n  - paragraph: Line 36\n  - paragraph: Line 37\n  - paragraph: Line 38\n  - paragraph: Line 39\n  - paragraph: Line 40",
+   "afterUse": 0
+  }
+ },
+ "select": {
+  "s": {
+   "js": {
+    "click": true,
+    "keyboard": true,
+    "choose": true
+   },
+   "nojs": {
+    "click": false,
+    "keyboard": false,
+    "choose": false
+   },
+   "errors": [],
+   "loaded": 205159,
+   "axe": [],
+   "tree": "- main:\n  - combobox \"Fruit\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "keyboard": true,
+    "choose": true
+   },
+   "nojs": {
+    "click": false,
+    "keyboard": false,
+    "choose": false
+   },
+   "errors": [],
+   "loaded": 192832,
+   "axe": [],
+   "tree": "- main:\n  - combobox \"Fruit\"",
+   "afterUse": 0
+  }
+ },
+ "separator": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 150195,
+   "axe": [],
+   "tree": "- main:\n  - paragraph: Radix Primitives\n  - separator\n  - text: Blog\n  - separator\n  - text: Docs",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - paragraph: Radix Primitives\n  - separator\n  - text: Blog\n  - separator\n  - text: Docs",
+   "afterUse": 0
+  }
+ },
+ "sheet": {
+  "s": {
+   "js": {
+    "click": true,
+    "escape": true,
+    "keyboard": true
+   },
+   "nojs": {
+    "click": false,
+    "escape": false,
+    "keyboard": false
+   },
+   "errors": [],
+   "loaded": 183323,
+   "axe": [],
+   "tree": "- main:\n  - button \"Open\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "escape": true,
+    "keyboard": true
+   },
+   "nojs": {
+    "click": true,
+    "escape": true,
+    "keyboard": true
+   },
+   "errors": [],
+   "loaded": 143488,
+   "axe": [],
+   "tree": "- main:\n  - button \"Open\"",
+   "afterUse": 0
+  }
+ },
+ "sidebar": {
+  "s": {
+   "js": {
+    "click": true,
+    "shortcut": true
+   },
+   "nojs": {
+    "click": false,
+    "shortcut": false
+   },
+   "errors": [],
+   "loaded": 207103,
+   "axe": [
+    "landmark-main-is-top-level (1)",
+    "landmark-no-duplicate-main (1)",
+    "landmark-unique (1)"
+   ],
+   "tree": "- main:\n  - text: Application\n  - list:\n    - listitem:\n      - link \"Home\":\n        - /url: \"#home\"\n    - listitem:\n      - link \"Inbox\":\n        - /url: \"#inbox\"\n    - listitem:\n      - link \"Calendar\":\n        - /url: \"#calendar\"\n    - listitem:\n      - link \"Search\":\n        - /url: \"#search\"\n    - listitem:\n      - link \"Settings\":\n        - /url: \"#settings\"\n  - main:\n    - button \"Toggle Sidebar\"\n    - paragraph: Main",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "shortcut": true
+   },
+   "nojs": {
+    "click": false,
+    "shortcut": false
+   },
+   "errors": [],
+   "loaded": 145404,
+   "axe": [
+    "landmark-main-is-top-level (1)",
+    "landmark-no-duplicate-main (1)",
+    "landmark-unique (1)"
+   ],
+   "tree": "- main:\n  - text: Application\n  - list:\n    - listitem:\n      - link \"Home\":\n        - /url: \"#home\"\n    - listitem:\n      - link \"Inbox\":\n        - /url: \"#inbox\"\n    - listitem:\n      - link \"Calendar\":\n        - /url: \"#calendar\"\n    - listitem:\n      - link \"Search\":\n        - /url: \"#search\"\n    - listitem:\n      - link \"Settings\":\n        - /url: \"#settings\"\n  - main:\n    - button \"Toggle Sidebar\"\n    - paragraph: Main",
+   "afterUse": 0
+  }
+ },
+ "skeleton": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main",
+   "afterUse": 0
+  }
+ },
+ "slider": {
+  "s": {
+   "js": {
+    "arrows": true,
+    "click": true
+   },
+   "nojs": {
+    "arrows": false,
+    "click": false
+   },
+   "errors": [],
+   "loaded": 154038,
+   "axe": [
+    "label (1)"
+   ],
+   "tree": "- main:\n  - group \"Volume\":\n    - slider: \"50\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "arrows": true,
+    "click": true
+   },
+   "nojs": {
+    "arrows": true,
+    "click": true
+   },
+   "errors": [],
+   "loaded": 139947,
+   "axe": [],
+   "tree": "- main:\n  - slider \"Volume\": \"50\"",
+   "afterUse": 0
+  }
+ },
+ "spinner": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 138624,
+   "axe": [],
+   "tree": "- main:\n  - status \"Loading\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - status \"Loading\"",
+   "afterUse": 0
+  }
+ },
+ "switch": {
+  "s": {
+   "js": {
+    "click": true,
+    "keyboard": true
+   },
+   "nojs": {
+    "click": false,
+    "keyboard": false
+   },
+   "errors": [],
+   "loaded": 156031,
+   "axe": [],
+   "tree": "- main:\n  - switch \"Airplane Mode\"\n  - text: Airplane Mode",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "keyboard": true
+   },
+   "nojs": {
+    "click": true,
+    "keyboard": true
+   },
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - switch \"Airplane Mode\"\n  - text: Airplane Mode",
+   "afterUse": 0
+  }
+ },
+ "table": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 148577,
+   "axe": [],
+   "tree": "- main:\n  - table \"A list of your recent invoices.\":\n    - caption: A list of your recent invoices.\n    - rowgroup:\n      - row \"Invoice Status Amount\":\n        - columnheader \"Invoice\"\n        - columnheader \"Status\"\n        - columnheader \"Amount\"\n    - rowgroup:\n      - row \"INV001 Paid $250.00\":\n        - cell \"INV001\"\n        - cell \"Paid\"\n        - cell \"$250.00\"\n      - row \"INV002 Paid $250.00\":\n        - cell \"INV002\"\n        - cell \"Paid\"\n        - cell \"$250.00\"\n      - row \"INV003 Paid $250.00\":\n        - cell \"INV003\"\n        - cell \"Paid\"\n        - cell \"$250.00\"\n    - rowgroup:\n      - row \"Total $750.00\":\n        - cell \"Total\"\n        - cell \"$750.00\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - table \"A list of your recent invoices.\":\n    - caption: A list of your recent invoices.\n    - rowgroup:\n      - row \"Invoice Status Amount\":\n        - columnheader \"Invoice\"\n        - columnheader \"Status\"\n        - columnheader \"Amount\"\n    - rowgroup:\n      - row \"INV001 Paid $250.00\":\n        - cell \"INV001\"\n        - cell \"Paid\"\n        - cell \"$250.00\"\n      - row \"INV002 Paid $250.00\":\n        - cell \"INV002\"\n        - cell \"Paid\"\n        - cell \"$250.00\"\n      - row \"INV003 Paid $250.00\":\n        - cell \"INV003\"\n        - cell \"Paid\"\n        - cell \"$250.00\"\n    - rowgroup:\n      - row \"Total $750.00\":\n        - cell \"Total\"\n        - cell \"$750.00\"",
+   "afterUse": 0
+  }
+ },
+ "tabs": {
+  "s": {
+   "js": {
+    "click": true,
+    "arrows": true
+   },
+   "nojs": {
+    "click": false,
+    "arrows": false
+   },
+   "errors": [],
+   "loaded": 164918,
+   "axe": [],
+   "tree": "- main:\n  - tablist:\n    - tab \"Account\" [selected]\n    - tab \"Password\"\n  - tabpanel \"Account\": Make changes to your account here.",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "arrows": true
+   },
+   "nojs": {
+    "click": false,
+    "arrows": false
+   },
+   "errors": [],
+   "loaded": 139039,
+   "axe": [],
+   "tree": "- main:\n  - tablist:\n    - tab \"Account\" [selected]\n    - tab \"Password\"\n  - tabpanel \"Account\": Make changes to your account here.",
+   "afterUse": 0
+  }
+ },
+ "textarea": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - textbox \"Message\":\n    - /placeholder: Type your message here.",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - textbox \"Message\":\n    - /placeholder: Type your message here.",
+   "afterUse": 0
+  }
+ },
+ "toast": {
+  "s": {
+   "js": {
+    "click": true
+   },
+   "nojs": {
+    "click": false
+   },
+   "errors": [],
+   "loaded": 176059,
+   "axe": [],
+   "tree": "- main:\n  - button \"Show Toast\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true
+   },
+   "nojs": {
+    "click": false
+   },
+   "errors": [],
+   "loaded": 148787,
+   "axe": [],
+   "tree": "- main:\n  - button \"Show Toast\"",
+   "afterUse": 0
+  }
+ },
+ "toggle": {
+  "s": {
+   "js": {
+    "click": true,
+    "keyboard": true
+   },
+   "nojs": {
+    "click": false,
+    "keyboard": false
+   },
+   "errors": [],
+   "loaded": 154925,
+   "axe": [],
+   "tree": "- main:\n  - button \"Toggle bold\": B",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "keyboard": true
+   },
+   "nojs": {
+    "click": false,
+    "keyboard": false
+   },
+   "errors": [],
+   "loaded": 138762,
+   "axe": [],
+   "tree": "- main:\n  - button \"Toggle bold\": B",
+   "afterUse": 0
+  }
+ },
+ "toggle-group": {
+  "s": {
+   "js": {
+    "click": true,
+    "arrows": true
+   },
+   "nojs": {
+    "click": false,
+    "arrows": false
+   },
+   "errors": [],
+   "loaded": 162223,
+   "axe": [],
+   "tree": "- main:\n  - group:\n    - button \"Toggle bold\": B\n    - button \"Toggle italic\": I\n    - button \"Toggle underline\": U",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true,
+    "arrows": true
+   },
+   "nojs": {
+    "click": false,
+    "arrows": false
+   },
+   "errors": [],
+   "loaded": 138762,
+   "axe": [],
+   "tree": "- main:\n  - group:\n    - button \"Toggle bold\": B\n    - button \"Toggle italic\": I\n    - button \"Toggle underline\": U",
+   "afterUse": 0
+  }
+ },
+ "tooltip": {
+  "s": {
+   "js": {
+    "hover": true,
+    "focus": true,
+    "escape": true
+   },
+   "nojs": {
+    "hover": false,
+    "focus": false,
+    "escape": false
+   },
+   "errors": [],
+   "loaded": 188193,
+   "axe": [],
+   "tree": "- main:\n  - button \"Hover\"",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "hover": true,
+    "focus": true,
+    "escape": true
+   },
+   "nojs": {
+    "hover": true,
+    "focus": true,
+    "escape": true
+   },
+   "errors": [],
+   "loaded": 143157,
+   "axe": [],
+   "tree": "- main:\n  - button \"Hover\"",
+   "afterUse": 0
+  }
+ },
+ "trace": {
+  "s": {
+   "js": {
+    "click": true
+   },
+   "nojs": {
+    "click": false
+   },
+   "errors": [],
+   "loaded": 147680,
+   "axe": [
+    "color-contrast (1)"
+   ],
+   "tree": "- main:\n  - text: Building 3 s\n  - button \"Thought\"\n  - text: Failed",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "click": true
+   },
+   "nojs": {
+    "click": true
+   },
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - text: Building 3 s\n  - group: Thought\n  - text: Failed",
+   "afterUse": 0
+  }
+ },
+ "container": {
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - paragraph: Centered and padded.",
+   "afterUse": 0
+  }
+ },
+ "section": {
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - paragraph: A band of the page.",
+   "afterUse": 0
+  }
+ },
+ "stack": {
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 140673,
+   "axe": [],
+   "tree": "- main:\n  - button \"Start\"\n  - button \"Docs\"",
+   "afterUse": 0
+  }
+ },
+ "grid": {
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main: One Two Three",
+   "afterUse": 0
+  }
+ },
+ "heading": {
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - heading \"Sites that load at once\" [level=1]",
+   "afterUse": 0
+  }
+ },
+ "text": {
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - paragraph: With nothing to download.",
+   "afterUse": 0
+  }
+ },
+ "typeset": {
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 137323,
+   "axe": [],
+   "tree": "- main:\n  - heading \"Title\" [level=2]\n  - paragraph:\n    - text: Some\n    - link \"Markdown\":\n      - /url: \"#\"\n    - text: text.\n  - list:\n    - listitem: One\n    - listitem: Two",
+   "afterUse": 0
+  }
+ },
+ "on-this-page": {
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 141662,
+   "axe": [],
+   "tree": "- main:\n  - heading \"Intro\" [level=2]\n  - heading \"Install\" [level=2]\n  - heading \"Usage\" [level=2]\n  - navigation \"On this page\":\n    - link \"Intro\":\n      - /url: \"#intro\"\n    - link \"Install\":\n      - /url: \"#install\"\n    - link \"Usage\":\n      - /url: \"#usage\"",
+   "afterUse": 0
+  }
+ },
+ "chart": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 249896,
+   "axe": [],
+   "tree": "- main:\n  - application",
+   "afterUse": 0
+  }
+ },
+ "context-menu": {
+  "s": {
+   "js": {
+    "click": true
+   },
+   "nojs": {
+    "click": false
+   },
+   "errors": [],
+   "loaded": 211269,
+   "axe": [],
+   "tree": "- main: Right click here",
+   "afterUse": 0
+  }
+ },
+ "drawer": {
+  "s": {
+   "js": {
+    "click": true,
+    "escape": true,
+    "keyboard": true
+   },
+   "nojs": {
+    "click": false,
+    "escape": false,
+    "keyboard": false
+   },
+   "errors": [],
+   "loaded": 190761,
+   "axe": [],
+   "tree": "- main:\n  - button \"Open Drawer\"",
+   "afterUse": 0
+  }
+ },
+ "hover-card": {
+  "s": {
+   "js": {
+    "hover": true
+   },
+   "nojs": {
+    "hover": false
+   },
+   "errors": [],
+   "loaded": 185507,
+   "axe": [],
+   "tree": "- main:\n  - link \"@nextjs\":\n    - /url: https://github.com/shadcn",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {
+    "hover": true
+   },
+   "nojs": {
+    "hover": true
+   },
+   "errors": [],
+   "loaded": 143157,
+   "axe": [],
+   "tree": "- main:\n  - link \"@nextjs\":\n    - /url: https://github.com/shadcn",
+   "afterUse": 0
+  }
+ },
+ "menubar": {
+  "s": {
+   "js": {
+    "click": true,
+    "arrows": true
+   },
+   "nojs": {
+    "click": false,
+    "arrows": false
+   },
+   "errors": [],
+   "loaded": 212931,
+   "axe": [],
+   "tree": "- main:\n  - menubar:\n    - menuitem \"File\"\n    - menuitem \"Edit\"",
+   "afterUse": 0
+  }
+ },
+ "resizable": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 176814,
+   "axe": [],
+   "tree": "- main:\n  - text: One\n  - separator\n  - text: Two",
+   "afterUse": 0
+  }
+ },
+ "page-landing": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 221773,
+   "axe": [
+    "color-contrast (1)"
+   ],
+   "tree": "- main:\n  - navigation:\n    - list:\n      - listitem:\n        - button \"Getting started\"\n      - listitem:\n        - button \"Components\"\n      - listitem:\n        - link \"Docs\":\n          - /url: /docs\n  - text: Badge Secondary Destructive Outline\n  - button \"Button\"\n  - button \"Outline\"\n  - button \"Ghost\"\n  - button \"Link\"\n  - text: Login to your account Enter your email below.\n  - button \"Sign up\"\n  - textbox \"Email\":\n    - /placeholder: m@example.com\n  - button \"Login\"\n  - tablist:\n    - tab \"Account\" [selected]\n    - tab \"Password\"\n  - tabpanel \"Account\": Make changes to your account here.\n  - heading \"Is it accessible?\" [level=3]:\n    - button \"Is it accessible?\"\n  - heading \"Is it styled?\" [level=3]:\n    - button \"Is it styled?\"\n  - heading \"Is it animated?\" [level=3]:\n    - button \"Is it animated?\"\n  - button \"Edit profile\"\n  - button \"Hover\"\n  - paragraph: Radix Primitives\n  - separator\n  - text: Blog\n  - separator\n  - text: Docs",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 146672,
+   "axe": [],
+   "tree": "- main:\n  - navigation:\n    - list:\n      - listitem:\n        - button \"Getting started\"\n      - listitem:\n        - button \"Components\"\n      - listitem:\n        - link \"Docs\":\n          - /url: /docs\n  - text: Badge Secondary Destructive Outline\n  - button \"Button\"\n  - button \"Outline\"\n  - button \"Ghost\"\n  - link \"Link\":\n    - /url: /docs\n  - text: Login to your account Enter your email below.\n  - button \"Sign up\"\n  - textbox \"Email\":\n    - /placeholder: m@example.com\n  - button \"Login\"\n  - tablist:\n    - tab \"Account\" [selected]\n    - tab \"Password\"\n  - tabpanel \"Account\": Make changes to your account here.\n  - group:\n    - heading \"Is it accessible?\" [level=3]\n  - group:\n    - heading \"Is it styled?\" [level=3]\n  - group:\n    - heading \"Is it animated?\" [level=3]\n  - button \"Edit profile\"\n  - button \"Hover\"\n  - paragraph: Radix Primitives\n  - separator\n  - text: Blog\n  - separator\n  - text: Docs",
+   "afterUse": 0
+  }
+ },
+ "page-all": {
+  "s": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 394437,
+   "axe": [
+    "aria-required-children (1)",
+    "color-contrast (3)",
+    "label-content-name-mismatch (35)",
+    "label (2)",
+    "landmark-main-is-top-level (1)",
+    "landmark-no-duplicate-main (1)",
+    "landmark-unique (1)"
+   ],
+   "tree": "- main:\n  - heading \"Is it accessible?\" [level=3]:\n    - button \"Is it accessible?\"\n  - heading \"Is it styled?\" [level=3]:\n    - button \"Is it styled?\"\n  - heading \"Is it animated?\" [level=3]:\n    - button \"Is it animated?\"\n  - alert: Heads up! You can add components to your app using the cli.\n  - button \"Delete account\"\n  - img \"Photo\"\n  - text: report.pdf 12 KB\n  - button \"Remove report.pdf\": ×\n  - img \"@shadcn\"\n  - text: Badge Secondary Destructive Outline\n  - navigation \"breadcrumb\":\n    - list:\n      - listitem:\n        - link \"Home\":\n          - /url: /\n      - listitem\n      - listitem:\n        - link \"Components\":\n          - /url: /docs\n      - listitem:\n        - link \"Breadcrumb\" [disabled]\n  - text: Hello Hi there 👍\n  - button \"Button\"\n  - button \"Outline\"\n  - button \"Ghost\"\n  - button \"Link\"\n  - group:\n    - button \"Archive\"\n    - button \"Report\"\n    - separator\n    - button \"Snooze\"\n  - navigation \"Navigation bar\":\n    - button \"Go to the Previous Month\"\n    - button \"Go to the Next Month\"\n  - status: December 2026\n  - grid \"December 2026\":\n    - rowgroup:\n      - row \"Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026\":\n        - gridcell \"Sunday, November 29th, 2026\":\n          - button \"Sunday, November 29th, 2026\": \"29\"\n        - gridcell \"Monday, November 30th, 2026\":\n          - button \"Monday, November 30th, 2026\": \"30\"\n        - gridcell \"Tuesday, December 1st, 2026\":\n          - button \"Tuesday, December 1st, 2026\": \"1\"\n        - gridcell \"Wednesday, December 2nd, 2026\":\n          - button \"Wednesday, December 2nd, 2026\": \"2\"\n        - gridcell \"Thursday, December 3rd, 2026\":\n          - button \"Thursday, December 3rd, 2026\": \"3\"\n        - gridcell \"Friday, December 4th, 2026\":\n          - button \"Friday, December 4th, 2026\": \"4\"\n        - gridcell \"Saturday, December 5th, 2026\":\n          - button \"Saturday, December 5th, 2026\": \"5\"\n      - row \"Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026\":\n        - gridcell \"Sunday, December 6th, 2026\":\n          - button \"Sunday, December 6th, 2026\": \"6\"\n        - gridcell \"Monday, December 7th, 2026\":\n          - button \"Monday, December 7th, 2026\": \"7\"\n        - gridcell \"Tuesday, December 8th, 2026\":\n          - button \"Tuesday, December 8th, 2026\": \"8\"\n        - gridcell \"Wednesday, December 9th, 2026\":\n          - button \"Wednesday, December 9th, 2026\": \"9\"\n        - gridcell \"Today, Thursday, December 10th, 2026\":\n          - button \"Today, Thursday, December 10th, 2026\": \"10\"\n        - gridcell \"Friday, December 11th, 2026\":\n          - button \"Friday, December 11th, 2026\": \"11\"\n        - gridcell \"Saturday, December 12th, 2026\":\n          - button \"Saturday, December 12th, 2026\": \"12\"\n      - row \"Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026\":\n        - gridcell \"Sunday, December 13th, 2026\":\n          - button \"Sunday, December 13th, 2026\": \"13\"\n        - gridcell \"Monday, December 14th, 2026\":\n          - button \"Monday, December 14th, 2026\": \"14\"\n        - gridcell \"Tuesday, December 15th, 2026\":\n          - button \"Tuesday, December 15th, 2026\": \"15\"\n        - gridcell \"Wednesday, December 16th, 2026\":\n          - button \"Wednesday, December 16th, 2026\": \"16\"\n        - gridcell \"Thursday, December 17th, 2026\":\n          - button \"Thursday, December 17th, 2026\": \"17\"\n        - gridcell \"Friday, December 18th, 2026\":\n          - button \"Friday, December 18th, 2026\": \"18\"\n        - gridcell \"Saturday, December 19th, 2026\":\n          - button \"Saturday, December 19th, 2026\": \"19\"\n      - row \"Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026\":\n        - gridcell \"Sunday, December 20th, 2026\":\n          - button \"Sunday, December 20th, 2026\": \"20\"\n        - gridcell \"Monday, December 21st, 2026\":\n          - button \"Monday, December 21st, 2026\": \"21\"\n        - gridcell \"Tuesday, December 22nd, 2026\":\n          - button \"Tuesday, December 22nd, 2026\": \"22\"\n        - gridcell \"Wednesday, December 23rd, 2026\":\n          - button \"Wednesday, December 23rd, 2026\": \"23\"\n        - gridcell \"Thursday, December 24th, 2026\":\n          - button \"Thursday, December 24th, 2026\": \"24\"\n        - gridcell \"Friday, December 25th, 2026\":\n          - button \"Friday, December 25th, 2026\": \"25\"\n        - gridcell \"Saturday, December 26th, 2026\":\n          - button \"Saturday, December 26th, 2026\": \"26\"\n      - row \"Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027\":\n        - gridcell \"Sunday, December 27th, 2026\":\n          - button \"Sunday, December 27th, 2026\": \"27\"\n        - gridcell \"Monday, December 28th, 2026\":\n          - button \"Monday, December 28th, 2026\": \"28\"\n        - gridcell \"Tuesday, December 29th, 2026\":\n          - button \"Tuesday, December 29th, 2026\": \"29\"\n        - gridcell \"Wednesday, December 30th, 2026\":\n          - button \"Wednesday, December 30th, 2026\": \"30\"\n        - gridcell \"Thursday, December 31st, 2026\":\n          - button \"Thursday, December 31st, 2026\": \"31\"\n        - gridcell \"Friday, January 1st, 2027\":\n          - button \"Friday, January 1st, 2027\": \"1\"\n        - gridcell \"Saturday, January 2nd, 2027\":\n          - button \"Saturday, January 2nd, 2027\": \"2\"\n  - text: Login to your account Enter your email below.\n  - button \"Sign up\"\n  - textbox \"Email\":\n    - /placeholder: m@example.com\n  - button \"Login\"\n  - region:\n    - group: \"1\"\n    - group: \"2\"\n    - group: \"3\"\n    - group: \"4\"\n    - group: \"5\"\n    - button \"Previous slide\" [disabled]\n    - button \"Next slide\"\n  - checkbox \"Accept terms and conditions\"\n  - text: Accept terms and conditions\n  - button \"@peduarte starred 3 repositories\"\n  - group:\n    - combobox [expanded]\n    - group\n  - listbox \"Suggestions\":\n    - group \"Suggestions\":\n      - option \"Calendar\" [selected]\n      - option \"Search Emoji\"\n      - option \"Calculator\"\n    - separator\n    - group \"Settings\":\n      - option \"Profile ⌘P\"\n      - option \"Settings ⌘S\"\n  - button \"Edit profile\"\n  - paragraph: مرحبا\n  - button \"Open\"\n  - text: ∅ No Projects Yet Get started by creating your first project.\n  - button \"Create Project\"\n  - group \"Payment Method\":\n    - text: Payment Method\n    - paragraph: All transactions are secure and encrypted\n    - group:\n      - text: Name on Card\n      - textbox \"Name on Card\":\n        - /placeholder: Evil Rabbit\n    - group:\n      - checkbox \"Same as shipping address\" [checked]\n      - text: Same as shipping address\n    - group:\n      - text: Comments\n      - textbox \"Comments\"\n      - alert: Required\n  - textbox \"Email\"\n  - group:\n    - textbox \"Search\":\n      - /placeholder: Search...\n    - group: ⌕\n    - group:\n      - button \"Search\"\n  - separator\n  - textbox\n  - text: Basic Item\n  - paragraph: A simple item with title and description.\n  - button \"Action\"\n  - text: ⌘ K Your email address\n  - textbox \"Your email address\"\n  - text: Pinned AB Ann Hello Now Hi!\n  - region \"Messages\":\n    - log: Message 1 Message 2 Message 3 Message 4 Message 5 Message 6 Message 7 Message 8 Message 9 Message 10 Message 11 Message 12 Message 13 Message 14 Message 15 Message 16 Message 17 Message 18 Message 19 Message 20\n  - button \"Scroll to end\"\n  - combobox \"Status\":\n    - option \"Select status\" [selected]\n    - option \"Todo\"\n    - option \"Done\"\n  - navigation:\n    - list:\n      - listitem:\n        - button \"Getting started\"\n      - listitem:\n        - button \"Components\"\n      - listitem:\n        - link \"Docs\":\n          - /url: /docs\n  - navigation \"pagination\":\n    - list:\n      - listitem:\n        - button \"Go to previous page\": Previous\n      - listitem:\n        - button \"1\"\n      - listitem:\n        - button \"2\"\n      - listitem:\n        - button \"3\"\n      - listitem\n      - listitem:\n        - button \"Go to next page\": Next\n  - button \"Open popover\"\n  - progressbar \"Upload\": x\n  - progressbar \"Questionnaire progress\": Question 1 of 2\n  - group \"Which size?\":\n    - text: Which size?\n    - paragraph: Choose one.\n    - radio \"Small For one\"\n    - text: Small For one\n    - radio \"Large\"\n    - text: Large\n  - button \"Next\"\n  - radiogroup:\n    - radio \"Default\"\n    - text: Default\n    - radio \"Comfortable\" [checked]\n    - text: Comfortable\n    - radio \"Compact\"\n    - text: Compact\n  - paragraph: Line 1\n  - paragraph: Line 2\n  - paragraph: Line 3\n  - paragraph: Line 4\n  - paragraph: Line 5\n  - paragraph: Line 6\n  - paragraph: Line 7\n  - paragraph: Line 8\n  - paragraph: Line 9\n  - paragraph: Line 10\n  - paragraph: Line 11\n  - paragraph: Line 12\n  - paragraph: Line 13\n  - paragraph: Line 14\n  - paragraph: Line 15\n  - paragraph: Line 16\n  - paragraph: Line 17\n  - paragraph: Line 18\n  - paragraph: Line 19\n  - paragraph: Line 20\n  - paragraph: Line 21\n  - paragraph: Line 22\n  - paragraph: Line 23\n  - paragraph: Line 24\n  - paragraph: Line 25\n  - paragraph: Line 26\n  - paragraph: Line 27\n  - paragraph: Line 28\n  - paragraph: Line 29\n  - paragraph: Line 30\n  - paragraph: Line 31\n  - paragraph: Line 32\n  - paragraph: Line 33\n  - paragraph: Line 34\n  - paragraph: Line 35\n  - paragraph: Line 36\n  - paragraph: Line 37\n  - paragraph: Line 38\n  - paragraph: Line 39\n  - paragraph: Line 40\n  - combobox \"Fruit\"\n  - paragraph: Radix Primitives\n  - separator\n  - text: Blog\n  - separator\n  - text: Docs\n  - button \"Open\"\n  - text: Application\n  - list:\n    - listitem:\n      - link \"Home\":\n        - /url: \"#home\"\n    - listitem:\n      - link \"Inbox\":\n        - /url: \"#inbox\"\n    - listitem:\n      - link \"Calendar\":\n        - /url: \"#calendar\"\n    - listitem:\n      - link \"Search\":\n        - /url: \"#search\"\n    - listitem:\n      - link \"Settings\":\n        - /url: \"#settings\"\n  - main:\n    - button \"Toggle Sidebar\"\n    - paragraph: Main\n  - group \"Volume\":\n    - slider: \"50\"\n  - status \"Loading\"\n  - switch \"Airplane Mode\"\n  - text: Airplane Mode\n  - table \"A list of your recent invoices.\":\n    - caption: A list of your recent invoices.\n    - rowgroup:\n      - row \"Invoice Status Amount\":\n        - columnheader \"Invoice\"\n        - columnheader \"Status\"\n        - columnheader \"Amount\"\n    - rowgroup:\n      - row \"INV001 Paid $250.00\":\n        - cell \"INV001\"\n        - cell \"Paid\"\n        - cell \"$250.00\"\n      - row \"INV002 Paid $250.00\":\n        - cell \"INV002\"\n        - cell \"Paid\"\n        - cell \"$250.00\"\n      - row \"INV003 Paid $250.00\":\n        - cell \"INV003\"\n        - cell \"Paid\"\n        - cell \"$250.00\"\n    - rowgroup:\n      - row \"Total $750.00\":\n        - cell \"Total\"\n        - cell \"$750.00\"\n  - tablist:\n    - tab \"Account\" [selected]\n    - tab \"Password\"\n  - tabpanel \"Account\": Make changes to your account here.\n  - textbox \"Message\":\n    - /placeholder: Type your message here.\n  - button \"Toggle bold\": B\n  - group:\n    - button \"Toggle bold\": B\n    - button \"Toggle italic\": I\n    - button \"Toggle underline\": U\n  - button \"Hover\"\n  - text: Building 3 s\n  - button \"Thought\"\n  - text: Failed Right click here\n  - button \"Open Drawer\"\n  - link \"@nextjs\":\n    - /url: https://github.com/shadcn\n  - menubar:\n    - menuitem \"File\"\n    - menuitem \"Edit\"\n  - text: One\n  - separator\n  - text: Two",
+   "afterUse": 0
+  },
+  "t": {
+   "js": {},
+   "nojs": {},
+   "errors": [],
+   "loaded": 282377,
+   "axe": [
+    "label-content-name-mismatch (35)",
+    "label (1)",
+    "landmark-main-is-top-level (1)",
+    "landmark-no-duplicate-main (1)",
+    "landmark-unique (1)"
+   ],
+   "tree": "- main:\n  - group:\n    - heading \"Is it accessible?\" [level=3]\n  - group:\n    - heading \"Is it styled?\" [level=3]\n  - group:\n    - heading \"Is it animated?\" [level=3]\n  - alert: Heads up! You can add components to your app using the cli.\n  - button \"Delete account\"\n  - img \"Photo\"\n  - text: report.pdf 12 KB\n  - button \"Remove report.pdf\": ×\n  - img \"@shadcn\"\n  - text: Badge Secondary Destructive Outline\n  - navigation \"breadcrumb\":\n    - list:\n      - listitem:\n        - link \"Home\":\n          - /url: /\n      - listitem\n      - listitem:\n        - link \"Components\":\n          - /url: /docs\n      - listitem:\n        - link \"Breadcrumb\" [disabled]\n  - text: Hello Hi there 👍\n  - button \"Button\"\n  - button \"Outline\"\n  - button \"Ghost\"\n  - link \"Link\":\n    - /url: /docs\n  - group:\n    - button \"Archive\"\n    - button \"Report\"\n    - separator\n    - button \"Snooze\"\n  - navigation \"Navigation bar\":\n    - button \"Go to the Previous Month\":\n      - img\n    - button \"Go to the Next Month\":\n      - img\n  - status: December 2026\n  - grid \"December 2026\":\n    - rowgroup:\n      - row \"Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026\":\n        - gridcell \"Sunday, November 29th, 2026\":\n          - button \"Sunday, November 29th, 2026\": \"29\"\n        - gridcell \"Monday, November 30th, 2026\":\n          - button \"Monday, November 30th, 2026\": \"30\"\n        - gridcell \"Tuesday, December 1st, 2026\":\n          - button \"Tuesday, December 1st, 2026\": \"1\"\n        - gridcell \"Wednesday, December 2nd, 2026\":\n          - button \"Wednesday, December 2nd, 2026\": \"2\"\n        - gridcell \"Thursday, December 3rd, 2026\":\n          - button \"Thursday, December 3rd, 2026\": \"3\"\n        - gridcell \"Friday, December 4th, 2026\":\n          - button \"Friday, December 4th, 2026\": \"4\"\n        - gridcell \"Saturday, December 5th, 2026\":\n          - button \"Saturday, December 5th, 2026\": \"5\"\n      - row \"Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026\":\n        - gridcell \"Sunday, December 6th, 2026\":\n          - button \"Sunday, December 6th, 2026\": \"6\"\n        - gridcell \"Monday, December 7th, 2026\":\n          - button \"Monday, December 7th, 2026\": \"7\"\n        - gridcell \"Tuesday, December 8th, 2026\":\n          - button \"Tuesday, December 8th, 2026\": \"8\"\n        - gridcell \"Wednesday, December 9th, 2026\":\n          - button \"Wednesday, December 9th, 2026\": \"9\"\n        - gridcell \"Today, Thursday, December 10th, 2026\":\n          - button \"Today, Thursday, December 10th, 2026\": \"10\"\n        - gridcell \"Friday, December 11th, 2026\":\n          - button \"Friday, December 11th, 2026\": \"11\"\n        - gridcell \"Saturday, December 12th, 2026\":\n          - button \"Saturday, December 12th, 2026\": \"12\"\n      - row \"Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026\":\n        - gridcell \"Sunday, December 13th, 2026\":\n          - button \"Sunday, December 13th, 2026\": \"13\"\n        - gridcell \"Monday, December 14th, 2026\":\n          - button \"Monday, December 14th, 2026\": \"14\"\n        - gridcell \"Tuesday, December 15th, 2026\":\n          - button \"Tuesday, December 15th, 2026\": \"15\"\n        - gridcell \"Wednesday, December 16th, 2026\":\n          - button \"Wednesday, December 16th, 2026\": \"16\"\n        - gridcell \"Thursday, December 17th, 2026\":\n          - button \"Thursday, December 17th, 2026\": \"17\"\n        - gridcell \"Friday, December 18th, 2026\":\n          - button \"Friday, December 18th, 2026\": \"18\"\n        - gridcell \"Saturday, December 19th, 2026\":\n          - button \"Saturday, December 19th, 2026\": \"19\"\n      - row \"Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026\":\n        - gridcell \"Sunday, December 20th, 2026\":\n          - button \"Sunday, December 20th, 2026\": \"20\"\n        - gridcell \"Monday, December 21st, 2026\":\n          - button \"Monday, December 21st, 2026\": \"21\"\n        - gridcell \"Tuesday, December 22nd, 2026\":\n          - button \"Tuesday, December 22nd, 2026\": \"22\"\n        - gridcell \"Wednesday, December 23rd, 2026\":\n          - button \"Wednesday, December 23rd, 2026\": \"23\"\n        - gridcell \"Thursday, December 24th, 2026\":\n          - button \"Thursday, December 24th, 2026\": \"24\"\n        - gridcell \"Friday, December 25th, 2026\":\n          - button \"Friday, December 25th, 2026\": \"25\"\n        - gridcell \"Saturday, December 26th, 2026\":\n          - button \"Saturday, December 26th, 2026\": \"26\"\n      - row \"Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027\":\n        - gridcell \"Sunday, December 27th, 2026\":\n          - button \"Sunday, December 27th, 2026\": \"27\"\n        - gridcell \"Monday, December 28th, 2026\":\n          - button \"Monday, December 28th, 2026\": \"28\"\n        - gridcell \"Tuesday, December 29th, 2026\":\n          - button \"Tuesday, December 29th, 2026\": \"29\"\n        - gridcell \"Wednesday, December 30th, 2026\":\n          - button \"Wednesday, December 30th, 2026\": \"30\"\n        - gridcell \"Thursday, December 31st, 2026\":\n          - button \"Thursday, December 31st, 2026\": \"31\"\n        - gridcell \"Friday, January 1st, 2027\":\n          - button \"Friday, January 1st, 2027\": \"1\"\n        - gridcell \"Saturday, January 2nd, 2027\":\n          - button \"Saturday, January 2nd, 2027\": \"2\"\n  - text: Login to your account Enter your email below.\n  - button \"Sign up\"\n  - textbox \"Email\":\n    - /placeholder: m@example.com\n  - button \"Login\"\n  - region:\n    - group: \"1\"\n    - group: \"2\"\n    - group: \"3\"\n    - group: \"4\"\n    - group: \"5\"\n    - button \"Previous slide\" [disabled]\n    - button \"Next slide\"\n  - checkbox \"Accept terms and conditions\"\n  - text: Accept terms and conditions\n  - button \"@peduarte starred 3 repositories\"\n  - combobox [expanded]\n  - listbox \"Suggestions\":\n    - group \"Suggestions\":\n      - option \"Calendar\" [selected]\n      - option \"Search Emoji\"\n      - option \"Calculator\"\n    - group \"Settings\":\n      - option \"Profile ⌘P\"\n      - option \"Settings ⌘S\"\n  - button \"Edit profile\"\n  - paragraph: مرحبا\n  - button \"Open\"\n  - text: ∅ No Projects Yet Get started by creating your first project.\n  - button \"Create Project\"\n  - group \"Payment Method\":\n    - text: Payment Method\n    - paragraph: All transactions are secure and encrypted\n    - text: Name on Card\n    - textbox \"Name on Card\":\n      - /placeholder: Evil Rabbit\n    - checkbox \"Same as shipping address\" [checked]\n    - text: Same as shipping address Comments\n    - textbox \"Comments\"\n    - alert: Required\n  - textbox \"Email\"\n  - group:\n    - textbox \"Search\":\n      - /placeholder: Search...\n    - group: ⌕\n    - group:\n      - button \"Search\"\n  - separator\n  - textbox\n  - text: Basic Item\n  - paragraph: A simple item with title and description.\n  - button \"Action\"\n  - text: ⌘ K Your email address\n  - textbox \"Your email address\"\n  - text: Pinned AB Ann Hello Now Hi!\n  - region \"Messages\":\n    - log: Message 1 Message 2 Message 3 Message 4 Message 5 Message 6 Message 7 Message 8 Message 9 Message 10 Message 11 Message 12 Message 13 Message 14 Message 15 Message 16 Message 17 Message 18 Message 19 Message 20\n  - combobox \"Status\":\n    - option \"Select status\" [selected]\n    - option \"Todo\"\n    - option \"Done\"\n  - navigation:\n    - list:\n      - listitem:\n        - button \"Getting started\"\n      - listitem:\n        - button \"Components\"\n      - listitem:\n        - link \"Docs\":\n          - /url: /docs\n  - navigation \"pagination\":\n    - list:\n      - listitem:\n        - link \"Go to previous page\":\n          - /url: \"#\"\n          - text: Previous\n      - listitem:\n        - link \"1\":\n          - /url: \"#\"\n      - listitem:\n        - link \"2\":\n          - /url: \"#\"\n      - listitem:\n        - link \"3\":\n          - /url: \"#\"\n      - listitem: More pages\n      - listitem:\n        - link \"Go to next page\":\n          - /url: \"#\"\n          - text: Next\n  - button \"Open popover\"\n  - progressbar \"Upload\"\n  - progressbar \"Questionnaire progress\": Question 1 of 2\n  - group \"Which size?\":\n    - text: Which size?\n    - paragraph: Choose one.\n    - radio \"Small For one\"\n    - text: Small For one\n    - radio \"Large\"\n    - text: Large\n  - button \"Next\"\n  - radiogroup:\n    - radio \"Default\"\n    - text: Default\n    - radio \"Comfortable\" [checked]\n    - text: Comfortable\n    - radio \"Compact\"\n    - text: Compact\n  - paragraph: Line 1\n  - paragraph: Line 2\n  - paragraph: Line 3\n  - paragraph: Line 4\n  - paragraph: Line 5\n  - paragraph: Line 6\n  - paragraph: Line 7\n  - paragraph: Line 8\n  - paragraph: Line 9\n  - paragraph: Line 10\n  - paragraph: Line 11\n  - paragraph: Line 12\n  - paragraph: Line 13\n  - paragraph: Line 14\n  - paragraph: Line 15\n  - paragraph: Line 16\n  - paragraph: Line 17\n  - paragraph: Line 18\n  - paragraph: Line 19\n  - paragraph: Line 20\n  - paragraph: Line 21\n  - paragraph: Line 22\n  - paragraph: Line 23\n  - paragraph: Line 24\n  - paragraph: Line 25\n  - paragraph: Line 26\n  - paragraph: Line 27\n  - paragraph: Line 28\n  - paragraph: Line 29\n  - paragraph: Line 30\n  - paragraph: Line 31\n  - paragraph: Line 32\n  - paragraph: Line 33\n  - paragraph: Line 34\n  - paragraph: Line 35\n  - paragraph: Line 36\n  - paragraph: Line 37\n  - paragraph: Line 38\n  - paragraph: Line 39\n  - paragraph: Line 40\n  - combobox \"Fruit\"\n  - paragraph: Radix Primitives\n  - separator\n  - text: Blog\n  - separator\n  - text: Docs\n  - button \"Open\"\n  - text: Application\n  - list:\n    - listitem:\n      - link \"Home\":\n        - /url: \"#home\"\n    - listitem:\n      - link \"Inbox\":\n        - /url: \"#inbox\"\n    - listitem:\n      - link \"Calendar\":\n        - /url: \"#calendar\"\n    - listitem:\n      - link \"Search\":\n        - /url: \"#search\"\n    - listitem:\n      - link \"Settings\":\n        - /url: \"#settings\"\n  - main:\n    - button \"Toggle Sidebar\"\n    - paragraph: Main\n  - slider \"Volume\": \"50\"\n  - status \"Loading\"\n  - switch \"Airplane Mode\"\n  - text: Airplane Mode\n  - table \"A list of your recent invoices.\":\n    - caption: A list of your recent invoices.\n    - rowgroup:\n      - row \"Invoice Status Amount\":\n        - columnheader \"Invoice\"\n        - columnheader \"Status\"\n        - columnheader \"Amount\"\n    - rowgroup:\n      - row \"INV001 Paid $250.00\":\n        - cell \"INV001\"\n        - cell \"Paid\"\n        - cell \"$250.00\"\n      - row \"INV002 Paid $250.00\":\n        - cell \"INV002\"\n        - cell \"Paid\"\n        - cell \"$250.00\"\n      - row \"INV003 Paid $250.00\":\n        - cell \"INV003\"\n        - cell \"Paid\"\n        - cell \"$250.00\"\n    - rowgroup:\n      - row \"Total $750.00\":\n        - cell \"Total\"\n        - cell \"$750.00\"\n  - tablist:\n    - tab \"Account\" [selected]\n    - tab \"Password\"\n  - tabpanel \"Account\": Make changes to your account here.\n  - textbox \"Message\":\n    - /placeholder: Type your message here.\n  - button \"Toggle bold\": B\n  - group:\n    - button \"Toggle bold\": B\n    - button \"Toggle italic\": I\n    - button \"Toggle underline\": U\n  - button \"Hover\"\n  - text: Building 3 s\n  - group: Thought\n  - text: Failed Right click here\n  - button \"Open Drawer\"\n  - link \"@nextjs\":\n    - /url: https://github.com/shadcn\n  - menubar:\n    - menuitem \"File\"\n    - menuitem \"Edit\"\n  - text: One\n  - separator\n  - text: Two",
+   "afterUse": 0
+  }
+ }
+}

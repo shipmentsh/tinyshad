@@ -8,7 +8,7 @@ import { leave, settle } from "./lib/motion";
 import { focus, its, useMark, useRefs } from "./lib/shared";
 import { usePopup, type Focus } from "./popup";
 
-export const start = "use";
+export const hydrate = "use";
 
 function PopoverButton(props: React.ComponentProps<"button">) {
   const { name, id, open } = usePopup();

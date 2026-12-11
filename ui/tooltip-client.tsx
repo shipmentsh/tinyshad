@@ -7,7 +7,7 @@ import { entered, leave, settle } from "./lib/motion";
 import { useMark, useName, useRefs, useValue } from "./lib/shared";
 import { OrLink, type OrLinkProps } from "./or-link";
 
-export const start = "idle";
+export const hydrate = "idle";
 
 type Delays = { delay?: number; closeDelay?: number };
 
@@ -32,6 +32,8 @@ type TooltipProps = {
   onOpenChangeComplete?: (open: boolean) => void;
   disabled?: boolean;
   disableHoverablePopup?: boolean;
+  /** A hover card's: its content isn't a tooltip, and it waits longer. */
+  card?: boolean;
 };
 
 const TooltipContext = React.createContext<{
@@ -44,6 +46,7 @@ const TooltipContext = React.createContext<{
   complete?: (open: boolean) => void;
   disabled: boolean;
   grace: number;
+  card: boolean;
 } | null>(null);
 
 function useTooltip() {
@@ -62,6 +65,7 @@ function TooltipRoot({
   onOpenChangeComplete,
   disabled = false,
   disableHoverablePopup = false,
+  card = false,
 }: TooltipProps) {
   const name = useName();
   const trigger = React.useRef<HTMLElement>(null);
@@ -106,6 +110,7 @@ function TooltipRoot({
         complete: onOpenChangeComplete,
         disabled,
         grace: disableHoverablePopup ? 0 : 100,
+        card,
       }}
     >
       {children}
@@ -122,13 +127,16 @@ function TooltipTarget({
   ref: theirs,
   ...props
 }: TooltipTargetProps) {
-  const { name, id, trigger, change, disabled, grace } = useTooltip();
+  const { name, id, trigger, change, disabled, grace, card } = useTooltip();
   const delays = React.useContext(DelayContext);
+  // Until this runs, browsers with interest invokers open it on their own.
+  const [ready, setReady] = React.useState(false);
+  React.useEffect(() => setReady(true), []);
   function enter(event: React.PointerEvent) {
     if (event.pointerType === "touch") return;
     const { group, timeout = 400 } = delays;
-    const soon = closeOpen || (group && Date.now() - group.closedAt < timeout);
-    change(true, soon ? 0 : (delay ?? delays.delay));
+    const soon = !card && (closeOpen || (group && Date.now() - group.closedAt < timeout));
+    change(true, soon ? 0 : (delay ?? (card ? 600 : delays.delay)));
   }
   function focus(event: React.FocusEvent) {
     if (event.target.matches(":focus-visible")) change(true);
@@ -137,12 +145,14 @@ function TooltipTarget({
     <OrLink
       tag="button"
       ref={useRefs(trigger, theirs as React.Ref<HTMLElement>)}
-      aria-describedby={disabled ? undefined : id}
+      aria-describedby={disabled || card ? undefined : id}
+      interestfor={ready || disabled ? undefined : id}
       {...merge<React.ComponentProps<"button">>(
         {
           style: { anchorName: `--${name}` },
           onPointerEnter: enter,
-          onPointerLeave: () => change(false, (closeDelay ?? delays.closeDelay ?? 0) + grace),
+          onPointerLeave: () =>
+            change(false, (closeDelay ?? (card ? 300 : (delays.closeDelay ?? 0))) + grace),
           onFocus: focus,
           onBlur: () => change(false),
           onClick: () => closeOnClick && change(false),
@@ -158,7 +168,7 @@ function TooltipPopup({
   ref: theirs,
   ...props
 }: React.ComponentProps<"span"> & { side: string }) {
-  const { name, id, setId, trigger, open, change, complete, grace } = useTooltip();
+  const { name, id, setId, trigger, open, change, complete, grace, card } = useTooltip();
   const ref = React.useRef<HTMLSpanElement>(null);
   useMark(setId, props.id);
   React.useLayoutEffect(() => {
@@ -178,7 +188,7 @@ function TooltipPopup({
       id={id}
       ref={useRefs(ref, theirs)}
       popover="manual"
-      role="tooltip"
+      role={card ? undefined : "tooltip"}
       data-side={side}
       {...merge(
         {

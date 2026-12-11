@@ -5,7 +5,7 @@ import * as React from "react";
 import { merge } from "./lib/merge";
 import { its, rove, useRefs, useValue } from "./lib/shared";
 
-export const start = "use";
+export const hydrate = "use";
 
 type AccordionProps = Omit<React.ComponentProps<"div">, "defaultValue"> & {
   multiple?: boolean;

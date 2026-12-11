@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { merge } from "./lib/merge";
 
-export const start = "use";
+export const hydrate = "use";
 
 function CopyButton({
   value,

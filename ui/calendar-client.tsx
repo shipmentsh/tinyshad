@@ -5,7 +5,7 @@ import { DayPicker, type DayButton, type Locale } from "react-day-picker";
 
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from "./icons";
 
-export const start = "use";
+export const hydrate = "use";
 
 const chevrons = {
   left: ChevronLeftIcon,

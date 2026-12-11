@@ -1,0 +1,6 @@
+.next/
+next-env.d.ts
+# Regenerated: pages by gen.mjs, parts by `bunx shadcn add --all` and `tinyshad add`
+/app/(s)/s/
+/app/(t)/t/
+/components/

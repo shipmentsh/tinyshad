@@ -1,7 +1,7 @@
 {
   "name": "tinyshad",
   "version": "0.1.0",
-  "description": "shadcn/ui's components for sites, made tiny and unstyled",
+  "description": "shadcn/ui components built on native browser elements, with Base UI only where needed. Unstyled, tiny, and copied into your project.",
   "keywords": [
     "components",
     "react",
@@ -9,7 +9,7 @@
     "tailwindcss",
     "ui"
   ],
-  "homepage": "https://github.com/shipmentsh/tinyshad#readme",
+  "homepage": "https://tinyshad.dev",
   "bugs": "https://github.com/shipmentsh/tinyshad/issues",
   "license": "MIT",
   "author": "Shipment",

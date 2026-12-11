@@ -4,7 +4,7 @@ import type * as React from "react";
 import { ChevronDownIcon } from "./icons";
 import { cn } from "./lib/cn";
 import { Link } from "./link";
-import { MenuItem, MenuList, MenuPanel, MenuTrigger } from "./navigation-menu-client";
+import { MenuItem, MenuList, MenuPanel, MenuRoot, MenuTrigger } from "./navigation-menu-client";
 
 function NavigationMenu({
   className,
@@ -13,14 +13,14 @@ function NavigationMenu({
   delay,
   closeDelay,
   ...props
-}: React.ComponentProps<"nav"> & {
+}: React.ComponentProps<typeof MenuRoot> & {
   align?: "start" | "center" | "end";
   orientation?: "horizontal" | "vertical";
   delay?: number;
   closeDelay?: number;
 }) {
   return (
-    <nav
+    <MenuRoot
       data-slot="navigation-menu"
       data-align={align}
       data-orientation={orientation}
@@ -45,7 +45,7 @@ function NavigationMenuList({ className, ...props }: React.ComponentProps<"ul">)
   );
 }
 
-function NavigationMenuItem({ className, ...props }: React.ComponentProps<"li">) {
+function NavigationMenuItem({ className, ...props }: React.ComponentProps<typeof MenuItem>) {
   return (
     <MenuItem
       data-slot="navigation-menu-item"

@@ -5,7 +5,7 @@ import type * as React from "react";
 import { merge } from "./lib/merge";
 import { taken } from "./lib/shared";
 
-export const start = "use";
+export const hydrate = "use";
 
 function focusField(event: React.MouseEvent) {
   if (taken(event, "a, button, input, select, textarea, label, dialog, [popover]")) return;

@@ -7,7 +7,7 @@ import { focus, useLatest, useValue } from "./lib/shared";
 import { ModalContent, Popup, PopupDescription, PopupTitle } from "./popup";
 import { TooltipRoot, type TooltipProps } from "./tooltip-client";
 
-export const start = "idle";
+export const hydrate = "idle";
 
 const COOKIE = "sidebar_state";
 const SHORTCUT = "b";

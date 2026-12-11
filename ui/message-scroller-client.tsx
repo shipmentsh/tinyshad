@@ -10,7 +10,7 @@ import type * as React from "react";
 
 import type { PartProps } from "./lib/shared";
 
-export const start = "visible";
+export const hydrate = "visible";
 
 function MessageScrollerProvider(
   props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>,

@@ -3,7 +3,7 @@
 import { OTPInput, OTPInputContext } from "input-otp";
 import * as React from "react";
 
-export const start = "use";
+export const hydrate = "use";
 
 function OTPSlot({ index, ...props }: React.ComponentProps<"div"> & { index: number }) {
   const { char, hasFakeCaret, isActive } = React.useContext(OTPInputContext)?.slots[index] ?? {};

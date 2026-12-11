@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { merge } from "./lib/merge";
 
-export const start = "visible";
+export const hydrate = "visible";
 
 type GroupProps = {
   name?: string;
