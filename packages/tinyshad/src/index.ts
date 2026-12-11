@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 import pkg from "../package.json" with { type: "json" };
-import { add } from "./add.ts";
+import { add, packagesIn } from "./add.ts";
 import { args } from "./args.ts";
 import { copy } from "./copy.ts";
 import { icons } from "./icons.ts";
-import { install, missingPackages } from "./install.ts";
+import { install, missingPackages, uninstall } from "./install.ts";
 import { say, stop } from "./io.ts";
 import { iconSets, partsFor, setOf } from "./parts.ts";
 import { writeParts } from "./record.ts";
-import { importTheme, readSite } from "./site.ts";
+import { importTheme, imports, readSite } from "./site.ts";
 
 function tinyshad() {
   const { values, positionals } = args();
@@ -37,7 +37,15 @@ function tinyshad() {
   }
   const missing = missingPackages(packages, site.installed);
   if (missing.length) install(missing);
-  else if (!said) say(copy.nothing);
+  // The last set's packages, once nothing imports them.
+  const unused =
+    command === "icons" && set && !keepIcons
+      ? [...packagesIn(set.text)].filter(
+          (name) => !packages.has(name) && name in site.installed && !imports(name),
+        )
+      : [];
+  if (unused.length) uninstall(unused);
+  if (!missing.length && !unused.length && !said) say(copy.nothing);
 }
 
 tinyshad();

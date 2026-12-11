@@ -54,6 +54,16 @@ export const readSite = (css: string | undefined) => {
   };
 };
 
+/** Whether a file of the site's own code imports a package. */
+export const imports = (name: string) => {
+  const from = new RegExp(`["']${name.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}(/[^"']*)?["']`);
+  return fs
+    .globSync("**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs,mdx}", {
+      exclude: (file) => /(^|[\\/])(node_modules|dist|\..+)$/.test(file),
+    })
+    .some((file) => from.test(read(file)));
+};
+
 /** Imports theme.css right after Tailwind's import. */
 export const importTheme = ({ styles, folder }: Site) => {
   if (!styles) return;

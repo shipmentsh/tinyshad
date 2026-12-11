@@ -120,6 +120,25 @@ test("changes the icons", () => {
   expect(read("src/components/ui/icons.tsx")).toContain('from "@tabler/icons-react"');
 });
 
+test("removes the last set's package once nothing imports it", () => {
+  const { run } = site();
+  run("add", "spinner");
+  expect(run("icons", "lucide")).toContain("npm uninstall @tabler/icons-react");
+  expect(run("icons", "hugeicons")).toContain("npm uninstall lucide-react");
+  expect(run("icons", "tabler")).toContain(
+    "npm uninstall @hugeicons/core-free-icons @hugeicons/react",
+  );
+});
+
+test("keeps the last set's package when the site imports it too", () => {
+  const { run } = site({
+    "src/app.tsx": 'import { IconHome } from "@tabler/icons-react/dist/esm/icons";\n',
+    "package-lock.json": "{}",
+  });
+  run("add", "spinner");
+  expect(run("icons", "lucide")).not.toContain("uninstall");
+});
+
 test("brings the highlighter with the code block", () => {
   const { run, list } = site();
   run("add", "code-block");

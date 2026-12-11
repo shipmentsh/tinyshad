@@ -11,6 +11,18 @@ const brings: Record<string, string> = { "code-block": "lib/highlighter" };
  * The files for these parts and the parts they import, and the packages they use. `keepIcons`
  * leaves out icons.tsx, for a site with its own.
  */
+/** The package an import is from: react-dom for react-dom/client. */
+export const packageOf = (from: string) => /^(@[^/]+\/)?[^/]+/.exec(from)?.[0] ?? from;
+
+/** The packages a file imports. */
+export const packagesIn = (text: string) =>
+  new Set(
+    [...text.matchAll(/ from "([^"]+)"/g)]
+      .map(([, from = ""]) => from)
+      .filter((from) => !from.startsWith("."))
+      .map(packageOf),
+  );
+
 export const collect = (parts: Map<string, Part>, names: Iterable<string>, keepIcons: boolean) => {
   const files = new Map<string, string>();
   const packages = new Set<string>();
@@ -22,7 +34,7 @@ export const collect = (parts: Map<string, Part>, names: Iterable<string>, keepI
     if (brings[name]) add(brings[name]);
     for (const [, from = ""] of text.matchAll(/ from "([^"]+)"/g))
       if (from.startsWith(".")) add(path.posix.join(path.posix.dirname(file), from));
-      else packages.add(/^(@[^/]+\/)?[^/]+/.exec(from)?.[0] ?? from);
+      else packages.add(packageOf(from));
   };
   for (const name of names) add(name.replace(/(?<=[a-z])(?=[A-Z])/g, "-").toLowerCase());
   return { files, packages };
