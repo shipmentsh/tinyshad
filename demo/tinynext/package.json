@@ -10,6 +10,6 @@
     "@tailwindcss/vite": "4.3.5",
     "preact": "11.3.0",
     "tailwindcss": "4.3.5",
-    "tinynext": "0.2.1"
+    "tinynext": "0.2.2"
   }
 }

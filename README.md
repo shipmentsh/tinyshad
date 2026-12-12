@@ -20,7 +20,7 @@
 npx tinyshad add
 ```
 
-Works with React 19, or Preact in [tinynext](https://tinynext.dev). Needs Tailwind 4 and Node 24+. For agents, see [`docs/agents.md`](https://tinyshad.dev/docs/agents.md).
+<sub>Works with React 19, or Preact in [tinynext](https://tinynext.dev). Needs Tailwind 4 and Node 24+. For agents, see [`docs/agents.md`](https://tinyshad.dev/docs/agents.md).</sub>
 
 ## Theming
 
