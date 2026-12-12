@@ -1,6 +1,6 @@
 {
   "name": "tinyshad",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Use shadcn/ui, ship zero JavaScript for most components and a fraction for the rest. Unstyled.",
   "keywords": [
     "components",

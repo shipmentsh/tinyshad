@@ -37,7 +37,7 @@
     },
     "packages/tinyshad": {
       "name": "tinyshad",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "bin": {
         "tinyshad": "dist/index.mjs",
       },
