@@ -64,7 +64,7 @@ npx tinyshad icons lucide
 
 Built-in layout and text components, so pages need minimal classes.
 
-### Container
+### Container <sup><sub>`new`</sub></sup>
 
 Centers content and caps its width, with space at the sides.
 
@@ -76,7 +76,7 @@ Centers content and caps its width, with space at the sides.
 | --- | --- |
 | `size` | `"default"` (72rem), `"sm"` (42rem) or `"full"` |
 
-### Section
+### Section <sup><sub>`new`</sub></sup>
 
 A band of the page, with space above and below.
 
@@ -92,7 +92,7 @@ A band of the page, with space above and below.
 | `size` | `"default"`, `"none"`, `"sm"` or `"lg"` |
 | `as` | `"section"`, `"header"`, `"footer"`, `"main"`, `"article"`, `"aside"` or `"div"` |
 
-### Stack
+### Stack <sup><sub>`new`</sub></sup>
 
 Puts its children in a column or a row, with a gap.
 
@@ -111,7 +111,7 @@ Puts its children in a column or a row, with a gap.
 | `justify` | `"center"`, `"between"` or `"end"` |
 | `as` | `"div"`, `"ul"`, `"ol"` or `"nav"` |
 
-### Grid
+### Grid <sup><sub>`new`</sub></sup>
 
 Columns that change at Tailwind's breakpoints.
 
@@ -129,7 +129,7 @@ Columns that change at Tailwind's breakpoints.
 | `gap`, `align` | Same as `Stack` |
 | `as` | `"div"`, `"ul"` or `"ol"` |
 
-### Heading
+### Heading <sup><sub>`new`</sub></sup>
 
 A heading sized by its level, unless you pick a size.
 
@@ -144,7 +144,7 @@ A heading sized by its level, unless you pick a size.
 | `level` | `1` (default) to `6` |
 | `size` | `"sm"`, `"default"`, `"lg"` or `"xl"` |
 
-### Text
+### Text <sup><sub>`new`</sub></sup>
 
 A paragraph, or a span or div.
 
