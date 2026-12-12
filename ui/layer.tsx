@@ -2,6 +2,8 @@
 
 import * as React from "react";
 
+import { useWatched } from "./lib/shared";
+
 /** The dialog or popover around a part. What opens in it has to be inside it. */
 export const PopupContainer = React.createContext<React.RefObject<HTMLElement | null> | undefined>(
   undefined,
@@ -28,20 +30,21 @@ function watchModals(changed: () => void) {
   };
 }
 
+const topModal = () => modals.at(-1);
+
 /** The dialog that has the page. What's outside it can't be used. */
 export function useTopModal() {
-  return React.useSyncExternalStore(
-    watchModals,
-    () => modals.at(-1),
-    () => undefined,
-  );
+  return useWatched(watchModals, topModal, topModal());
 }
 
 function show(element: HTMLElement | null) {
   element?.showPopover();
 }
 
-/** Above everything, so that nothing around it cuts it off or moves it. */
-export const layer = (
+/**
+ * Above everything, so that nothing around it cuts it off or moves it. Made as a part renders:
+ * one made as the file loads could come before preact/compat, and Base UI wouldn't take it.
+ */
+export const layer = () => (
   <div ref={show} popover="manual" className="popup inset-auto overflow-visible bg-transparent" />
 );

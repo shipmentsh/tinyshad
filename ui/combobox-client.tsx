@@ -65,7 +65,7 @@ function ComboboxPopup({
         align={align}
         alignOffset={alignOffset}
         anchor={anchor}
-        render={layer}
+        render={layer()}
       >
         <ComboboxPrimitive.Popup data-slot="combobox-content" data-chips={!!anchor} {...props} />
       </ComboboxPrimitive.Positioner>

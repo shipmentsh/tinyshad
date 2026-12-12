@@ -2,6 +2,8 @@
 
 import * as React from "react";
 
+import { setRef } from "./merge";
+
 /** Props of a part on a library, which take no `render`. */
 export type PartProps<Part extends React.ElementType> = Omit<
   React.ComponentProps<Part>,
@@ -24,9 +26,8 @@ export function useRefs<Element>(
 ) {
   return React.useCallback(
     (element: Element | null) => {
-      ours.current = element;
-      if (typeof theirs === "function") return theirs(element);
-      if (theirs) theirs.current = element;
+      setRef(ours, element);
+      return setRef(theirs, element);
     },
     [ours, theirs],
   );
@@ -40,6 +41,27 @@ export function useLatest<Args extends unknown[]>(run: (...args: Args) => void) 
   });
   return React.useCallback((...args: Args) => latest.current(...args), []);
 }
+
+/** A value kept outside React: `first`, as on the server, then what `read` gives, again each time `watch` says it changed. */
+export function useWatched<Value>(
+  watch: (changed: () => void) => () => void,
+  read: () => Value,
+  first: Value,
+) {
+  const [value, setValue] = React.useState(first);
+  React.useEffect(() => {
+    const changed = () => setValue(read);
+    changed();
+    return watch(changed);
+  }, [watch, read]);
+  return value;
+}
+
+const never = () => () => {};
+const yes = () => true;
+
+/** False on the server and as the page starts, then true. */
+export const useHydrated = () => useWatched(never, yes, false);
 
 /** An id that can also be a CSS name. */
 export function useName() {

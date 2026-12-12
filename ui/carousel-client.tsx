@@ -42,13 +42,10 @@ type Api = CarouselApi & {
 };
 
 /** Where a list can stop, as Embla's api says it. */
-function createApi(
-  root: React.RefObject<HTMLDivElement | null>,
-  ref: React.RefObject<HTMLDivElement | null>,
-  down: boolean,
-  align: string,
-  loop: boolean,
-) {
+/** The API, and the refs of the carousel and its list, which it reads. */
+function createApi(down: boolean, align: string, loop: boolean) {
+  const root: React.RefObject<HTMLDivElement | null> = { current: null };
+  const ref: React.RefObject<HTMLDivElement | null> = { current: null };
   const listeners = new Map<CarouselEvent, Set<(api: CarouselApi) => void>>();
   const slides = () => [...ref.current!.children] as HTMLElement[];
   let goal: number | undefined;
@@ -130,7 +127,7 @@ function createApi(
       for (const listener of listeners.get(event) ?? []) listener(api);
     },
   };
-  return api;
+  return { api, root, list: ref };
 }
 
 type CarouselProps = React.ComponentProps<"div"> & {
@@ -166,12 +163,10 @@ function CarouselRoot({
   ref: theirs,
   ...props
 }: CarouselProps) {
-  const root = React.useRef<HTMLDivElement>(null);
-  const carouselRef = React.useRef<HTMLDivElement>(null);
   const align = opts?.align ?? "center";
   const loop = Boolean(opts?.loop);
-  const api = React.useMemo(
-    () => createApi(root, carouselRef, orientation === "vertical", align, loop),
+  const { api, root, list } = React.useMemo(
+    () => createApi(orientation === "vertical", align, loop),
     [orientation, align, loop],
   );
   const [at, setAt] = React.useState({ canScrollPrev: false, canScrollNext: true, selected: 0 });
@@ -210,7 +205,7 @@ function CarouselRoot({
   const { scrollPrev, scrollNext } = api;
   return (
     <CarouselContext.Provider
-      value={{ carouselRef, api, orientation, opts, ...at, scrollPrev, scrollNext, measure }}
+      value={{ carouselRef: list, api, orientation, opts, ...at, scrollPrev, scrollNext, measure }}
     >
       <div
         ref={useRefs(root, theirs)}

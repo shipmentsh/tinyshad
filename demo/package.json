@@ -6,10 +6,10 @@
     "dev": "vp dev",
     "build": "vp build",
     "preview": "vp preview",
-    "test:e2e": "vp build && playwright test"
+    "test:e2e": "vp build && vp run --filter tinyshad-demo-tinynext build && playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@tailwindcss/node": "4.3.5",
     "@tailwindcss/vite": "4.3.5",
     "@vitejs/plugin-react": "6.3.1",

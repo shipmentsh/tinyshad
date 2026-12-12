@@ -23,6 +23,8 @@ tinyshad icons <set>     Changes the icons
     notSite: "Run this in your site's folder.",
     noTailwind:
       'Set up Tailwind 4 first: no stylesheet here has @import "tailwindcss". If it\'s elsewhere, say where with --css.',
+    noPlugins: (path: string) =>
+      `Set up Tailwind 4 first: ${path} has no plugins list to add @tailwindcss/vite to.`,
     notTailwind: (path: string) => `${path} doesn't import Tailwind.`,
     manyStylesheets: (paths: string[]) =>
       `More than one stylesheet imports Tailwind. Say which with --css:\n${paths.join("\n")}`,

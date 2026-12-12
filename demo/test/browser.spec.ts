@@ -10,7 +10,8 @@ test.beforeEach(async ({ page }) => {
     const is404 = message.text().includes("404");
     if (message.type() === "error" && !is404) errors.push(message.text());
   });
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.evaluate(() => new Promise((done) => requestIdleCallback(done)));
 });
 
 test.afterEach(() => expect(errors).toEqual([]));
@@ -650,7 +651,8 @@ test("select and combobox", async ({ page }) => {
   await page.getByRole("option", { name: "Cherry" }).click();
   await expect(page.locator("[data-slot=combobox-chip]")).toHaveText(["Apple", "Cherry"]);
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Remove" }).first().click();
+  const apple = page.locator("[data-slot=combobox-chip]", { hasText: "Apple" });
+  await apple.getByRole("button", { name: "Remove" }).click();
   await expect(page.locator("[data-slot=combobox-chip]")).toHaveText(["Cherry"]);
 });
 
@@ -771,6 +773,24 @@ test("toast", async ({ page }) => {
   await expect(toast).toHaveCount(0);
   await page.locator("#toast").getByRole("button", { name: "Error" }).click();
   await page.getByRole("button", { name: "Retry" }).click();
+  await expect(toast).toHaveCount(0);
+});
+
+test("a toast closes when swiped far enough", async ({ page }) => {
+  await page.locator("#toast").getByRole("button", { name: "Toast" }).click();
+  const toast = page.locator("[data-slot=toast]");
+  const { x, y, height } = await box(toast);
+  const swipe = async (by: number) => {
+    await page.mouse.move(x + 10, y + height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x + 10 + by, y + height / 2, { steps: 5 });
+    await expect(toast).toHaveAttribute("data-swiping", "");
+    await page.mouse.up();
+  };
+  await swipe(20);
+  await expect(toast).not.toHaveAttribute("data-swiping");
+  await expect(toast).toHaveCount(1);
+  await swipe(80);
   await expect(toast).toHaveCount(0);
 });
 

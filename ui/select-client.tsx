@@ -52,7 +52,7 @@ function SelectPopup({
         align={align}
         alignOffset={alignOffset}
         alignItemWithTrigger={alignItemWithTrigger}
-        render={layer}
+        render={layer()}
       >
         <SelectPrimitive.Popup data-align-trigger={alignItemWithTrigger} {...props} />
       </SelectPrimitive.Positioner>

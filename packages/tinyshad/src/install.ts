@@ -53,12 +53,13 @@ const run = (line: string) => {
 export const missingPackages = (packages: Set<string>, installed: Record<string, string>) =>
   [...packages].filter((name) => !(name in installed));
 
-export const install = (missing: string[]) => {
+/** Installs packages, those only the build uses with dev. */
+export const install = (missing: string[], dev = false) => {
   const versions = missing.map((name) => {
     const version = /^(0\.)?\d+/.exec((pkg.devDependencies as Record<string, string>)[name] ?? "");
     return version ? `${name}@${version[0]}` : name;
   });
-  run(`${command(false)} ${versions.join(" ")}`);
+  run(`${command(false)}${dev ? " -D" : ""} ${versions.join(" ")}`);
 };
 
 /** Removes packages the site no longer uses. */

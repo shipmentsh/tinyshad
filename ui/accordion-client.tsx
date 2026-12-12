@@ -80,22 +80,15 @@ function AccordionDetails({
   const off = disabled || accordion.disabled;
   const open = accordion.open.includes(item);
   const ref = React.useRef<HTMLDetailsElement>(null);
-  const was = React.useRef(open);
-  const forced = React.useRef(false);
   const [toggles, countToggle] = React.useReducer((count: number) => count + 1, 0);
   // It opened, but the site can say it's closed.
   React.useLayoutEffect(() => {
-    if (!toggles || ref.current!.open === open) return;
-    forced.current = true;
-    ref.current!.open = open;
+    if (toggles && ref.current!.open !== open) ref.current!.open = open;
   }, [open, toggles]);
   function toggled(event: React.ToggleEvent<HTMLDetailsElement>) {
     const next = event.currentTarget.open;
-    const ours = forced.current;
-    forced.current = false;
-    if (next === was.current) return;
-    was.current = next;
-    if (ours) return;
+    // Also when the effect above set it back.
+    if (next === open) return;
     accordion.change(item, next);
     onOpenChange?.(next);
     countToggle();

@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
 import { cn } from "./lib/cn";
-import { merge } from "./lib/merge";
+import { merge, setRef } from "./lib/merge";
 
 const avatarVariants = cva(
   "group/avatar relative flex shrink-0 rounded-full bg-muted select-none",
@@ -57,8 +57,7 @@ function AvatarImage({
   // An image can be done before the page hydrates, and then it has no load event.
   function done(image: HTMLImageElement | null) {
     if (image?.complete) changed?.(image.naturalWidth ? "loaded" : "error");
-    if (typeof ref === "function") return ref(image);
-    if (ref) ref.current = image;
+    return setRef(ref, image);
   }
   return (
     <>

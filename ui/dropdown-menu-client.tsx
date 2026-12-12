@@ -37,7 +37,7 @@ function MenuContent({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
-        render={layer}
+        render={layer()}
       >
         <Menu.Popup {...props} />
       </Menu.Positioner>

@@ -11,7 +11,7 @@ const { devDependencies: dependencies } = JSON.parse(
   readFileSync(join(root, "package.json"), "utf8"),
 ) as { devDependencies: Record<string, string> };
 
-function site(files: Record<string, string> = {}, from = root) {
+function site(files: Record<string, string | undefined> = {}, from = root) {
   const folder = mkdtempSync(join(tmpdir(), "tinyshad-"));
   const { next: _, ...installed } = dependencies;
   const all = {
@@ -20,6 +20,7 @@ function site(files: Record<string, string> = {}, from = root) {
     ...files,
   };
   for (const [path, text] of Object.entries(all)) {
+    if (text === undefined) continue;
     mkdirSync(dirname(join(folder, path)), { recursive: true });
     writeFileSync(join(folder, path), text);
   }
@@ -197,6 +198,38 @@ test("finds Tailwind's import", () => {
   }
   for (const css of ['/* @import "tailwindcss"; */', '@import "tailwindcss-animate";'])
     expect(site({ "src/app.css": css }).run("add")).toContain("Set up Tailwind 4 first");
+});
+
+test("sets Tailwind up on a Vite site, like a new tinynext one", () => {
+  const config = 'import tinynext from "tinynext";\n\nexport default { plugins: [tinynext()] };\n';
+  const { tailwindcss: _, "@tailwindcss/vite": __, ...installed } = dependencies;
+  const { run, read } = site({
+    "package.json": JSON.stringify({ dependencies: { ...installed, tinynext: "0.2" } }),
+    "src/app.css": undefined,
+    "vite.config.ts": config,
+    "app/globals.css": "body {\n}\n",
+  });
+  expect(run("add", "spinner")).toContain(
+    "this didn't work:\nnpm install -D tailwindcss@4 @tailwindcss/vite@4\n",
+  );
+  expect(read("vite.config.ts")).toBe(
+    'import tailwindcss from "@tailwindcss/vite";\nimport tinynext from "tinynext";\n\nexport default { plugins: [tailwindcss(), tinynext()] };\n',
+  );
+  expect(read("app/globals.css")).toBe(
+    '@import "tailwindcss";\n@import "../components/ui/theme.css";\nbody {\n}\n',
+  );
+  const two = { "vite.config.ts": config, "src/other.css": "" };
+  expect(site({ ...two, "src/app.css": "" }).run("add")).toContain("Set up Tailwind 4 first");
+  // Vite's React starter, whose entry imports one of its two.
+  const vite = site({ ...two, "src/app.css": "", "src/main.tsx": 'import "./other.css";\n' });
+  vite.run("add", "spinner");
+  expect(vite.read("src/other.css")).toBe(
+    '@import "tailwindcss";\n@import "./components/ui/theme.css";\n',
+  );
+  expect(vite.read("src/app.css")).toBe("");
+  const none = site({ "vite.config.ts": "export default {};\n", "src/app.css": "" });
+  expect(none.run("add")).toContain("vite.config.ts has no plugins list");
+  expect(none.list("src")).toEqual(["app.css"]);
 });
 
 test("imports the theme once", () => {

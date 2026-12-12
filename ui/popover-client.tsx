@@ -5,7 +5,7 @@ import * as React from "react";
 import { PopupContainer } from "./layer";
 import { merge } from "./lib/merge";
 import { leave, settle } from "./lib/motion";
-import { focus, its, useMark, useRefs } from "./lib/shared";
+import { focus, its, useLatest, useMark, useRefs } from "./lib/shared";
 import { usePopup, type Focus } from "./popup";
 
 export const hydrate = "use";
@@ -39,33 +39,33 @@ function PopoverPanel({
   ref: theirs,
   ...props
 }: PopoverPanelProps) {
-  const popup = usePopup();
-  const { name, id, setId, open, controlled, changed, toggles, labels } = popup;
-  const ref = popup.ref as React.RefObject<HTMLDivElement | null>;
+  const { name, id, setId, open, controlled, changed, toggles, labels, ref } =
+    usePopup<HTMLDivElement>();
   useMark(setId, props.id);
   // The browser can open it before this starts.
+  const changing = useLatest(changed);
   React.useLayoutEffect(() => {
-    if (ref.current!.matches(":popover-open")) changed(true);
-  }, []);
+    if (ref.current!.matches(":popover-open")) changing(true);
+  }, [ref, changing]);
   React.useLayoutEffect(() => {
     if (open || controlled) ref.current!.togglePopover(open);
   }, [ref, open, controlled, toggles]);
-  function toggling(event: React.ToggleEvent) {
+  function toggling({ newState, currentTarget: popup }: React.ToggleEvent<HTMLDivElement>) {
     const trigger = document.querySelector(`[popovertarget="${CSS.escape(id)}"]`);
-    if (event.newState !== "open") void leave(ref.current!);
-    else if (trigger) settle(ref.current!, trigger, side, props.style!.positionArea as string);
+    if (newState !== "open") void leave(popup);
+    else if (trigger) settle(popup, trigger, side, props.style!.positionArea as string);
   }
-  function toggled(event: React.ToggleEvent) {
-    const shown = event.newState === "open";
+  function toggled({ newState, currentTarget: popup }: React.ToggleEvent<HTMLDivElement>) {
+    const shown = newState === "open";
     changed(shown);
     if (!shown) return finalFocus?.current?.focus();
-    const all = [...ref.current!.querySelectorAll<HTMLElement>(focusable)];
+    const all = [...popup.querySelectorAll<HTMLElement>(focusable)];
     const first = all.find((one) => one.checkVisibility({ visibilityProperty: true }));
-    (initialFocus?.current ?? first ?? ref.current!).focus();
+    (initialFocus?.current ?? first ?? popup).focus();
   }
-  function left({ relatedTarget: to }: React.FocusEvent) {
+  function left({ relatedTarget: to, currentTarget: popup }: React.FocusEvent<HTMLDivElement>) {
     const trigger = to?.matches(`[popovertarget="${CSS.escape(id)}"]`);
-    if (to && !trigger && !ref.current!.contains(to)) ref.current!.hidePopover();
+    if (to && !trigger && !popup.contains(to)) popup.hidePopover();
   }
   return (
     <PopupContainer.Provider value={ref}>

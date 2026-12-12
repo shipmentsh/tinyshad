@@ -13,9 +13,9 @@ The full reference behind the README, for agents that build a site with tinyshad
 
 ## Add parts
 
-It adds every part to `components/ui`, or to `src/components/ui` if there's a `src`, imports `theme.css` in your stylesheet and installs the packages the parts use. `npx tinyshad add button dialog` adds some parts and what they need. Running it again updates them, keeping files you changed, which it knows from the `tinyshad.json` beside them. `--overwrite` replaces those too. `--css` says which stylesheet, if more than one imports Tailwind or it's in another package. The parts don't work with Tailwind's `prefix()`.
+It adds every part to `components/ui`, or to `src/components/ui` if there's a `src`, imports `theme.css` in your stylesheet and installs the packages the parts use. In a Vite site without Tailwind, such as a new tinynext one, it adds Tailwind's import to the only stylesheet and its plugin to `vite.config.ts` too. `npx tinyshad add button dialog` adds some parts and what they need. Running it again updates them, keeping files you changed, which it knows from the `tinyshad.json` beside them. `--overwrite` replaces those too. `--css` says which stylesheet, if more than one imports Tailwind or it's in another package. The parts don't work with Tailwind's `prefix()`.
 
-It's for React 19 and Tailwind 4, with any bundler, Next.js, vinext or tinynext, which runs it on Preact. The browsers are Chrome and Edge 135, Safari 26 and Firefox 147, or newer. In older ones Popover, Tooltip, HoverCard and NavigationMenu open in the wrong place.
+It's for React 19 or Preact, and Tailwind 4, with any bundler, Next.js, vinext or tinynext. tinynext runs it on Preact, without the `react` package. React 18 won't do: parts take `ref` as a prop. Nor will Tailwind 3: the theme uses `@theme`, `@custom-variant` and `@utility`. The browsers are Chrome and Edge 135, Safari 26 and Firefox 147, or newer. In older ones Popover, Tooltip, HoverCard and NavigationMenu open in the wrong place.
 
 ## Layout and text
 
@@ -64,9 +64,11 @@ The same as in [shadcn's docs](https://ui.shadcn.com/docs/components), but for t
 | Built on | Parts |
 | --- | --- |
 | Nothing, and 0 KB in a server component | Alert, AspectRatio, Attachment, Avatar, Badge, Breadcrumb, Bubble, Button, ButtonGroup, Card, Checkbox, Container, Empty, Field, Grid, Heading, Input, Item, Kbd, Label, Marker, Message, NativeSelect, Pagination, Progress, ScrollArea, Section, Separator, Skeleton, Spinner, Stack, Switch, Table, Text, Textarea, Trace, Typeset |
-| The browser's elements, with a little JavaScript | Accordion, AlertDialog, Carousel, CodeBlock, Collapsible, Dialog, HoverCard, InputGroup, NavigationMenu, OnThisPage, Popover, RadioGroup, Sheet, Sidebar, Slider, Tabs, Toggle, ToggleGroup, Tooltip |
+| The browser's elements, with a little JavaScript | Accordion, AlertDialog, Carousel, CodeBlock, Collapsible, Dialog, HoverCard, InputGroup, NavigationMenu, OnThisPage, Popover, RadioGroup, Sheet, Sidebar, Slider, Tabs, Toast, Toggle, ToggleGroup, Tooltip |
 | [Base UI](https://base-ui.com) | Combobox, Direction, DropdownMenu, Select |
 | [react-day-picker](https://daypicker.dev), [cmdk](https://cmdk.paco.me), [input-otp](https://input-otp.rodz.dev), @shadcn/react | Calendar, Command, InputOTP, MessageScroller, Questionnaire |
+
+In tinynext, the last two rows' parts also load `preact/compat`, about 4 KB, and so does an icon in a client component of yours. The rest run on Preact alone.
 
 ## Colors
 

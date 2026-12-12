@@ -1,3 +1,5 @@
+import type * as React from "react";
+
 type Handler = (event: { defaultPrevented: boolean }) => void;
 
 /** Adds a site's props to ours. Its handlers run before ours, and can prevent them. */
@@ -18,4 +20,33 @@ export function merge<Props extends object>(
       };
   }
   return all as Props;
+}
+
+/**
+ * Runs a site's handler before ours, and says whether ours may run. For handlers of ours that
+ * use a ref, which go on the element after `merge`: React's lint takes those in it as run while
+ * rendering.
+ */
+export function first<Event extends { defaultPrevented: boolean }>(
+  theirs: ((event: Event) => void) | undefined,
+  event: Event,
+) {
+  theirs?.(event);
+  return !event.defaultPrevented;
+}
+
+/** Sets a ref, either kind. */
+export function setRef<Element>(ref: React.Ref<Element> | undefined, element: Element | null) {
+  if (typeof ref === "function") return ref(element);
+  if (ref) ref.current = element;
+}
+
+/** Props without the named ones, which a part takes, as shadcn's does, but has no use for. */
+export function omit<Props extends object, Name extends keyof Props>(
+  props: Props,
+  ...names: Name[]
+) {
+  const rest = { ...props };
+  for (const name of names) delete rest[name];
+  return rest as Omit<Props, Name>;
 }

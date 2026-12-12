@@ -9,6 +9,7 @@ import {
 } from "./accordion-client";
 import { ChevronDownIcon } from "./icons";
 import { cn } from "./lib/cn";
+import { omit } from "./lib/merge";
 
 /** What a plain item is given, to work with no JavaScript. */
 type Plain = { plain?: { name?: string; open: boolean } };
@@ -50,9 +51,8 @@ function AccordionItem({ className, plain, children, ...props }: AccordionItemPr
         {children}
       </AccordionDetails>
     );
-  const { value: _value, ...rest } = props;
   return (
-    <details {...plain} data-slot="accordion-item" className={classes} {...rest}>
+    <details {...plain} data-slot="accordion-item" className={classes} {...omit(props, "value")}>
       {React.Children.map(children, (child) =>
         React.isValidElement<Plain>(child) && child.type === AccordionTrigger
           ? React.cloneElement(child, { plain: plain })
@@ -93,12 +93,14 @@ function AccordionTrigger({
 function AccordionContent({
   className,
   children,
-  keepMounted: _kept,
-  hiddenUntilFound: _hidden,
   ...props
 }: React.ComponentProps<"div"> & { keepMounted?: boolean; hiddenUntilFound?: boolean }) {
   return (
-    <div data-slot="accordion-content" className="overflow-hidden" {...props}>
+    <div
+      data-slot="accordion-content"
+      className="overflow-hidden"
+      {...omit(props, "keepMounted", "hiddenUntilFound")}
+    >
       <div className={cn("pb-4", className)}>{children}</div>
     </div>
   );

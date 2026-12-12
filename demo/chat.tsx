@@ -1,3 +1,5 @@
+"use client";
+
 import { IconRocket, IconX } from "@tabler/icons-react";
 import * as React from "react";
 

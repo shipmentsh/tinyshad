@@ -1,13 +1,19 @@
 import type * as React from "react";
 
-import { XIcon } from "./icons";
+import {
+  CircleCheckIcon,
+  InfoIcon,
+  LoaderIcon,
+  OctagonXIcon,
+  TriangleAlertIcon,
+  XIcon,
+} from "./icons";
 import { trigger, type ButtonVariants } from "./lib/button-variants";
 import { cn } from "./lib/cn";
 import {
   ToastActionPart,
   ToastClosePart,
   ToastDescriptionPart,
-  ToastIcon,
   ToastList,
   ToastPortal,
   ToastProvider,
@@ -42,6 +48,28 @@ function Toast({ className, ...props }: React.ComponentProps<typeof ToastRoot>) 
       )}
       {...props}
     />
+  );
+}
+
+/** Every type's icon, rendered here, and the toast's type shows its own. */
+function ToastIcon() {
+  return (
+    <span data-slot="toast-icon" aria-hidden className="contents">
+      <CircleCheckIcon
+        size={16}
+        className="hidden [[data-slot=toast][data-type=success]_&]:block"
+      />
+      <InfoIcon size={16} className="hidden [[data-slot=toast][data-type=info]_&]:block" />
+      <TriangleAlertIcon
+        size={16}
+        className="hidden [[data-slot=toast][data-type=warning]_&]:block"
+      />
+      <OctagonXIcon size={16} className="hidden [[data-slot=toast][data-type=error]_&]:block" />
+      <LoaderIcon
+        size={16}
+        className="hidden animate-spin [[data-slot=toast][data-type=loading]_&]:block"
+      />
+    </span>
   );
 }
 

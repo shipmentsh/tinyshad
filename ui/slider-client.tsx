@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { modified, useValue } from "./lib/shared";
+import { modified, useHydrated, useValue } from "./lib/shared";
 
 export const hydrate = "visible";
 
@@ -59,8 +59,7 @@ function SliderRoot<Value extends number | readonly number[]>({
   );
   const values = typeof current === "number" ? [current] : current;
   // Until this runs, the browser's own range moves the thumbs.
-  const [ready, setReady] = React.useState(false);
-  React.useEffect(() => setReady(true), []);
+  const ready = useHydrated();
   const latest = React.useRef(values);
   const committed = React.useRef(values);
   React.useEffect(() => {

@@ -1,3 +1,5 @@
+"use client";
+
 import { IconLayoutSidebar, IconX } from "@tabler/icons-react";
 import * as React from "react";
 

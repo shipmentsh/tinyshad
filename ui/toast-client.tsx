@@ -3,11 +3,10 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 
-import { CircleCheckIcon, InfoIcon, LoaderIcon, OctagonXIcon, TriangleAlertIcon } from "./icons";
 import { useTopModal } from "./layer";
 import { merge } from "./lib/merge";
 import { leave } from "./lib/motion";
-import { useLatest, useRefs } from "./lib/shared";
+import { useHydrated, useLatest, useRefs, useWatched } from "./lib/shared";
 
 export const hydrate = "idle";
 
@@ -96,14 +95,14 @@ const ToasterContext = React.createContext({
   limit: 3,
   timeout: 5000,
   paused: false,
-  setPaused: (_paused: boolean) => {},
+  setPaused: (() => {}) as React.Dispatch<boolean>,
 });
 
 const ToastContext = React.createContext<ToastObject | undefined>(undefined);
 
 function useToastManager() {
   const { manager } = React.useContext(ToasterContext);
-  const toasts = React.useSyncExternalStore(manager.subscribe, manager.list, manager.list);
+  const toasts = useWatched(manager.subscribe, manager.list, manager.list());
   const { add, close, update, promise } = manager;
   return { toasts, add, close, update, promise };
 }
@@ -127,24 +126,16 @@ function ToastProvider({
   );
 }
 
-const never = () => () => {};
-
 /** Puts the toasts in the dialog that has the page, so they're above it and can be used. */
 function ToastPortal({ children }: { children?: React.ReactNode }) {
   const top = useTopModal();
-  const here = React.useSyncExternalStore(
-    never,
-    () => true,
-    () => false,
-  );
-  return here && createPortal(children, top ?? document.body);
+  return useHydrated() && createPortal(children, top ?? document.body);
 }
 
 /** The toasts' place, which stops their time while someone hovers or is in it. F6 goes there. */
 function ToastViewport({ ref: theirs, ...props }: React.ComponentProps<"section">) {
   const { setPaused } = React.useContext(ToasterContext);
   const ref = React.useRef<HTMLElement>(null);
-  const hovered = React.useRef(false);
   React.useEffect(() => {
     function press(event: KeyboardEvent) {
       if (event.key === "F6") ref.current?.focus();
@@ -152,12 +143,8 @@ function ToastViewport({ ref: theirs, ...props }: React.ComponentProps<"section"
     addEventListener("keydown", press);
     return () => removeEventListener("keydown", press);
   }, []);
-  function hover(over: boolean) {
-    hovered.current = over;
-    setPaused(over || ref.current!.contains(document.activeElement));
-  }
   function blurred({ currentTarget, relatedTarget }: React.FocusEvent) {
-    if (!currentTarget.contains(relatedTarget)) setPaused(hovered.current);
+    if (!currentTarget.contains(relatedTarget)) setPaused(currentTarget.matches(":hover"));
   }
   React.useLayoutEffect(() => ref.current!.showPopover(), []);
   return (
@@ -171,8 +158,9 @@ function ToastViewport({ ref: theirs, ...props }: React.ComponentProps<"section"
       aria-label="Notifications"
       {...merge(
         {
-          onPointerEnter: () => hover(true),
-          onPointerLeave: () => hover(false),
+          onPointerEnter: () => setPaused(true),
+          onPointerLeave: ({ currentTarget }) =>
+            setPaused(currentTarget.contains(document.activeElement)),
           onFocus: () => setPaused(true),
           onBlur: blurred,
         },
@@ -220,12 +208,15 @@ function ToastRoot({
   );
 }
 
-function ToastBox({ ref: theirs, style, ...props }: React.ComponentProps<"div">) {
+function ToastBox({ ref: theirs, ...props }: React.ComponentProps<"div">) {
   const item = useToast();
   const { manager, timeout: fallback, paused } = React.useContext(ToasterContext);
   const ref = React.useRef<HTMLDivElement>(null);
-  const [moved, setMoved] = React.useState<{ x: number; y: number }>();
-  const from = React.useRef({ x: 0, y: 0 });
+  const [moved, setMoved] = React.useState<{
+    from: { x: number; y: number };
+    x: number;
+    y: number;
+  }>();
   const timeout = item.type === "loading" ? 0 : (item.timeout ?? fallback);
   const left = React.useRef(timeout);
   const close = useLatest(() => manager.close(item.id));
@@ -253,17 +244,25 @@ function ToastBox({ ref: theirs, style, ...props }: React.ComponentProps<"div">)
   React.useEffect(() => {
     if (item.ending) void leave(ref.current!).then(() => manager.remove(item.id));
   }, [item.ending, item.id, manager]);
+  // Set here, not in a style the build can't read.
+  React.useLayoutEffect(() => {
+    const { style } = ref.current!;
+    style.setProperty("--toast-swipe-movement-x", `${moved?.x ?? 0}px`);
+    style.setProperty("--toast-swipe-movement-y", `${moved?.y ?? 0}px`);
+  }, [moved]);
   function press(event: React.PointerEvent) {
     if (event.button || (event.target as Element).closest("button,a,input,textarea")) return;
-    from.current = { x: event.clientX, y: event.clientY };
     event.currentTarget.setPointerCapture(event.pointerId);
-    setMoved({ x: 0, y: 0 });
+    setMoved({ from: { x: event.clientX, y: event.clientY }, x: 0, y: 0 });
   }
   function drag(event: React.PointerEvent) {
     if (!moved) return;
-    const x = Math.max(0, event.clientX - from.current.x);
-    const y = Math.max(0, event.clientY - from.current.y);
-    setMoved({ x, y });
+    const { from } = moved;
+    setMoved({
+      from,
+      x: Math.max(0, event.clientX - from.x),
+      y: Math.max(0, event.clientY - from.y),
+    });
   }
   function drop() {
     if (moved && Math.max(moved.x, moved.y) > SWIPE) close();
@@ -288,13 +287,6 @@ function ToastBox({ ref: theirs, style, ...props }: React.ComponentProps<"div">)
       data-starting-style={starting ? "" : undefined}
       data-limited={item.limited ? "" : undefined}
       data-swiping={moved ? "" : undefined}
-      style={
-        {
-          "--toast-swipe-movement-x": `${moved?.x ?? 0}px`,
-          "--toast-swipe-movement-y": `${moved?.y ?? 0}px`,
-          ...style,
-        } as React.CSSProperties
-      }
       {...merge(
         {
           onPointerDown: press,
@@ -307,18 +299,6 @@ function ToastBox({ ref: theirs, style, ...props }: React.ComponentProps<"div">)
       )}
     />
   );
-}
-
-const icons = {
-  success: <CircleCheckIcon aria-hidden size={16} />,
-  info: <InfoIcon aria-hidden size={16} />,
-  warning: <TriangleAlertIcon aria-hidden size={16} />,
-  error: <OctagonXIcon aria-hidden size={16} />,
-  loading: <LoaderIcon aria-hidden size={16} className="animate-spin" />,
-};
-
-function ToastIcon() {
-  return icons[useToast().type as keyof typeof icons] ?? null;
 }
 
 function ToastTitlePart(props: React.ComponentProps<"h2">) {
@@ -356,7 +336,6 @@ export {
   ToastActionPart,
   ToastClosePart,
   ToastDescriptionPart,
-  ToastIcon,
   ToastList,
   ToastPortal,
   ToastProvider,

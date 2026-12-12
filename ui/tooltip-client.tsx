@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { merge } from "./lib/merge";
 import { entered, leave, settle } from "./lib/motion";
-import { useMark, useName, useRefs, useValue } from "./lib/shared";
+import { useHydrated, useLatest, useMark, useName, useRefs, useValue } from "./lib/shared";
 import { OrLink, type OrLinkProps } from "./or-link";
 
 export const hydrate = "idle";
@@ -20,7 +20,7 @@ function TooltipProvider({
   children,
   ...delays
 }: Delays & { timeout?: number; children?: React.ReactNode }) {
-  const [group] = React.useState({ closedAt: 0 });
+  const [group] = React.useState({ closedAt: -Infinity });
   return <DelayContext.Provider value={{ ...delays, group }}>{children}</DelayContext.Provider>;
 }
 
@@ -80,9 +80,10 @@ function TooltipRoot({
     if (wait) timer.current = window.setTimeout(() => setValue(next), wait);
     else setValue(next);
   }
+  const changing = useLatest(change);
   React.useEffect(() => {
     if (!open) return;
-    const close = () => change(false);
+    const close = () => changing(false);
     function press(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
       event.preventDefault();
@@ -94,9 +95,9 @@ function TooltipRoot({
     return () => {
       document.removeEventListener("keydown", press, true);
       if (closeOpen === close) closeOpen = undefined;
-      if (group) group.closedAt = Date.now();
+      if (group) group.closedAt = performance.now();
     };
-  }, [open]);
+  }, [open, group, changing]);
   React.useEffect(() => () => clearTimeout(timer.current), []);
   return (
     <TooltipContext.Provider
@@ -130,12 +131,11 @@ function TooltipTarget({
   const { name, id, trigger, change, disabled, grace, card } = useTooltip();
   const delays = React.useContext(DelayContext);
   // Until this runs, browsers with interest invokers open it on their own.
-  const [ready, setReady] = React.useState(false);
-  React.useEffect(() => setReady(true), []);
+  const ready = useHydrated();
   function enter(event: React.PointerEvent) {
     if (event.pointerType === "touch") return;
     const { group, timeout = 400 } = delays;
-    const soon = !card && (closeOpen || (group && Date.now() - group.closedAt < timeout));
+    const soon = !card && (closeOpen || (group && event.timeStamp - group.closedAt < timeout));
     change(true, soon ? 0 : (delay ?? (card ? 600 : delays.delay)));
   }
   function focus(event: React.FocusEvent) {
@@ -174,8 +174,8 @@ function TooltipPopup({
   React.useLayoutEffect(() => {
     ref.current!.togglePopover(open);
   }, [open]);
-  function toggling(event: React.ToggleEvent) {
-    const popup = ref.current!;
+  function toggling(event: React.ToggleEvent<HTMLSpanElement>) {
+    const popup = event.currentTarget;
     if (event.newState !== "open") void leave(popup).then(() => complete?.(false));
     else {
       if (trigger.current)

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { merge } from "./lib/merge";
+import { merge, omit } from "./lib/merge";
 import { useLatest, useMark, useRefs, useValue } from "./lib/shared";
 
 export const hydrate = "use";
@@ -66,7 +66,6 @@ function CollapsibleButton(props: React.ComponentProps<"button">) {
 
 // What's closed stays in the page.
 function CollapsiblePanel({
-  keepMounted: _kept,
   hiddenUntilFound,
   ref: theirs,
   ...props
@@ -91,7 +90,7 @@ function CollapsiblePanel({
       hidden={!open}
       data-open={open ? "" : undefined}
       data-closed={open ? undefined : ""}
-      {...props}
+      {...omit(props, "keepMounted")}
     />
   );
 }

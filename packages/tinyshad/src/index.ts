@@ -8,7 +8,7 @@ import { install, missingPackages, uninstall } from "./install.ts";
 import { say, stop } from "./io.ts";
 import { iconSets, partsFor, setOf } from "./parts.ts";
 import { writeParts } from "./record.ts";
-import { importTheme, imports, readSite } from "./site.ts";
+import { importTheme, imports, readSite, setUpTailwind } from "./site.ts";
 
 function tinyshad() {
   const { values, positionals } = args();
@@ -31,12 +31,15 @@ function tinyshad() {
       : add(parts, names, keepIcons);
 
   let said = writeParts(site.folder, files, overwrite);
+  let tailwind: string[] = [];
   if (files.has("theme.css") && !site.hasTheme && site.styles) {
+    tailwind = missingPackages(new Set(setUpTailwind(site)), site.installed);
     importTheme(site);
     said = true;
   }
   const missing = missingPackages(packages, site.installed);
   if (missing.length) install(missing);
+  if (tailwind.length) install(tailwind, true);
   // The last set's packages, once nothing imports them.
   const unused =
     command === "icons" && set && !keepIcons

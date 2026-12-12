@@ -2,9 +2,9 @@
 
 import * as React from "react";
 
-import { merge } from "./lib/merge";
+import { first, merge } from "./lib/merge";
 import { leave } from "./lib/motion";
-import { its, modified, rove, useMark, useName, useValue } from "./lib/shared";
+import { its, modified, rove, useLatest, useMark, useName, useValue } from "./lib/shared";
 
 export const hydrate = "idle";
 
@@ -33,7 +33,9 @@ function MenuRoot({ value: given, defaultValue = null, onValueChange, ...props }
   const [toggles, countToggle] = React.useReducer((count: number) => count + 1, 0);
   // Opening one closes another, and their events can come in either order.
   const latest = React.useRef(value);
-  latest.current = value;
+  React.useLayoutEffect(() => {
+    latest.current = value;
+  }, [value]);
   // The last value the menus themselves gave, which the page need not show them again.
   const reported = React.useRef<string | null>(undefined);
   function changed(item: string, open: boolean) {
@@ -65,7 +67,7 @@ function slide(panel: HTMLElement) {
   const nav = panel.closest("nav");
   const from = nav && last.get(nav);
   const index = panels(panel).indexOf(panel);
-  if (!from || Date.now() - from.at > 100) return;
+  if (!from || performance.now() - from.at > 100) return;
   panel.dataset.activationDirection = index > from.index ? "right" : "left";
   const style = getComputedStyle(panel);
   const duration = parseFloat(style.transitionDuration) * 1000;
@@ -121,27 +123,31 @@ function MenuItem({ value: own, ...props }: React.ComponentProps<"li"> & { value
   const [id = name, setId] = React.useState<string>();
   const [open, setOpen] = React.useState(false);
   const timer = React.useRef(0);
-  const shownAt = React.useRef(0);
+  const shownAt = React.useRef(-Infinity);
   React.useEffect(() => () => clearTimeout(timer.current), []);
   // A given value, and the first one, open their item.
+  const showing = useLatest(show);
+  const { value: given, controlled, reported, toggles } = root;
   React.useEffect(() => {
-    const given = root.controlled
-      ? root.value !== root.reported.current
-      : root.value === value && !root.toggles;
-    if (given) show(root.value === value);
-  }, [root.value, root.toggles]);
+    if (controlled ? given !== reported.current : given === value && !toggles)
+      showing(given === value);
+  }, [given, controlled, reported, toggles, value, showing]);
+  /** Opens or closes the panel, and says whether it did. */
   function show(next: boolean) {
     const panel = document.getElementById(id);
-    if (!panel || panel.matches(":popover-open") === next) return;
-    if (next) shownAt.current = Date.now();
+    if (!panel || panel.matches(":popover-open") === next) return false;
     panel.togglePopover(next);
+    return true;
   }
-  function hover(event: React.PointerEvent, next: boolean) {
+  function hover(event: React.PointerEvent<HTMLLIElement>, next: boolean) {
+    if (!first(next ? props.onPointerEnter : props.onPointerLeave, event)) return;
     if (event.pointerType !== "mouse" || (event.target as Node).nodeType !== 1) return;
     const nav = event.currentTarget.closest<HTMLElement>("nav")?.dataset;
     const wait = Number(next ? (nav?.delay ?? 50) : (nav?.closeDelay ?? 150));
     clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => show(next), wait);
+    timer.current = window.setTimeout(() => {
+      if (show(next) && next) shownAt.current = performance.now();
+    }, wait);
   }
   function left({ currentTarget, relatedTarget }: React.FocusEvent) {
     if (relatedTarget && !currentTarget.contains(relatedTarget)) show(false);
@@ -149,14 +155,9 @@ function MenuItem({ value: own, ...props }: React.ComponentProps<"li"> & { value
   return (
     <ItemContext.Provider value={{ id, setId, open, setOpen, shownAt, value }}>
       <li
-        {...merge(
-          {
-            onPointerEnter: (event) => hover(event, true),
-            onPointerLeave: (event) => hover(event, false),
-            onBlur: left,
-          },
-          props,
-        )}
+        {...merge({ onBlur: left }, props)}
+        onPointerEnter={(event) => hover(event, true)}
+        onPointerLeave={(event) => hover(event, false)}
       />
     </ItemContext.Provider>
   );
@@ -166,7 +167,7 @@ function MenuTrigger(props: React.ComponentProps<"button">) {
   const { id, open, shownAt } = useItem();
   // A click right after it opened on hover would close it.
   function click(event: React.MouseEvent) {
-    if (Date.now() - shownAt.current < 500) event.preventDefault();
+    if (event.timeStamp - shownAt.current < 500) event.preventDefault();
   }
   return (
     <button
@@ -194,7 +195,7 @@ function MenuPanel(props: React.ComponentProps<"div">) {
       last.set(nav, {
         box: panel.getBoundingClientRect(),
         index: panels(panel).indexOf(panel),
-        at: Date.now(),
+        at: event.timeStamp,
       });
     void leave(panel);
   }

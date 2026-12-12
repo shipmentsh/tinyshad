@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { merge } from "./lib/merge";
-import { focus, useLatest, useValue } from "./lib/shared";
+import { focus, useLatest, useValue, useWatched } from "./lib/shared";
 import { ModalContent, Popup, PopupDescription, PopupTitle } from "./popup";
 import { TooltipRoot, type TooltipProps } from "./tooltip-client";
 
@@ -19,12 +19,10 @@ function watchMobile(changed: () => void) {
   return () => query.removeEventListener("change", changed);
 }
 
+const isMobile = () => matchMedia(MOBILE).matches;
+
 function useIsMobile() {
-  return React.useSyncExternalStore(
-    watchMobile,
-    () => matchMedia(MOBILE).matches,
-    () => false,
-  );
+  return useWatched(watchMobile, isMobile, false);
 }
 
 type SidebarContextProps = {

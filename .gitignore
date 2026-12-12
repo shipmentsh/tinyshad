@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.tinynext/
 test-results/
 .DS_Store
 /packages/tinyshad/ui/

@@ -34,7 +34,6 @@ function Switch({
   return (
     <input
       ref={ref}
-      type="checkbox"
       role="switch"
       data-slot="switch"
       data-size={size}
@@ -43,6 +42,7 @@ function Switch({
         onCheckedChange && { onChange: (event) => onCheckedChange(event.target.checked) },
         props,
       )}
+      type="checkbox"
     />
   );
 }

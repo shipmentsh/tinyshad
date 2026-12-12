@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { merge } from "./lib/merge";
+import { first, merge } from "./lib/merge";
 import { rove, tabStop, useRefs, useValue } from "./lib/shared";
 
 export const hydrate = "visible";
@@ -90,7 +90,8 @@ function ToggleGroupRoot({
     });
   }
   React.useEffect(tab);
-  function focus(event: React.FocusEvent) {
+  function focus(event: React.FocusEvent<HTMLDivElement>) {
+    if (!first(props.onFocus, event)) return;
     focused.current = event.target;
     tab();
   }
@@ -103,12 +104,10 @@ function ToggleGroupRoot({
         data-multiple={multiple ? "" : undefined}
         data-disabled={disabled ? "" : undefined}
         {...merge(
-          {
-            onFocus: focus,
-            onKeyDown: (event) => rove(event, ITEMS, { orientation, loop: loopFocus }),
-          },
+          { onKeyDown: (event) => rove(event, ITEMS, { orientation, loop: loopFocus }) },
           props,
         )}
+        onFocus={focus}
       />
     </ToggleGroupContext.Provider>
   );
