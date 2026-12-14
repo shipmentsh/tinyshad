@@ -169,6 +169,19 @@ A paragraph, or a span or div.
 | [Base UI](https://base-ui.com) | [Combobox](https://ui.shadcn.com/docs/components/combobox), [Direction](https://ui.shadcn.com/docs/components/direction), [DropdownMenu](https://ui.shadcn.com/docs/components/dropdown-menu), [Select](https://ui.shadcn.com/docs/components/select) |
 | Libraries | [Calendar](https://ui.shadcn.com/docs/components/calendar) (`react-day-picker`), [Command](https://ui.shadcn.com/docs/components/command) (`cmdk`), [InputOTP](https://ui.shadcn.com/docs/components/input-otp) (`input-otp`), [MessageScroller](https://ui.shadcn.com/docs/components/message-scroller), [Questionnaire](https://ui.shadcn.com/docs/components/questionnaire) |
 
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npx tinyshad add` | Pick components from a list |
+| `npx tinyshad add [component] [component2]` | Add one or more components by name |
+| `npx tinyshad add --all` | Add every component |
+| `npx tinyshad add --overwrite` | Update components, replacing your edits |
+| `npx tinyshad init` | Set up Tailwind and the theme, without components |
+
+Running `add` again updates your components and keeps the files you edited.
+
 ## License
 
 MIT. tinyshad isn't affiliated with shadcn.
