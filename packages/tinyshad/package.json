@@ -1,6 +1,6 @@
 {
   "name": "tinyshad",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Use shadcn/ui, ship zero JavaScript for most components and a fraction for the rest. Unstyled.",
   "keywords": [
     "components",
@@ -34,6 +34,7 @@
   },
   "devDependencies": {
     "@base-ui/react": "1.9.0",
+    "@clack/prompts": "1.9.0",
     "@hugeicons/core-free-icons": "4.5.0",
     "@hugeicons/react": "1.1.11",
     "@phosphor-icons/react": "2.1.10",

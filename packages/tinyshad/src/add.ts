@@ -40,6 +40,6 @@ export const collect = (parts: Map<string, Part>, names: Iterable<string>, keepI
   return { files, packages };
 };
 
-/** `tinyshad add button dialog`, or every part, and the theme. */
-export const add = (parts: Map<string, Part>, names: string[], keepIcons: boolean) =>
-  collect(parts, [...(names.length ? names : parts.keys()), "theme.css"], keepIcons);
+/** These parts and the theme: none for `tinyshad init`. */
+export const add = (parts: Map<string, Part>, names: Iterable<string>, keepIcons: boolean) =>
+  collect(parts, [...names, "theme.css"], keepIcons);

@@ -8,9 +8,10 @@ export const args = () => {
     return parseArgs({
       allowPositionals: true,
       options: {
+        all: { type: "boolean", short: "a" },
         css: { type: "string" },
         help: { type: "boolean", short: "h" },
-        overwrite: { type: "boolean" },
+        overwrite: { type: "boolean", short: "o" },
         version: { type: "boolean", short: "v" },
       },
     });

@@ -6,17 +6,23 @@ export const copy = {
   changed: (path: string) => `changed  ${path}`,
   nothing: "Nothing to change.",
 
-  help: `tinyshad add [part...]   Adds parts, or all of them
+  pick: "Which parts?",
+  search: "Type to search",
+  inSite: "in the site",
+  cancelled: "Nothing was added.",
+
+  help: `tinyshad init            Sets up Tailwind and the theme
+tinyshad add [part...]   Adds parts, or picks them from a list
 tinyshad icons <set>     Changes the icons
 
---overwrite    Replaces files you changed too
---css <file>   The stylesheet with Tailwind's import`,
+-a, --all          Adds every part
+-o, --overwrite    Replaces files you changed too
+--css <file>       The stylesheet with Tailwind's import`,
 
   errors: {
     option: (error: string) => `${error.split(". ")[0]}.\n\n${copy.help}`,
     command: (name: string) => `There's no ${name} command.\n\n${copy.help}`,
-    init: () =>
-      `There's no init: tinyshad add sets the site up as it adds the parts.\n\n${copy.help}`,
+    names: "Name the parts to add, or add every part with --all.",
     noFile: (path: string) => `There's no ${path}.`,
     prefix: (path: string) =>
       `${path} gives Tailwind a prefix, and the parts' classes have none. Import Tailwind without prefix().`,

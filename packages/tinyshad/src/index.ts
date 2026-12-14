@@ -7,16 +7,16 @@ import { icons } from "./icons.ts";
 import { install, missingPackages, uninstall } from "./install.ts";
 import { say, stop } from "./io.ts";
 import { iconSets, partsFor, setOf } from "./parts.ts";
+import { pick } from "./pick.ts";
 import { writeParts } from "./record.ts";
 import { importTheme, imports, readSite, setUpTailwind } from "./site.ts";
 
-function tinyshad() {
+async function tinyshad() {
   const { values, positionals } = args();
   const [command, ...names] = positionals;
   if (values.version) return say(pkg.version);
   if (values.help || !command) return say(copy.help);
-  if (command === "init") stop(copy.errors.init());
-  if (command !== "add" && command !== "icons") stop(copy.errors.command(command));
+  if (!["init", "add", "icons"].includes(command)) stop(copy.errors.command(command));
 
   const site = readSite(values.css);
   const sets = iconSets();
@@ -25,10 +25,17 @@ function tinyshad() {
   const overwrite = Boolean(values.overwrite);
   // A site's own icons.tsx stays.
   const keepIcons = Boolean(site.icons && !set && !overwrite);
+  // `--all` adds every part, and `add` with none named lists them to pick from.
+  const chosen = async () =>
+    values.all
+      ? parts.keys()
+      : names.length || command === "init"
+        ? names
+        : pick(parts, site.folder);
   const { files, packages } =
     command === "icons"
       ? icons(names[0], { parts, sets, folder: site.folder, keepIcons })
-      : add(parts, names, keepIcons);
+      : add(parts, await chosen(), keepIcons);
 
   let said = writeParts(site.folder, files, overwrite);
   let tailwind: string[] = [];
@@ -51,4 +58,4 @@ function tinyshad() {
   if (!missing.length && !unused.length && !said) say(copy.nothing);
 }
 
-tinyshad();
+await tinyshad();

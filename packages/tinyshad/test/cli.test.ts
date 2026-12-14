@@ -64,7 +64,7 @@ test("adds a part, what it needs and the theme", () => {
 
 test("adds all of them", () => {
   const { run, list } = site();
-  run("add");
+  run("add", "-a");
   expect(list("src/components/ui")).toEqual(
     [
       ...readdirSync(ui, { withFileTypes: true })
@@ -158,6 +158,23 @@ test("has Next's Link in a Next, vinext or tinynext site", () => {
   expect(read("src/components/ui/link.tsx")).toContain("<a ");
 });
 
+test("sets the site up without parts", () => {
+  const { run, read, list } = site();
+  run("init");
+  expect(list("src/components/ui")).toEqual(["theme.css", "tinyshad.json"]);
+  expect(read("src/app.css")).toContain('@import "./components/ui/theme.css";');
+  expect(run("init")).toBe("Nothing to change.\n");
+});
+
+test("lists the parts to pick from", async () => {
+  const { pickable } = await import("../src/pick.ts");
+  const { partsFor } = await import("../src/parts.ts");
+  const names = pickable(partsFor(false, undefined));
+  expect(names).toHaveLength(66);
+  expect(names).toContain("button");
+  expect(names.filter((name) => /-client$|^(popup|layer)$/.test(name))).toEqual([]);
+});
+
 test("says what's wrong", () => {
   const { run, list } = site();
   for (const args of [[], ["--help"], ["add", "--help"], ["add", "--overwite"], ["icon"]])
@@ -168,7 +185,7 @@ test("says what's wrong", () => {
   expect(site().run("add", "nope")).toContain("There's no nope.");
   expect(site().run("icons", "nope")).toContain("The sets are");
   expect(site({ "src/app.css": "" }).run("add")).toContain("Set up Tailwind 4 first");
-  expect(site().run("init")).toContain("There's no init");
+  expect(site().run("add")).toContain("--all");
   expect(site().run("remove")).toContain("There's no remove command.");
   expect(site().run("add", "--css", "app.css")).toContain("There's no app.css.");
   const prefixed = site({ "src/app.css": '@import "tailwindcss" prefix(tw);\n' });
