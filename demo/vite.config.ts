@@ -5,4 +5,13 @@ import { defineConfig } from "vite-plus";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: { rolldownOptions: { input: ["index.html", "cases.html"] } },
+  run: {
+    tasks: {
+      "test:e2e": {
+        command: "playwright test",
+        dependsOn: ["build", "tinyshad-demo-tinynext#build"],
+        cache: false,
+      },
+    },
+  },
 });

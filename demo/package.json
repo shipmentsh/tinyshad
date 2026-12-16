@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "vp dev",
     "build": "vp build",
-    "preview": "vp preview",
-    "test:e2e": "vp build && vp run --filter tinyshad-demo-tinynext build && playwright test"
+    "preview": "vp preview"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
